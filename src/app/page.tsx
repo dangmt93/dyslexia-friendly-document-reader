@@ -2,7 +2,7 @@
 
 import { JSX, useState } from "react";
 import { AlertTriangle, CheckCircle2, FileText } from "lucide-react";
-import { cn } from "./lib";
+import { cn } from "../lib";
 
 /**
  * The homepage for uploading PDF files. It provides:
