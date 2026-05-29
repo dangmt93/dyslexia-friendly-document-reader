@@ -18,7 +18,6 @@ export default function UploadPage(): JSX.Element {
     const [warning, setWarning] = useState(""); // Store warning message
     const [isDragging, setIsDragging] = useState(false); // Track drag state
     const [isTransforming, setIsTransforming] = useState(false); // Track transformation state
-    const [status, setStatus] = useState("");
 
     /**
      * Validates if the uploaded file is a PDF.
@@ -51,32 +50,15 @@ export default function UploadPage(): JSX.Element {
      *
      * @param {File} uploadedFile - The file to upload.
      */
-    async function handleFileUpload(uploadedFile: File) {
-        setStatus("");
+    const handleFileUpload = (uploadedFile: File) => {
         const isValid = validatePDF(uploadedFile);
 
         if (!isValid) return;
 
-        const formData = new FormData();
-        formData.append("file", uploadedFile);
-
-        const response = await fetch("/api/upload", {
-            method: "POST",
-            body: formData,
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            setWarning(data.error || "Upload failed.");
-            return;
-        }
-
-        setStatus(data.originalName);
-        // setWarning(`Upload successful. Upload ID: ${data.uploadId}`);
-
-        console.log("Upload response:", data);
-    }
+        // Set file for transformation
+        setFile(uploadedFile);
+        console.log("PDF uploaded:", uploadedFile.name); //! For testing, remove in production
+    };
 
     /**
      * Handles the drop event for the drag-and-drop area.
@@ -170,7 +152,7 @@ export default function UploadPage(): JSX.Element {
                 </div>
 
                 {/* Uploaded File (displayed once a file is uploaded successfully) */}
-                {status && (
+                {file && (
                     <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-6">
                         <div className="flex w-full items-center justify-between rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-5 py-4">
                             <div className="flex items-center gap-4">
@@ -179,7 +161,7 @@ export default function UploadPage(): JSX.Element {
                                 {/* Uploaded file info */}
                                 <div>
                                     <p className="text-lg font-semibold text-[var(--text)]">
-                                        {status}
+                                        {file.name}
                                     </p>
                                 </div>
                             </div>
