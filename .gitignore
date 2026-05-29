@@ -42,3 +42,4 @@ next-env.d.ts
 
 # temporary uploaded files
 /tmp/
+/public/pdfs/*.pdf
