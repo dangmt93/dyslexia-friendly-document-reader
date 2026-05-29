@@ -1,12 +1,49 @@
 @import "tailwindcss";
 
-:root {
-	--background: #ffffff;
-	--foreground: #171717;
+/*
+	Theme palette configuration.
+
+	These values are based directly on the provided research JSON.
+	No extra colour values have been added.
+*/
+
+/* Default Theme: warm_cream_matrix */
+:root,
+[data-theme="default"],
+[data-theme="warm_cream_matrix"] {
+	--background: #F9F3E3;
+	--text: #2A2415;
+	--highlight: #D4A353;
+}
+
+/* Dark Mode Theme: aqua_blue_matrix */
+[data-theme="dark"],
+[data-theme="aqua_blue_matrix"] {
+	--background: #DCEAF7;
+	--text: #12223A;
+	--highlight: #9BC1E6;
+}
+
+/* Pastel Theme: mint_matrix */
+[data-theme="pastel"],
+[data-theme="mint_matrix"] {
+	--background: #E2F0D9;
+	--text: #1B2E1E;
+	--highlight: #A2C499;
+}
+
+html,
+body {
+	min-height: 100%;
 }
 
 body {
 	background: var(--background);
-	color: var(--foreground);
+	color: var(--text);
 	font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+	background: var(--highlight);
+	color: var(--text);
 }

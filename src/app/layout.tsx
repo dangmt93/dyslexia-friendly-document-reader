@@ -13,7 +13,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" className="h-full antialiased">
+		<html lang="en" data-theme="warm_cream_matrix" className="h-full antialiased">
 			<body className="min-h-full flex flex-col">{children}</body>
 		</html>
 	);
