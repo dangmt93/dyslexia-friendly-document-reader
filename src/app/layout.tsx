@@ -17,6 +17,7 @@ export default function RootLayout({
     return (
         <html
             lang="en"
+            data-theme="warm_cream_matrix"
             className={cn(
                 "h-full antialiased",
                 // ? Inject CSS font variables (does not apply the font itself, just makes the variable available for use in CSS)

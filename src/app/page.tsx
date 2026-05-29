@@ -131,7 +131,7 @@ export default function UploadPage(): JSX.Element {
 
     return (
         // TODO: Update bg, text colors, and typography when themes are implemented (for dyslexia-friendly design)
-        <main className="min-h-screen bg-zinc-100">
+        <main className="min-h-screen bg-[var(--background)] text-[var(--text)]">
             {/* Upload Section */}
             <section className="mx-6 mt-20">
                 <div
@@ -146,15 +146,15 @@ export default function UploadPage(): JSX.Element {
                             : "border-zinc-400 bg-zinc-100",
                     )}
                 >
-                    <FileText className="mb-6 h-20 w-20 text-zinc-700" />
+                    <FileText className="mb-6 h-20 w-20 text-[var(--text)]" />
 
-                    <h1 className="mb-5 text-4xl font-medium text-zinc-900">
+                    <h1 className="mb-5 text-4xl font-medium text-[var(--text)]">
                         Drag & Drop PDF file
                     </h1>
 
-                    <p className="mb-5 text-3xl text-zinc-700">or</p>
+                    <p className="mb-5 text-3xl text-[var(--text)]">or</p>
 
-                    <label className="cursor-pointer border-2 border-zinc-700 bg-zinc-200 px-8 py-3 text-2xl font-medium transition hover:bg-zinc-300">
+                    <label className="cursor-pointer border-2 border-[var(--highlight)] bg-[var(--highlight)] px-8 py-3 text-2xl font-medium text-[var(--text)] transition hover:opacity-90">
                         Upload PDF
                         <input
                             type="file"
@@ -164,7 +164,7 @@ export default function UploadPage(): JSX.Element {
                         />
                     </label>
 
-                    <p className="mt-5 text-lg text-zinc-500">
+                    <p className="mt-5 text-lg text-[var(--text)]">
                         Only PDF files are supported.
                     </p>
                 </div>
@@ -172,26 +172,26 @@ export default function UploadPage(): JSX.Element {
                 {/* Uploaded File (displayed once a file is uploaded successfully) */}
                 {status && (
                     <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-6">
-                        <div className="flex w-full items-center justify-between rounded-xl border border-green-400 bg-green-50 px-5 py-4">
+                        <div className="flex w-full items-center justify-between rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-5 py-4">
                             <div className="flex items-center gap-4">
-                                <FileText className="h-10 w-10 text-green-700" />
+                                <FileText className="h-10 w-10 text-[var(--text)]" />
 
                                 {/* Uploaded file info */}
                                 <div>
-                                    <p className="text-lg font-semibold text-zinc-900">
+                                    <p className="text-lg font-semibold text-[var(--text)]">
                                         {status}
                                     </p>
                                 </div>
                             </div>
 
-                            <CheckCircle2 className="h-8 w-8 text-green-600" />
+                            <CheckCircle2 className="h-8 w-8 text-[var(--highlight)]" />
                         </div>
 
                         {/* Transform button */}
                         <button
                             onClick={handleTransform}
                             disabled={isTransforming}
-                            className="border-2 border-zinc-700 bg-zinc-200 px-10 py-3 text-2xl font-medium transition hover:bg-zinc-300 disabled:opacity-60"
+                            className="border-2 border-[var(--highlight)] bg-[var(--highlight)] px-10 py-3 text-2xl font-medium text-[var(--text)] transition hover:opacity-90 disabled:opacity-60"
                         >
                             {isTransforming ? "Transforming..." : "Transform"}
                         </button>
@@ -200,15 +200,15 @@ export default function UploadPage(): JSX.Element {
 
                 {/* Warning (displayed when an unsupported file type is uploaded) */}
                 {warning && (
-                    <div className="mx-auto mt-10 flex max-w-4xl items-start gap-4 rounded-xl border border-yellow-500 bg-yellow-50 px-5 py-5">
-                        <AlertTriangle className="mt-1 h-8 w-8 shrink-0 text-yellow-700" />
+                    <div className="mx-auto mt-10 flex max-w-4xl items-start gap-4 rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-5 py-5">
+                        <AlertTriangle className="mt-1 h-8 w-8 shrink-0 text-[var(--highlight)]" />
 
                         <div className="flex-1">
-                            <p className="text-xl font-semibold text-zinc-900">
+                            <p className="text-xl font-semibold text-[var(--text)]">
                                 Unsupported file type
                             </p>
 
-                            <p className="mt-1 text-zinc-700">{warning}</p>
+                            <p className="mt-1 text-[var(--text)]">{warning}</p>
                         </div>
                     </div>
                 )}
