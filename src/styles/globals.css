@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root {
+    --background: #ffffff;
+    --foreground: #171717;
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+
+	/* ? Apply OpenDyslexic font as default font */
+    font-family: var(--font-open-dyslexic), sans-serif;
+}
