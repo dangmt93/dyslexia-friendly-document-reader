@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cn } from "@/lib";
 import { openDyslexicFont } from "@/lib/fonts";
+import ThemeHeader from "./theme-header";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -25,7 +26,10 @@ export default function RootLayout({
                 // TODO: Add more custom fonts here from lib/fonts.ts as needed
             )}
         >
-            <body className="flex min-h-full flex-col">{children}</body>
+            <body className="flex min-h-full flex-col">
+                <ThemeHeader />
+                {children}
+            </body>
         </html>
     );
 }
