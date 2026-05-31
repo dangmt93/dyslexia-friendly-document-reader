@@ -3,6 +3,7 @@
 import { JSX } from "react";
 import { ArrowLeft, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
+import HighlightedText from "./HighlightedText"; // Import your new component
 
 const MAX_CHARACTERS_PER_LINE = 80;
 const MAX_WORDS_PER_LINE = 13;
@@ -20,19 +21,18 @@ const DOCUMENT_VIEWPORT_HEIGHT_REM =
  * Temporary sample summary text.
  */
 const summaryText =
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Curabitur blandit tempus porttitor. Sed posuere consectetur est at lobortis.";
-
+    "Starting a new business requires a definite plan and an excellent team. The planning committee is completely committed to ensuring our new environmental guidelines definitely exceed industry standards, leaving no room to disappoint our investors.";
 /**
  * Temporary sample document paragraphs.
  */
 const documentParagraphs = [
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Donec id elit non mi porta gravida at eget metus. Cras mattis consectetur purus sit amet fermentum.",
+    "The research committee was preparing for their eighth expedition to a remote island in the Caribbean. The tropical environment was notoriously changeable, requiring them to pack highly specialized equipment. They knew a severe storm was coming, which added a sense of desperate urgency to their mission.",
 
-    "Maecenas faucibus mollis interdum. Aenean lacinia bibendum nulla sed consectetur. Vestibulum id ligula porta felis euismod semper. Nulla vitae elit libero, a pharetra augue.",
+    "Upon arrival, their natural curiosity led them past the safe boundary of the historical cemetery. What they discovered there was truly bizarre. The local wildlife utilized a natural camouflage so effective that it could easily deceive the human eye, making it incredibly difficult to decide which category these new species belonged in.",
 
-    "Donec ullamcorper nulla non metus auctor fringilla. Etiam porta sem malesuada magna mollis euismod. Curabitur blandit tempus porttitor. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.",
+    "Back at the base camp, a fierce controversy erupted, presenting an ethical dilemma for the lead scientist. After hours of tense debate, the team finally reached a consensus. They were heavily conscious that a rushed, inaccurate publication might embarrass the university, and their conscience dictated that they must verify the data first.",
 
-    "Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.",
+    "Without strict scientific discipline, the entire project could become a disastrous failure. The physical evidence threatened to completely disappear if the heavy rains washed out the site. With absolutely no exception, every team member worked tirelessly, sacrificing personal convenience to document the area before the weather ruined their progress.",
 ];
 
 /**
@@ -107,8 +107,8 @@ export default function ReaderPage(): JSX.Element {
     const router = useRouter();
 
     const safeDocumentParagraphs = applySafeParagraphLimit(
-    documentParagraphs,
-    SAFE_PARAGRAPH_CHARACTER_LIMIT,
+        documentParagraphs,
+        SAFE_PARAGRAPH_CHARACTER_LIMIT,
     );
 
     return (
@@ -126,19 +126,21 @@ export default function ReaderPage(): JSX.Element {
 
                     {<h1 className="text-5xl font-semibold">Reader View</h1>}
 
-					{/* TODO: This is a placeholder for settings. Implement reader settings (in header) */}
+                    {/* TODO: This is a placeholder for settings. Implement reader settings (in header) */}
                     <button className="text-[var(--text)] hover:text-[var(--highlight)]">
                         <Settings className="h-6 w-6" />
                     </button>
                 </div>
             </header>
 
-			{/* Main Content */}
+            {/* Main Content */}
             <div className="mx-auto max-w-7xl px-6 py-10">
                 <h2 className="mb-4 text-2xl font-semibold">Summary</h2>
                 {/* Summary Section */}
                 <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-[var(--background)] p-6 shadow-sm">
-                    <p className="text-lg leading-8">{summaryText}</p>
+                    <p className="text-lg leading-8">
+                        <HighlightedText text={summaryText} />
+                    </p>
                 </section>
 
                 {/* Full Document Section */}
@@ -155,10 +157,11 @@ export default function ReaderPage(): JSX.Element {
                         <article className="space-y-6">
                             {safeDocumentParagraphs.map((paragraph, index) => (
                                 <p key={`${index}-${paragraph.slice(0, 20)}`}>
-                                    {paragraph}
+                                    {/* Pass the paragraph string into our new highlighter */}
+                                    <HighlightedText text={paragraph} />
                                 </p>
                             ))}
-                    </article>
+                        </article>
                     </div>
                 </section>
             </div>
