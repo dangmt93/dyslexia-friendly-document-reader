@@ -1,15 +1,11 @@
 "use client";
 
 import { JSX, useState } from "react";
-import {
-    AlertTriangle,
-    CheckCircle2,
-    FileText,
-    Loader2,
-    BookOpen,
-} from "lucide-react";
-import { cn } from "../lib";
-import { usePdfUpload } from "../hooks";
+import { useRouter } from "next/navigation";
+import { AlertTriangle, CheckCircle2, FileText, Loader2 } from "lucide-react";
+import { cn } from "@/lib";
+import { usePdfUpload } from "@/hooks";
+import { extractPdf, ExtractPdfResponse } from "@/services";
 
 /**
  * The homepage for uploading PDF files. It provides:
@@ -24,9 +20,11 @@ export default function UploadPage(): JSX.Element {
     /* ================================= States ================================= */
     const [isDragging, setIsDragging] = useState(false); // Track drag state
     const [isTransforming, setIsTransforming] = useState(false); // Track transformation state
+    const [transformWarning, setTransformWarning] = useState(""); // Store transformation warning message (in case transformation fails)
 
     /* ================================= Hooks ================================= */
-    const { file, uploadWarning, isUploading, handleFileUpload } =
+    const router = useRouter();
+    const { file, uploadWarning, isUploading, handleFileUpload, resetUpload } =
         usePdfUpload();
 
     /* ================================= Handlers ================================= */
@@ -72,13 +70,31 @@ export default function UploadPage(): JSX.Element {
      *
      * @returns {void} This function does not return anything.
      */
-    const handleTransformClick = (): void => {
+    const handleTransformClick = async (): Promise<void> => {
         if (!file) return;
 
-        setIsTransforming(true); // Set transforming state to disable the button and show loading state
         console.log("Transforming:", file.name); //! For testing, remove in production
+        setTransformWarning(""); // Clear previous warnings
+        setIsTransforming(true); // Start transformation process indicator
 
         // TODO: Call server API to transform the uploaded PDF and handle the response (e.g., navigate to reader page with transformed data)
+        try {
+            const data: ExtractPdfResponse = await extractPdf(file);
+            console.log("Extracted content:", data); //! For testing, remove in production
+
+            // Set storage for extracted content (e.g., in context or local storage) and navigate to reader page
+            localStorage.setItem("text", JSON.stringify(data.content.text));
+            router.push("/reader");
+        } catch (error) {
+            setTransformWarning(
+                error instanceof Error
+                    ? error.message
+                    : "Failed to transform PDF.",
+            );
+            console.error("PDF transformation failed:", error); //! For debugging, remove in production
+        } finally {
+            setIsTransforming(false); // End transformation process indicator
+        }
     };
 
     return (
@@ -92,7 +108,7 @@ export default function UploadPage(): JSX.Element {
                     onDragEnter={() => setIsDragging(true)}
                     onDragLeave={() => setIsDragging(false)}
                     className={cn(
-                        "mx-auto flex min-h-130 w-full max-w-6xl flex-col items-center justify-center rounded-md border-2 border-dashed transition-colors",
+                        "mx-auto flex min-h-130 w-full max-w-6xl flex-col items-center justify-center rounded-md border-2 border-dashed text-center transition-colors",
                         isDragging
                             ? "border-zinc-700 bg-zinc-200"
                             : "border-zinc-400 bg-zinc-100",
@@ -113,6 +129,7 @@ export default function UploadPage(): JSX.Element {
                             accept=".pdf,application/pdf"
                             className="hidden"
                             onChange={handleUploadClick}
+                            disabled={isUploading || isTransforming}
                         />
                     </label>
 
@@ -141,6 +158,7 @@ export default function UploadPage(): JSX.Element {
 
                         {/* Transform button */}
                         <button
+                            type="button"
                             onClick={handleTransformClick}
                             disabled={isTransforming}
                             className="border-2 border-[var(--highlight)] bg-[var(--highlight)] px-10 py-3 text-2xl font-medium text-[var(--text)] transition hover:opacity-90 disabled:opacity-60"
@@ -157,7 +175,7 @@ export default function UploadPage(): JSX.Element {
                     </div>
                 )}
 
-                {/* Warning (displayed when an unsupported file type is uploaded) */}
+                {/* Upload Warning (displayed when an unsupported file type is uploaded) */}
                 {uploadWarning && (
                     <div className="mx-auto mt-10 flex max-w-4xl items-start gap-4 rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-5 py-5">
                         <AlertTriangle className="mt-1 h-8 w-8 shrink-0 text-[var(--highlight)]" />
@@ -169,6 +187,23 @@ export default function UploadPage(): JSX.Element {
 
                             <p className="mt-1 text-[var(--text)]">
                                 {uploadWarning}
+                            </p>
+                        </div>
+                    </div>
+                )}
+
+                {/* Transform Warning (displayed when transform process fails) */}
+                {transformWarning && (
+                    <div className="mx-auto mt-10 flex max-w-4xl items-start gap-4 rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-5 py-5">
+                        <AlertTriangle className="mt-1 h-8 w-8 shrink-0 text-[var(--highlight)]" />
+
+                        <div className="flex-1">
+                            <p className="text-xl font-semibold text-[var(--text)]">
+                                Transformation Failed
+                            </p>
+
+                            <p className="mt-1 text-[var(--text)]">
+                                {transformWarning}
                             </p>
                         </div>
                     </div>

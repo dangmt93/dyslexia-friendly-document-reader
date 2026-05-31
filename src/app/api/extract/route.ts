@@ -1,35 +1,27 @@
-// app/api/pdf/extract/route.ts
+//? Note: Other packages we can consider: `pdfjs-dist`, `pdf-parse`, `pdf2json`
+
 import { NextRequest, NextResponse } from "next/server";
-import * as pdfjsLib from "pdfjs-dist/legacy/build/pdf.mjs";
-import { PDFParse } from "pdf-parse";
-// import pdf from "pdf-parse";
 import { extractText, getDocumentProxy } from "unpdf";
 
 export const runtime = "nodejs";
-// pdfjsLib.GlobalWorkerOptions.workerSrc = "";
 
-type TextBlock = {
-    text: string;
-    page: number;
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    fontName?: string;
-};
-
-type PageResult = {
-    page: number;
-    width: number;
-    height: number;
-    text: string;
-    blocks: TextBlock[];
-};
-
-export async function POST(req: NextRequest) {
+/**
+ * API route handler for extracting text content from an uploaded PDF file. It performs the following steps:
+ * 1. Retrieves the uploaded PDF file from the request.
+ * 2. Checks if the file is a valid PDF file.
+ * 3. Extracts the text content from the PDF.
+ * 4. Returns the extracted text along with metadata about the PDF file in the response.
+ *
+ * @async
+ * @param {NextRequest} req - The incoming request object containing the uploaded PDF file.
+ * @returns {Promise<NextResponse>} The response object containing the extracted text and metadata or an error message.
+ */
+export async function POST(req: NextRequest): Promise<NextResponse> {
     try {
         const formData = await req.formData();
         const file = formData.get("file");
+
+		console.log("Received file in API route:", file); //! For debugging, remove in production
 
         if (!(file instanceof File)) {
             return NextResponse.json(
@@ -47,96 +39,31 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        // const buffer = Buffer.from(await file.arrayBuffer());
-
-        // const parser = new PDFParse({
-        //     data: buffer,
-        // });
-        // const result = await parser.getText();
-        // // const pdfData = await pdf(buffer);
-        // console.log(result);
-
+		// TODO: Consider other approaches to extract text while preserving formatting (e.g., line breaks, paragraphs) and handling complex PDFs (e.g., with images, tables).
+		// Extract text from the PDF file
         const buffer = await file.arrayBuffer();
         const pdf = await getDocumentProxy(new Uint8Array(buffer));
         const { totalPages, text } = await extractText(pdf, {
             mergePages: true,
         });
 
-		console.log("test");
-        console.log(`Total pages: ${totalPages}`);
-        console.log(text);
-
         return NextResponse.json({
             success: true,
-
-            // metadata: {
-            //     fileName: file.name,
-            //     fileSize: file.size,
-            //     pageCount: pdfData.numpages,
-            //     version: pdfData.version,
-            //     info: pdfData.info,
-            //     metadata: pdfData.metadata,
-            // },
+            metadata: {
+                fileName: file.name,
+                fileSize: file.size,
+                pageCount: totalPages,
+                // version: pdf.version,
+                // info: pdf.info,
+                // metadata: pdf.metadata,
+            },
 
             content: {
                 text: text,
             },
         });
-
-        // const arrayBuffer = await file.arrayBuffer();
-        // const uint8Array = new Uint8Array(arrayBuffer);
-
-        // const pdf = await pdfjsLib.getDocument({
-        //     data: uint8Array,
-        //     useWorkerFetch: false,
-        //     isEvalSupported: false,
-        //     disableFontFace: true,
-        // }).promise;
-
-        // const pages: PageResult[] = [];
-
-        // for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-        //     const page = await pdf.getPage(pageNum);
-        //     const viewport = page.getViewport({ scale: 1 });
-
-        //     const textContent = await page.getTextContent();
-
-        //     const blocks: TextBlock[] = textContent.items
-        //         .filter(
-        //             (item: any) =>
-        //                 typeof item.str === "string" && item.str.trim(),
-        //         )
-        //         .map((item: any) => {
-        //             const [, , , , x, y] = item.transform;
-
-        //             return {
-        //                 text: item.str,
-        //                 page: pageNum,
-        //                 x,
-        //                 y,
-        //                 width: item.width ?? 0,
-        //                 height: item.height ?? 0,
-        //                 fontName: item.fontName,
-        //             };
-        //         });
-
-        //     pages.push({
-        //         page: pageNum,
-        //         width: viewport.width,
-        //         height: viewport.height,
-        //         text: blocks.map((b) => b.text).join(" "),
-        //         blocks,
-        //     });
-        // }
-
-        // return NextResponse.json({
-        //     fileName: file.name,
-        //     pageCount: pdf.numPages,
-        //     pages,
-        //     note: "Text blocks include page number and approximate PDF coordinates. Embedded image extraction requires additional PDF operator parsing or a specialised library.",
-        // });
     } catch (error) {
-        console.error("PDF extraction failed:", error);
+        console.error("PDF extraction failed:", error); //! For debugging, remove in production
 
         return NextResponse.json(
             {
