@@ -111,8 +111,8 @@ export default function UploadPage(): JSX.Element {
                     className={cn(
                         "mx-auto flex min-h-130 w-full max-w-6xl flex-col items-center justify-center rounded-md border-2 border-dashed text-center transition-colors",
                         isDragging
-                            ? "border-zinc-700 bg-zinc-200"
-                            : "border-zinc-400 bg-zinc-100",
+                            ? "border-zinc-700 bg-white"
+                            : "border-[var(--highlight)] bg-white",
                     )}
                 >
                     <FileText className="mb-6 h-20 w-20 text-[var(--text)]" />

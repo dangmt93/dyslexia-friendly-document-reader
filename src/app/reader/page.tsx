@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, JSX } from 'react';
+import { useEffect, useState, JSX } from "react";
 import { ArrowLeft, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -104,20 +104,20 @@ function applySafeParagraphLimit(
  * @returns {JSX.Element} The reader page component.
  */
 export default function ReaderPage(): JSX.Element {
-	/* ================================== Hooks ================================= */
+    /* ================================== Hooks ================================= */
     const router = useRouter();
 
-	/* ================================= States ================================= */
-	const [documentText, setDocumentText] = useState(() => {
-		if (typeof window === "undefined") {
-			return "";
-		}
-		const storedText = localStorage.getItem("text");
-		return storedText ? storedText : "";
-	});
+    /* ================================= States ================================= */
+    const [documentText, setDocumentText] = useState(() => {
+        if (typeof window === "undefined") {
+            return "";
+        }
+        const storedText = localStorage.getItem("text");
+        return storedText ? storedText : "";
+    });
 
     const safeDocumentParagraphs = applySafeParagraphLimit(
-        documentParagraphs,
+        [documentText],
         SAFE_PARAGRAPH_CHARACTER_LIMIT,
     );
 
@@ -137,7 +137,10 @@ export default function ReaderPage(): JSX.Element {
                     {<h1 className="text-5xl font-semibold">Reader View</h1>}
 
                     {/* TODO: This is a placeholder for settings. Implement reader settings (in header) */}
-                    <button type="button" className="text-[var(--text)] hover:text-[var(--highlight)]">
+                    <button
+                        type="button"
+                        className="text-[var(--text)] hover:text-[var(--highlight)]"
+                    >
                         <Settings className="h-6 w-6" />
                     </button>
                 </div>
@@ -147,14 +150,14 @@ export default function ReaderPage(): JSX.Element {
             <div className="mx-auto max-w-7xl px-6 py-10">
                 <h2 className="mb-4 text-2xl font-semibold">Summary</h2>
                 {/* Summary Section */}
-                <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-[var(--background)] p-6 shadow-sm">
+                <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-white p-6 shadow-sm">
                     <p className="text-lg leading-8">{summaryText}</p>
                 </section>
 
                 {/* Full Document Section */}
                 <h2 className="mb-6 text-2xl font-semibold">Full Document</h2>
 
-                <section className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8">
+                <section className="rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
                     <div
                         className="mx-auto max-w-[80ch] max-w-full overflow-y-auto pr-4 text-lg leading-10"
                         style={{
@@ -163,12 +166,12 @@ export default function ReaderPage(): JSX.Element {
                         aria-label={`Scrollable document reader. Shows approximately ${MAX_VERTICAL_DENSITY_LINES} lines at a time. Target line width is ${MAX_CHARACTERS_PER_LINE} characters and approximately ${MAX_WORDS_PER_LINE} words per line.`}
                     >
                         <article className="space-y-6">
-                            {/* {safeDocumentParagraphs.map((paragraph, index) => (
+                            {safeDocumentParagraphs.map((paragraph, index) => (
                                 <p key={`${index}-${paragraph.slice(0, 20)}`}>
                                     {paragraph}
                                 </p>
-                            ))} */}
-							{documentText}
+                            ))}
+                            {/* {documentText} */}
                         </article>
                     </div>
                 </section>
