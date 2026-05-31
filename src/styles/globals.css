@@ -40,7 +40,8 @@ body {
 body {
     background: var(--background);
     color: var(--text);
-    font-family: var(--font-open-dyslexic), sans-serif;
+    /* font-family: var(--font-open-dyslexic), sans-serif; */
+    /* font-family: var(--font-lexie), sans-serif; */
 }
 
 ::selection {
@@ -48,6 +49,13 @@ body {
     color: var(--text);
 }
 
+@theme {
+    /* Your global default */
+    --font-sans: var(--font-lexie), ui-sans-serif, system-ui, sans-serif;
+
+    /* Your new custom utility class */
+    --font-secondary: var(--font-open-dyslexic), sans-serif;
+}
 @layer base {
     *,
     ::before,
