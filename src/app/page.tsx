@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, FileText, Loader2 } from "lucide-react";
 import { cn } from "@/lib";
 import { usePdfUpload } from "@/hooks";
-import { extractPdf, ExtractPdfResponse } from "@/services";
+import { extractPdf } from "@/services";
+import type { ExtractedPdfResponse } from "@/types/pdf";
 
 /**
  * The homepage for uploading PDF files. It provides:
@@ -79,7 +80,7 @@ export default function UploadPage(): JSX.Element {
 
         // TODO: Call server API to transform the uploaded PDF and handle the response (e.g., navigate to reader page with transformed data)
         try {
-            const data: ExtractPdfResponse = await extractPdf(file);
+            const data: ExtractedPdfResponse = await extractPdf(file);
             console.log("Extracted content:", data); //! For testing, remove in production
 
             // Set storage for extracted content (e.g., in context or local storage) and navigate to reader page
