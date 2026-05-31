@@ -1,0 +1,2463 @@
+[
+    {
+        "word": "absence",
+        "part_of_speech": "noun",
+        "sample_context": "Her repeated absence from the weekly meetings was noted by the manager.",
+        "common_misspellings": [
+            "absense",
+            "abscence"
+        ]
+    },
+    {
+        "word": "absolutely",
+        "part_of_speech": "adverb",
+        "sample_context": "The instructions provided by the manufacturer were absolutely clear.",
+        "common_misspellings": [
+            "absolutly",
+            "absolutley"
+        ]
+    },
+    {
+        "word": "acceptable",
+        "part_of_speech": "adjective",
+        "sample_context": "The proposed timeline is acceptable to all stakeholders involved.",
+        "common_misspellings": [
+            "acceptible",
+            "aceptable"
+        ]
+    },
+    {
+        "word": "accidentally",
+        "part_of_speech": "adverb",
+        "sample_context": "He accidentally deleted the database backup file.",
+        "common_misspellings": [
+            "accidently",
+            "acidentally"
+        ]
+    },
+    {
+        "word": "accommodate",
+        "part_of_speech": "verb",
+        "sample_context": "The hotel can accommodate up to five hundred guests.",
+        "common_misspellings": [
+            "acommodate",
+            "accomodate",
+            "acomodate"
+        ]
+    },
+    {
+        "word": "accomplish",
+        "part_of_speech": "verb",
+        "sample_context": "We hope to accomplish all our goals by the end of the quarter.",
+        "common_misspellings": [
+            "acomplish",
+            "acomplishe"
+        ]
+    },
+    {
+        "word": "achieve",
+        "part_of_speech": "verb",
+        "sample_context": "Hard work and dedication are required to achieve success.",
+        "common_misspellings": [
+            "acheive",
+            "achive"
+        ]
+    },
+    {
+        "word": "acquire",
+        "part_of_speech": "verb",
+        "sample_context": "The company plans to acquire its biggest competitor next year.",
+        "common_misspellings": [
+            "aquire",
+            "adquire"
+        ]
+    },
+    {
+        "word": "address",
+        "part_of_speech": "noun",
+        "sample_context": "Please forward the mail to my new forwarding address.",
+        "common_misspellings": [
+            "adress",
+            "addres"
+        ]
+    },
+    {
+        "word": "aggressive",
+        "part_of_speech": "adjective",
+        "sample_context": "The sales team launched an aggressive marketing campaign.",
+        "common_misspellings": [
+            "agressive",
+            "aggresive"
+        ]
+    },
+    {
+        "word": "allotment",
+        "part_of_speech": "noun",
+        "sample_context": "Each student received their daily allotment of supplies.",
+        "common_misspellings": [
+            "alotment",
+            "allottment"
+        ]
+    },
+    {
+        "word": "amateur",
+        "part_of_speech": "noun",
+        "sample_context": "The tournament is open to both professional and amateur players.",
+        "common_misspellings": [
+            "amatuer",
+            "amature"
+        ]
+    },
+    {
+        "word": "apparent",
+        "part_of_speech": "adjective",
+        "sample_context": "It was apparent that the team had not practiced enough.",
+        "common_misspellings": [
+            "aparent",
+            "apparant"
+        ]
+    },
+    {
+        "word": "appearance",
+        "part_of_speech": "noun",
+        "sample_context": "The sudden appearance of the comet surprised astronomers.",
+        "common_misspellings": [
+            "appearence",
+            "apperance"
+        ]
+    },
+    {
+        "word": "argument",
+        "part_of_speech": "noun",
+        "sample_context": "They had a heated argument over the budget allocation.",
+        "common_misspellings": [
+            "arguement",
+            "argumant"
+        ]
+    },
+    {
+        "word": "assassination",
+        "part_of_speech": "noun",
+        "sample_context": "The assassination of the political leader sparked a global crisis.",
+        "common_misspellings": [
+            "assasination",
+            "asasination"
+        ]
+    },
+    {
+        "word": "athlete",
+        "part_of_speech": "noun",
+        "sample_context": "The professional athlete trained for six hours every day.",
+        "common_misspellings": [
+            "athelete",
+            "athleet"
+        ]
+    },
+    {
+        "word": "attendance",
+        "part_of_speech": "noun",
+        "sample_context": "Perfect attendance is required to pass the certification course.",
+        "common_misspellings": [
+            "attendence",
+            "atendance"
+        ]
+    },
+    {
+        "word": "autumn",
+        "part_of_speech": "noun",
+        "sample_context": "The leaves turn brilliant shades of red and gold in the autumn.",
+        "common_misspellings": [
+            "autum",
+            "automn"
+        ]
+    },
+    {
+        "word": "awkward",
+        "part_of_speech": "adjective",
+        "sample_context": "There was an awkward silence after the inappropriate joke.",
+        "common_misspellings": [
+            "akward",
+            "aukward"
+        ]
+    },
+    {
+        "word": "basically",
+        "part_of_speech": "adverb",
+        "sample_context": "The two software systems are basically identical in function.",
+        "common_misspellings": [
+            "basicly",
+            "basicaly"
+        ]
+    },
+    {
+        "word": "beginning",
+        "part_of_speech": "noun",
+        "sample_context": "The beginning of the novel sets a dark and mysterious tone.",
+        "common_misspellings": [
+            "begining",
+            "beggining"
+        ]
+    },
+    {
+        "word": "belief",
+        "part_of_speech": "noun",
+        "sample_context": "His strong belief in justice guided his entire career.",
+        "common_misspellings": [
+            "beleif",
+            "beliefe"
+        ]
+    },
+    {
+        "word": "believe",
+        "part_of_speech": "verb",
+        "sample_context": "I believe that we can finish the project ahead of schedule.",
+        "common_misspellings": [
+            "beleive",
+            "belive"
+        ]
+    },
+    {
+        "word": "beneficial",
+        "part_of_speech": "adjective",
+        "sample_context": "Regular exercise is highly beneficial for cardiovascular health.",
+        "common_misspellings": [
+            "benefical",
+            "benificial"
+        ]
+    },
+    {
+        "word": "bizarre",
+        "part_of_speech": "adjective",
+        "sample_context": "The witness described a sequence of bizarre events leading up to the crime.",
+        "common_misspellings": [
+            "bizzare",
+            "bizar"
+        ]
+    },
+    {
+        "word": "boundary",
+        "part_of_speech": "noun",
+        "sample_context": "The river serves as a natural boundary between the two countries.",
+        "common_misspellings": [
+            "boundery",
+            "boundry"
+        ]
+    },
+    {
+        "word": "business",
+        "part_of_speech": "noun",
+        "sample_context": "She opened a small retail business in the downtown district.",
+        "common_misspellings": [
+            "buisness",
+            "buissness",
+            "busines"
+        ]
+    },
+    {
+        "word": "calendar",
+        "part_of_speech": "noun",
+        "sample_context": "Please check your calendar to see if you are free on Thursday.",
+        "common_misspellings": [
+            "calender",
+            "calander"
+        ]
+    },
+    {
+        "word": "camouflage",
+        "part_of_speech": "noun",
+        "sample_context": "The lizard's natural camouflage makes it nearly invisible on the bark.",
+        "common_misspellings": [
+            "camoflage",
+            "camoflauge"
+        ]
+    },
+    {
+        "word": " Caribbean",
+        "part_of_speech": "noun",
+        "sample_context": "They planned a luxurious vacation to a tropical island in the Caribbean.",
+        "common_misspellings": [
+            "Carribean",
+            "Caribean"
+        ]
+    },
+    {
+        "word": "category",
+        "part_of_speech": "noun",
+        "sample_context": "The film was nominated in the best documentary category.",
+        "common_misspellings": [
+            "catagory",
+            "catagery"
+        ]
+    },
+    {
+        "word": "cemetery",
+        "part_of_speech": "noun",
+        "sample_context": "The historical society restored the headstones in the local cemetery.",
+        "common_misspellings": [
+            "cemetary",
+            "cemetary"
+        ]
+    },
+    {
+        "word": "changeable",
+        "part_of_speech": "adjective",
+        "sample_context": "The weather in this mountainous region is highly changeable.",
+        "common_misspellings": [
+            "changable",
+            "changeble"
+        ]
+    },
+    {
+        "word": "column",
+        "part_of_speech": "noun",
+        "sample_context": "She writes a weekly advice column for the national newspaper.",
+        "common_misspellings": [
+            "colum",
+            "collumn"
+        ]
+    },
+    {
+        "word": "coming",
+        "part_of_speech": "verb",
+        "sample_context": "They are coming over for dinner this Friday evening.",
+        "common_misspellings": [
+            "comming"
+        ]
+    },
+    {
+        "word": "committed",
+        "part_of_speech": "adjective",
+        "sample_context": "He is fully committed to finishing his degree this semester.",
+        "common_misspellings": [
+            "comitted",
+            "commited"
+        ]
+    },
+    {
+        "word": "committee",
+        "part_of_speech": "noun",
+        "sample_context": "The finance committee will meet tomorrow to discuss the budget.",
+        "common_misspellings": [
+            "comittee",
+            "commitee"
+        ]
+    },
+    {
+        "word": "completely",
+        "part_of_speech": "adverb",
+        "sample_context": "The ancient ruins were completely covered by dense jungle.",
+        "common_misspellings": [
+            "completly",
+            "compleatly"
+        ]
+    },
+    {
+        "word": "conscience",
+        "part_of_speech": "noun",
+        "sample_context": "His guilty conscience compelled him to confess to the mistake.",
+        "common_misspellings": [
+            "concience",
+            "consience"
+        ]
+    },
+    {
+        "word": "conscious",
+        "part_of_speech": "adjective",
+        "sample_context": "The patient remained conscious throughout the surgical procedure.",
+        "common_misspellings": [
+            "concious",
+            "consious"
+        ]
+    },
+    {
+        "word": "consensus",
+        "part_of_speech": "noun",
+        "sample_context": "The board members reached a consensus after hours of debate.",
+        "common_misspellings": [
+            "concensus",
+            "consencus"
+        ]
+    },
+    {
+        "word": "controversy",
+        "part_of_speech": "noun",
+        "sample_context": "The new tax policy caused widespread controversy among the citizens.",
+        "common_misspellings": [
+            "contraversy",
+            "controvercy"
+        ]
+    },
+    {
+        "word": "convenience",
+        "part_of_speech": "noun",
+        "sample_context": "The store is located downtown for the convenience of local shoppers.",
+        "common_misspellings": [
+            "convinience",
+            "conveniance"
+        ]
+    },
+    {
+        "word": "curiosity",
+        "part_of_speech": "noun",
+        "sample_context": "Her natural curiosity led her to pursue a career in scientific research.",
+        "common_misspellings": [
+            "curiousity",
+            "curiocity"
+        ]
+    },
+    {
+        "word": "deceive",
+        "part_of_speech": "verb",
+        "sample_context": "The scammer attempted to deceive the elderly couple out of their savings.",
+        "common_misspellings": [
+            "decieve",
+            "deceeve"
+        ]
+    },
+    {
+        "word": "decide",
+        "part_of_speech": "verb",
+        "sample_context": "You must decide which career path you want to follow.",
+        "common_misspellings": [
+            "deside",
+            "descide"
+        ]
+    },
+    {
+        "word": "definite",
+        "part_of_speech": "adjective",
+        "sample_context": "We need a definite answer by the end of the business day.",
+        "common_misspellings": [
+            "definate",
+            "definit"
+        ]
+    },
+    {
+        "word": "definitely",
+        "part_of_speech": "adverb",
+        "sample_context": "I will definitely be attending the conference next month.",
+        "common_misspellings": [
+            "definately",
+            "definitly",
+            "defiantly"
+        ]
+    },
+    {
+        "word": "desperate",
+        "part_of_speech": "adjective",
+        "sample_context": "The stranded hikers were in desperate need of food and water.",
+        "common_misspellings": [
+            "desparate",
+            "desprate"
+        ]
+    },
+    {
+        "word": "difference",
+        "part_of_speech": "noun",
+        "sample_context": "There is a noticeable difference in quality between the two products.",
+        "common_misspellings": [
+            "differance",
+            "diffrence"
+        ]
+    },
+    {
+        "word": "dilemma",
+        "part_of_speech": "noun",
+        "sample_context": "The ethical dilemma forced the board to rethink their strategy.",
+        "common_misspellings": [
+            "dilema",
+            "dillemma"
+        ]
+    },
+    {
+        "word": "disappear",
+        "part_of_speech": "verb",
+        "sample_context": "The magician made the rabbit disappear in a puff of smoke.",
+        "common_misspellings": [
+            "dissapear",
+            "disapear"
+        ]
+    },
+    {
+        "word": "disappoint",
+        "part_of_speech": "verb",
+        "sample_context": "I hate to disappoint you, but the tickets are entirely sold out.",
+        "common_misspellings": [
+            "dissapoint",
+            "disapoint"
+        ]
+    },
+    {
+        "word": "disastrous",
+        "part_of_speech": "adjective",
+        "sample_context": "The hurricane had a disastrous impact on the coastal infrastructure.",
+        "common_misspellings": [
+            "disasterous",
+            "disastruous"
+        ]
+    },
+    {
+        "word": "discipline",
+        "part_of_speech": "noun",
+        "sample_context": "Martial arts require a great deal of physical and mental discipline.",
+        "common_misspellings": [
+            "disipline",
+            "decispline"
+        ]
+    },
+    {
+        "word": "drunkenness",
+        "part_of_speech": "noun",
+        "sample_context": "Public drunkenness is strictly prohibited in the city center.",
+        "common_misspellings": [
+            "drunkeness",
+            "drunkness"
+        ]
+    },
+    {
+        "word": "ecstasy",
+        "part_of_speech": "noun",
+        "sample_context": "The winning team was in a state of pure ecstasy after the final whistle.",
+        "common_misspellings": [
+            "ecstacy",
+            "extasy"
+        ]
+    },
+    {
+        "word": "eighth",
+        "part_of_speech": "noun",
+        "sample_context": "He finished in eighth place during the final marathon race.",
+        "common_misspellings": [
+            "eigth",
+            "eight"
+        ]
+    },
+    {
+        "word": "embarrass",
+        "part_of_speech": "verb",
+        "sample_context": "He didn't want to embarrass his friend in front of the entire crowd.",
+        "common_misspellings": [
+            "embarass",
+            "embaress"
+        ]
+    },
+    {
+        "word": "environment",
+        "part_of_speech": "noun",
+        "sample_context": "We must take immediate action to protect our natural environment.",
+        "common_misspellings": [
+            "enviroment",
+            "enviornment"
+        ]
+    },
+    {
+        "word": "equipment",
+        "part_of_speech": "noun",
+        "sample_context": "The laboratory upgraded its safety equipment to meet new standards.",
+        "common_misspellings": [
+            "equiptment",
+            "equiment"
+        ]
+    },
+    {
+        "word": "exceed",
+        "part_of_speech": "verb",
+        "sample_context": "The final cost of the project should not exceed the allocated budget.",
+        "common_misspellings": [
+            "excede",
+            "exeid"
+        ]
+    },
+    {
+        "word": "excellent",
+        "part_of_speech": "adjective",
+        "sample_context": "She submitted an excellent proposal that won the contract.",
+        "common_misspellings": [
+            "excellant",
+            "exellent"
+        ]
+    },
+    {
+        "word": "exception",
+        "part_of_speech": "noun",
+        "sample_context": "Everyone must follow the rules, with absolutely no exception.",
+        "common_misspellings": [
+            "exeption",
+            "ecception"
+        ]
+    },
+    {
+        "word": "exercise",
+        "part_of_speech": "verb",
+        "sample_context": "The doctor advised him to exercise for at least thirty minutes a day.",
+        "common_misspellings": [
+            "excercise",
+            "exersise"
+        ]
+    },
+    {
+        "word": "exhausted",
+        "part_of_speech": "adjective",
+        "sample_context": "After the twelve-hour shift, the nurses were completely exhausted.",
+        "common_misspellings": [
+            "exausted",
+            "exhasted"
+        ]
+    },
+    {
+        "word": "exhilarate",
+        "part_of_speech": "verb",
+        "sample_context": "The fast-paced roller coaster is designed to exhilarate the riders.",
+        "common_misspellings": [
+            "exhilerate",
+            "exilerate"
+        ]
+    },
+    {
+        "word": "existence",
+        "part_of_speech": "noun",
+        "sample_context": "The ancient ruins prove the existence of an early civilization.",
+        "common_misspellings": [
+            "existance",
+            "existense"
+        ]
+    },
+    {
+        "word": "experience",
+        "part_of_speech": "noun",
+        "sample_context": "He has over ten years of experience in software development.",
+        "common_misspellings": [
+            "experiance",
+            "experiense"
+        ]
+    },
+    {
+        "word": "experiment",
+        "part_of_speech": "noun",
+        "sample_context": "The chemistry experiment yielded highly unexpected results.",
+        "common_misspellings": [
+            "expirement",
+            "experament"
+        ]
+    },
+    {
+        "word": "explanation",
+        "part_of_speech": "noun",
+        "sample_context": "The professor provided a detailed explanation of the theory.",
+        "common_misspellings": [
+            "explaination",
+            "expanation"
+        ]
+    },
+    {
+        "word": "extremely",
+        "part_of_speech": "adverb",
+        "sample_context": "The weather conditions on the mountain were extremely harsh.",
+        "common_misspellings": [
+            "extremly",
+            "extreamly"
+        ]
+    },
+    {
+        "word": "familiar",
+        "part_of_speech": "adjective",
+        "sample_context": "The layout of the new software felt surprisingly familiar.",
+        "common_misspellings": [
+            "familar",
+            "farmiliar"
+        ]
+    },
+    {
+        "word": "fascinate",
+        "part_of_speech": "verb",
+        "sample_context": "The intricate details of the clockwork mechanism fascinate him.",
+        "common_misspellings": [
+            "facinate",
+            "fassinate"
+        ]
+    },
+    {
+        "word": "February",
+        "part_of_speech": "noun",
+        "sample_context": "The annual conference is scheduled for the second week of February.",
+        "common_misspellings": [
+            "Febuary",
+            "Febrary"
+        ]
+    },
+    {
+        "word": "fiery",
+        "part_of_speech": "adjective",
+        "sample_context": "The dragon breathed a fiery stream of destruction across the village.",
+        "common_misspellings": [
+            "firey",
+            "firy"
+        ]
+    },
+    {
+        "word": "finally",
+        "part_of_speech": "adverb",
+        "sample_context": "After hours of deliberation, the jury finally reached a verdict.",
+        "common_misspellings": [
+            "finaly",
+            "finnaly"
+        ]
+    },
+    {
+        "word": "fluorescent",
+        "part_of_speech": "adjective",
+        "sample_context": "The office was brightly lit by harsh fluorescent ceiling lights.",
+        "common_misspellings": [
+            "flourescent",
+            "florescent"
+        ]
+    },
+    {
+        "word": "foreign",
+        "part_of_speech": "adjective",
+        "sample_context": "Learning a foreign language requires consistent daily practice.",
+        "common_misspellings": [
+            "foriegn",
+            "forigen"
+        ]
+    },
+    {
+        "word": "foresee",
+        "part_of_speech": "verb",
+        "sample_context": "We did not foresee the sudden collapse of the housing market.",
+        "common_misspellings": [
+            "forsee",
+            "forese"
+        ]
+    },
+    {
+        "word": "forty",
+        "part_of_speech": "noun",
+        "sample_context": "There are exactly forty participants registered for the workshop.",
+        "common_misspellings": [
+            "fourty",
+            "fortey"
+        ]
+    },
+    {
+        "word": "forward",
+        "part_of_speech": "adverb",
+        "sample_context": "Please move your vehicle forward to make room for others.",
+        "common_misspellings": [
+            "foward",
+            "foreward"
+        ]
+    },
+    {
+        "word": "friend",
+        "part_of_speech": "noun",
+        "sample_context": "A true friend will stand by your side during difficult times.",
+        "common_misspellings": [
+            "freind",
+            "frend"
+        ]
+    },
+    {
+        "word": "fulfill",
+        "part_of_speech": "verb",
+        "sample_context": "The company promised to fulfill all backorders by next week.",
+        "common_misspellings": [
+            "fullfil",
+            "fulfil"
+        ]
+    },
+    {
+        "word": "gauge",
+        "part_of_speech": "noun",
+        "sample_context": "The pressure gauge on the boiler indicated a critical failure.",
+        "common_misspellings": [
+            "guage",
+            "gage"
+        ]
+    },
+    {
+        "word": "generally",
+        "part_of_speech": "adverb",
+        "sample_context": "The public generally approves of the new infrastructure bill.",
+        "common_misspellings": [
+            "generaley",
+            "generaly"
+        ]
+    },
+    {
+        "word": "government",
+        "part_of_speech": "noun",
+        "sample_context": "The federal government issued a mandate regarding clean energy.",
+        "common_misspellings": [
+            "goverment",
+            "governent"
+        ]
+    },
+    {
+        "word": "grammar",
+        "part_of_speech": "noun",
+        "sample_context": "Proper grammar is essential when drafting professional emails.",
+        "common_misspellings": [
+            "grammer",
+            "gramar"
+        ]
+    },
+    {
+        "word": "grateful",
+        "part_of_speech": "adjective",
+        "sample_context": "We are extremely grateful for the generous community donations.",
+        "common_misspellings": [
+            "greatful",
+            "gratefull"
+        ]
+    },
+    {
+        "word": "guarantee",
+        "part_of_speech": "noun",
+        "sample_context": "The appliance comes with a strict two-year manufacturer's guarantee.",
+        "common_misspellings": [
+            "garantee",
+            "gaurantee",
+            "garentee"
+        ]
+    },
+    {
+        "word": "guidance",
+        "part_of_speech": "noun",
+        "sample_context": "The intern sought guidance from a senior software engineer.",
+        "common_misspellings": [
+            "guidence",
+            "guidince"
+        ]
+    },
+    {
+        "word": "happened",
+        "part_of_speech": "verb",
+        "sample_context": "Nobody knows exactly what happened on the night of the burglary.",
+        "common_misspellings": [
+            "hapened",
+            "happend"
+        ]
+    },
+    {
+        "word": "harass",
+        "part_of_speech": "verb",
+        "sample_context": "It is illegal for debt collectors to harass individuals over the phone.",
+        "common_misspellings": [
+            "harrass",
+            "haras"
+        ]
+    },
+    {
+        "word": "height",
+        "part_of_speech": "noun",
+        "sample_context": "The sheer height of the mountain intimidated the novice climbers.",
+        "common_misspellings": [
+            "hieght",
+            "heigth"
+        ]
+    },
+    {
+        "word": "heroes",
+        "part_of_speech": "noun",
+        "sample_context": "The firefighters who saved the building were hailed as local heroes.",
+        "common_misspellings": [
+            "heros",
+            "hero's"
+        ]
+    },
+    {
+        "word": "hierarchy",
+        "part_of_speech": "noun",
+        "sample_context": "The rigid corporate hierarchy made upward mobility nearly impossible.",
+        "common_misspellings": [
+            "heirarchy",
+            "hierachy"
+        ]
+    },
+    {
+        "word": "humorous",
+        "part_of_speech": "adjective",
+        "sample_context": "The speaker began the presentation with a highly humorous anecdote.",
+        "common_misspellings": [
+            "humerous",
+            "humourous"
+        ]
+    },
+    {
+        "word": "hygiene",
+        "part_of_speech": "noun",
+        "sample_context": "Strict dental hygiene is required to prevent severe tooth decay.",
+        "common_misspellings": [
+            "hygeine",
+            "hygene"
+        ]
+    },
+    {
+        "word": "hypocrisy",
+        "part_of_speech": "noun",
+        "sample_context": "The blatant hypocrisy of the politician's actions angered the voters.",
+        "common_misspellings": [
+            "hipocrisy",
+            "hypocricy"
+        ]
+    },
+    {
+        "word": "ignorance",
+        "part_of_speech": "noun",
+        "sample_context": "The judge declared that ignorance of the law is no valid excuse.",
+        "common_misspellings": [
+            "ignorence",
+            "ignorense"
+        ]
+    },
+    {
+        "word": "imaginary",
+        "part_of_speech": "adjective",
+        "sample_context": "The child spent hours playing with his completely imaginary friend.",
+        "common_misspellings": [
+            "imaginery",
+            "imaginry"
+        ]
+    },
+    {
+        "word": "immediately",
+        "part_of_speech": "adverb",
+        "sample_context": "The manager demanded that the error be corrected immediately.",
+        "common_misspellings": [
+            "imediately",
+            "immediatly"
+        ]
+    },
+    {
+        "word": "incidentally",
+        "part_of_speech": "adverb",
+        "sample_context": "Incidentally, I ran into your brother at the supermarket today.",
+        "common_misspellings": [
+            "incidently",
+            "incidantally"
+        ]
+    },
+    {
+        "word": "independent",
+        "part_of_speech": "adjective",
+        "sample_context": "The country fought a long war to become an independent nation.",
+        "common_misspellings": [
+            "independant",
+            "indipendent"
+        ]
+    },
+    {
+        "word": "indispensable",
+        "part_of_speech": "adjective",
+        "sample_context": "Her technical expertise made her absolutely indispensable to the team.",
+        "common_misspellings": [
+            "indispensible",
+            "indespensable"
+        ]
+    },
+    {
+        "word": "inoculate",
+        "part_of_speech": "verb",
+        "sample_context": "The clinic will inoculate the entire staff against the seasonal flu.",
+        "common_misspellings": [
+            "innoculate",
+            "inocculate"
+        ]
+    },
+    {
+        "word": "intelligence",
+        "part_of_speech": "noun",
+        "sample_context": "Artificial intelligence is rapidly transforming the tech industry.",
+        "common_misspellings": [
+            "inteligence",
+            "intelligance"
+        ]
+    },
+    {
+        "word": "interesting",
+        "part_of_speech": "adjective",
+        "sample_context": "The documentary provided an incredibly interesting perspective on nature.",
+        "common_misspellings": [
+            "intresting",
+            "intersting"
+        ]
+    },
+    {
+        "word": "interfere",
+        "part_of_speech": "verb",
+        "sample_context": "We asked the neighbors not to interfere with the construction work.",
+        "common_misspellings": [
+            "interfear",
+            "interfeer"
+        ]
+    },
+    {
+        "word": "interrupt",
+        "part_of_speech": "verb",
+        "sample_context": "Please do not interrupt the speaker until the presentation concludes.",
+        "common_misspellings": [
+            "interupt",
+            "interrrupt"
+        ]
+    },
+    {
+        "word": "irrelevant",
+        "part_of_speech": "adjective",
+        "sample_context": "The evidence presented by the defense was deemed completely irrelevant.",
+        "common_misspellings": [
+            "irrevelant",
+            "irrelavent"
+        ]
+    },
+    {
+        "word": "island",
+        "part_of_speech": "noun",
+        "sample_context": "The shipwreck survivors were stranded on a deserted tropical island.",
+        "common_misspellings": [
+            "iland",
+            "iseland"
+        ]
+    },
+    {
+        "word": "jealousy",
+        "part_of_speech": "noun",
+        "sample_context": "Professional jealousy often ruins highly collaborative work environments.",
+        "common_misspellings": [
+            "jelousy",
+            "jealosy"
+        ]
+    },
+    {
+        "word": "jewelry",
+        "part_of_speech": "noun",
+        "sample_context": "The antique jewelry was valued at over one million dollars.",
+        "common_misspellings": [
+            "jewelery",
+            "jewlery"
+        ]
+    },
+    {
+        "word": "judgment",
+        "part_of_speech": "noun",
+        "sample_context": "The court's final judgment was delayed pending further forensic evidence.",
+        "common_misspellings": [
+            "judgement",
+            "jugment"
+        ]
+    },
+    {
+        "word": "knowledge",
+        "part_of_speech": "noun",
+        "sample_context": "His extensive knowledge of local history made him a great tour guide.",
+        "common_misspellings": [
+            "knoledge",
+            "knowlege"
+        ]
+    },
+    {
+        "word": "laboratory",
+        "part_of_speech": "noun",
+        "sample_context": "The chemical samples were sent to an independent laboratory for testing.",
+        "common_misspellings": [
+            "labortory",
+            "labratory"
+        ]
+    },
+    {
+        "word": "leisure",
+        "part_of_speech": "noun",
+        "sample_context": "In his limited leisure time, he enjoys painting watercolor landscapes.",
+        "common_misspellings": [
+            "liesure",
+            "lezure"
+        ]
+    },
+    {
+        "word": "length",
+        "part_of_speech": "noun",
+        "sample_context": "We need to accurately measure the total length of the wooden beam.",
+        "common_misspellings": [
+            "lenght",
+            "lengh"
+        ]
+    },
+    {
+        "word": "liaison",
+        "part_of_speech": "noun",
+        "sample_context": "She acted as the primary diplomatic liaison between the two nations.",
+        "common_misspellings": [
+            "liason",
+            "laiason"
+        ]
+    },
+    {
+        "word": "library",
+        "part_of_speech": "noun",
+        "sample_context": "The university library houses the largest collection of medieval manuscripts.",
+        "common_misspellings": [
+            "libary",
+            "librery"
+        ]
+    },
+    {
+        "word": "license",
+        "part_of_speech": "noun",
+        "sample_context": "You must obtain a commercial license before operating the heavy machinery.",
+        "common_misspellings": [
+            "lisence",
+            "licence"
+        ]
+    },
+    {
+        "word": "lightning",
+        "part_of_speech": "noun",
+        "sample_context": "The old oak tree was completely split in half by a bolt of lightning.",
+        "common_misspellings": [
+            "lightening",
+            "lighting"
+        ]
+    },
+    {
+        "word": "loneliness",
+        "part_of_speech": "noun",
+        "sample_context": "The prolonged isolation resulted in severe feelings of loneliness.",
+        "common_misspellings": [
+            "lonliness",
+            "lonelyness"
+        ]
+    },
+    {
+        "word": "maintenance",
+        "part_of_speech": "noun",
+        "sample_context": "Routine infrastructure maintenance is essential to prevent system failures.",
+        "common_misspellings": [
+            "maintainance",
+            "maintenence"
+        ]
+    },
+    {
+        "word": "maneuver",
+        "part_of_speech": "verb",
+        "sample_context": "The pilot had to quickly maneuver the aircraft out of the danger zone.",
+        "common_misspellings": [
+            "manouver",
+            "maneuvre"
+        ]
+    },
+    {
+        "word": "marriage",
+        "part_of_speech": "noun",
+        "sample_context": "Their long and happy marriage was celebrated with a massive anniversary party.",
+        "common_misspellings": [
+            "marrage",
+            "marraige"
+        ]
+    },
+    {
+        "word": "mathematics",
+        "part_of_speech": "noun",
+        "sample_context": "Advanced mathematics is a strict prerequisite for the engineering program.",
+        "common_misspellings": [
+            "mathmatics",
+            "matematics"
+        ]
+    },
+    {
+        "word": "medicine",
+        "part_of_speech": "noun",
+        "sample_context": "The pharmacy dispensed the necessary medicine to treat the bacterial infection.",
+        "common_misspellings": [
+            "medicen",
+            "medecine"
+        ]
+    },
+    {
+        "word": "medieval",
+        "part_of_speech": "adjective",
+        "sample_context": "The castle is a perfect example of authentic medieval architecture.",
+        "common_misspellings": [
+            "mideval",
+            "medival"
+        ]
+    },
+    {
+        "word": "memento",
+        "part_of_speech": "noun",
+        "sample_context": "She kept the silver locket as a precious memento of her grandmother.",
+        "common_misspellings": [
+            "momento",
+            "mimento"
+        ]
+    },
+    {
+        "word": "millennium",
+        "part_of_speech": "noun",
+        "sample_context": "The transition into the new millennium was celebrated globally.",
+        "common_misspellings": [
+            "millenium",
+            "milennium"
+        ]
+    },
+    {
+        "word": "miniature",
+        "part_of_speech": "adjective",
+        "sample_context": "The museum featured a sprawling, perfectly detailed miniature city.",
+        "common_misspellings": [
+            "miniture",
+            "minature"
+        ]
+    },
+    {
+        "word": "minuscule",
+        "part_of_speech": "adjective",
+        "sample_context": "The error was practically minuscule and did not affect the final calculation.",
+        "common_misspellings": [
+            "miniscule",
+            "minuscle"
+        ]
+    },
+    {
+        "word": "mischievous",
+        "part_of_speech": "adjective",
+        "sample_context": "The mischievous puppy managed to chew through three pairs of shoes.",
+        "common_misspellings": [
+            "mischevious",
+            "mischivous"
+        ]
+    },
+    {
+        "word": "misspell",
+        "part_of_speech": "verb",
+        "sample_context": "It is surprisingly common for adults to repeatedly misspell everyday words.",
+        "common_misspellings": [
+            "mispell",
+            "misspel"
+        ]
+    },
+    {
+        "word": "mortgage",
+        "part_of_speech": "noun",
+        "sample_context": "The young couple struggled to secure a favorable mortgage rate.",
+        "common_misspellings": [
+            "morgage",
+            "morgadge"
+        ]
+    },
+    {
+        "word": "naturally",
+        "part_of_speech": "adverb",
+        "sample_context": "The dark wood will naturally darken even further as it ages.",
+        "common_misspellings": [
+            "naturaly",
+            "natually"
+        ]
+    },
+    {
+        "word": "necessary",
+        "part_of_speech": "adjective",
+        "sample_context": "It is absolutely necessary that you sign the contract by tomorrow.",
+        "common_misspellings": [
+            "necesary",
+            "neccesary",
+            "necessery"
+        ]
+    },
+    {
+        "word": "neighbor",
+        "part_of_speech": "noun",
+        "sample_context": "The friendly neighbor offered to watch their dog during the vacation.",
+        "common_misspellings": [
+            "nieghbor",
+            "neigbor"
+        ]
+    },
+    {
+        "word": "noticeable",
+        "part_of_speech": "adjective",
+        "sample_context": "There was a highly noticeable drop in the temperature after sunset.",
+        "common_misspellings": [
+            "noticable",
+            "noticeble"
+        ]
+    },
+    {
+        "word": "occasionally",
+        "part_of_speech": "adverb",
+        "sample_context": "They only occasionally dine out, preferring to cook meals at home.",
+        "common_misspellings": [
+            "occassionally",
+            "ocasionally"
+        ]
+    },
+    {
+        "word": "occurrence",
+        "part_of_speech": "noun",
+        "sample_context": "The rare solar eclipse is a phenomenal astronomical occurrence.",
+        "common_misspellings": [
+            "occurence",
+            "ocurrence"
+        ]
+    },
+    {
+        "word": "omission",
+        "part_of_speech": "noun",
+        "sample_context": "The omission of the safety clause in the contract was a grave mistake.",
+        "common_misspellings": [
+            "ommision",
+            "ommission"
+        ]
+    },
+    {
+        "word": "opportunity",
+        "part_of_speech": "noun",
+        "sample_context": "The internship provided an incredible opportunity to network with executives.",
+        "common_misspellings": [
+            "oportunity",
+            "oppertunity"
+        ]
+    },
+    {
+        "word": "original",
+        "part_of_speech": "adjective",
+        "sample_context": "The museum displayed the original manuscript rather than a printed copy.",
+        "common_misspellings": [
+            "origanal",
+            "orignal"
+        ]
+    },
+    {
+        "word": "outrageous",
+        "part_of_speech": "adjective",
+        "sample_context": "The prices at the exclusive boutique were considered completely outrageous.",
+        "common_misspellings": [
+            "outragous",
+            "outragious"
+        ]
+    },
+    {
+        "word": "parallel",
+        "part_of_speech": "adjective",
+        "sample_context": "The two train tracks run perfectly parallel for over fifty miles.",
+        "common_misspellings": [
+            "paralell",
+            "parellel"
+        ]
+    },
+    {
+        "word": "parliament",
+        "part_of_speech": "noun",
+        "sample_context": "The prime minister dissolved parliament to call for an early election.",
+        "common_misspellings": [
+            "parliment",
+            "parlaiment"
+        ]
+    },
+    {
+        "word": "pastime",
+        "part_of_speech": "noun",
+        "sample_context": "Reading classic literature quickly became her absolute favorite pastime.",
+        "common_misspellings": [
+            "passtime",
+            "pasttime"
+        ]
+    },
+    {
+        "word": "peaceable",
+        "part_of_speech": "adjective",
+        "sample_context": "The two warring factions finally reached a sustainable, peaceable agreement.",
+        "common_misspellings": [
+            "peacable",
+            "peaceble"
+        ]
+    },
+    {
+        "word": "peculiar",
+        "part_of_speech": "adjective",
+        "sample_context": "The antique clock had a very peculiar, almost haunting chime.",
+        "common_misspellings": [
+            "peculier",
+            "piculiar"
+        ]
+    },
+    {
+        "word": "penetrate",
+        "part_of_speech": "verb",
+        "sample_context": "The armor-piercing rounds were specifically designed to penetrate solid steel.",
+        "common_misspellings": [
+            "penatrate",
+            "penetrate"
+        ]
+    },
+    {
+        "word": "perceive",
+        "part_of_speech": "verb",
+        "sample_context": "Cats can perceive incredibly subtle movements in near-total darkness.",
+        "common_misspellings": [
+            "percieve",
+            "persieve"
+        ]
+    },
+    {
+        "word": "performance",
+        "part_of_speech": "noun",
+        "sample_context": "The lead actor delivered a truly unforgettable theatrical performance.",
+        "common_misspellings": [
+            "performence",
+            "performants"
+        ]
+    },
+    {
+        "word": "permanent",
+        "part_of_speech": "adjective",
+        "sample_context": "The heavy ink left a highly visible, completely permanent stain on the rug.",
+        "common_misspellings": [
+            "permenant",
+            "perminant"
+        ]
+    },
+    {
+        "word": "perseverance",
+        "part_of_speech": "noun",
+        "sample_context": "Winning the marathon required years of intense physical perseverance.",
+        "common_misspellings": [
+            "perseverence",
+            "perserverance"
+        ]
+    },
+    {
+        "word": "personnel",
+        "part_of_speech": "noun",
+        "sample_context": "Only authorized security personnel are permitted beyond this checkpoint.",
+        "common_misspellings": [
+            "personel",
+            "personell"
+        ]
+    },
+    {
+        "word": "physical",
+        "part_of_speech": "adjective",
+        "sample_context": "The demanding job requires tremendous amounts of raw physical strength.",
+        "common_misspellings": [
+            "phisical",
+            "physcal"
+        ]
+    },
+    {
+        "word": "physician",
+        "part_of_speech": "noun",
+        "sample_context": "The attending physician quickly diagnosed the rare autoimmune condition.",
+        "common_misspellings": [
+            "physican",
+            "phisician"
+        ]
+    },
+    {
+        "word": "pigeon",
+        "part_of_speech": "noun",
+        "sample_context": "The grey pigeon eagerly pecked at the scattered breadcrumbs on the sidewalk.",
+        "common_misspellings": [
+            "pidgin",
+            "pigion"
+        ]
+    },
+    {
+        "word": "playwright",
+        "part_of_speech": "noun",
+        "sample_context": "The celebrated playwright refused to allow modern adaptations of his work.",
+        "common_misspellings": [
+            "playright",
+            "playwrite"
+        ]
+    },
+    {
+        "word": "possession",
+        "part_of_speech": "noun",
+        "sample_context": "The rare painting became the museum's single most prized possession.",
+        "common_misspellings": [
+            "posession",
+            "posesion"
+        ]
+    },
+    {
+        "word": "potatoes",
+        "part_of_speech": "noun",
+        "sample_context": "The farmer harvested massive sacks of sweet potatoes before the frost.",
+        "common_misspellings": [
+            "potatos",
+            "potatoe"
+        ]
+    },
+    {
+        "word": "precede",
+        "part_of_speech": "verb",
+        "sample_context": "Intense lightning flashes usually precede the deafening crack of thunder.",
+        "common_misspellings": [
+            "preceed",
+            "preseed"
+        ]
+    },
+    {
+        "word": "preference",
+        "part_of_speech": "noun",
+        "sample_context": "Her strong preference was to conduct the meeting entirely in person.",
+        "common_misspellings": [
+            "preferance",
+            "prefference"
+        ]
+    },
+    {
+        "word": "prejudice",
+        "part_of_speech": "noun",
+        "sample_context": "The discriminatory policy was rooted entirely in racial prejudice.",
+        "common_misspellings": [
+            "predjudice",
+            "predujice"
+        ]
+    },
+    {
+        "word": "presence",
+        "part_of_speech": "noun",
+        "sample_context": "The monarch's sudden presence immediately silenced the chaotic banquet hall.",
+        "common_misspellings": [
+            "presense",
+            "presants"
+        ]
+    },
+    {
+        "word": "privilege",
+        "part_of_speech": "noun",
+        "sample_context": "Executive immunity is a highly specific legal privilege granted to diplomats.",
+        "common_misspellings": [
+            "priviledge",
+            "privelege"
+        ]
+    },
+    {
+        "word": "probably",
+        "part_of_speech": "adverb",
+        "sample_context": "If the severe storms continue, the flight will probably be entirely canceled.",
+        "common_misspellings": [
+            "probly",
+            "probabally"
+        ]
+    },
+    {
+        "word": "proceed",
+        "part_of_speech": "verb",
+        "sample_context": "Once the security check clears, you may proceed directly to your gate.",
+        "common_misspellings": [
+            "procede",
+            "procead"
+        ]
+    },
+    {
+        "word": "pronunciation",
+        "part_of_speech": "noun",
+        "sample_context": "The advanced linguistic software analyzes regional pronunciation patterns.",
+        "common_misspellings": [
+            "pronounciation",
+            "pronunciation"
+        ]
+    },
+    {
+        "word": "publicly",
+        "part_of_speech": "adverb",
+        "sample_context": "The disgraced CEO was ultimately forced to apologize publicly.",
+        "common_misspellings": [
+            "publically",
+            "pubicly"
+        ]
+    },
+    {
+        "word": "pursue",
+        "part_of_speech": "verb",
+        "sample_context": "The detective decided to aggressively pursue the newly uncovered lead.",
+        "common_misspellings": [
+            "persue",
+            "pursu"
+        ]
+    },
+    {
+        "word": "quarantine",
+        "part_of_speech": "noun",
+        "sample_context": "The infected livestock were immediately placed under strict medical quarantine.",
+        "common_misspellings": [
+            "quarentine",
+            "quarantin"
+        ]
+    },
+    {
+        "word": "questionnaire",
+        "part_of_speech": "noun",
+        "sample_context": "Patients were required to fill out a comprehensive medical questionnaire.",
+        "common_misspellings": [
+            "questionaire",
+            "questionnare"
+        ]
+    },
+    {
+        "word": "queue",
+        "part_of_speech": "noun",
+        "sample_context": "The frustrated customers stood in a massively long queue outside the store.",
+        "common_misspellings": [
+            "que",
+            "queu"
+        ]
+    },
+    {
+        "word": "quiet",
+        "part_of_speech": "adjective",
+        "sample_context": "The librarian strictly demanded that the students remain entirely quiet.",
+        "common_misspellings": [
+            "quite",
+            "qeuit"
+        ]
+    },
+    {
+        "word": "quite",
+        "part_of_speech": "adverb",
+        "sample_context": "The complex algebraic calculation was quite difficult to fully comprehend.",
+        "common_misspellings": [
+            "quiet",
+            "quight"
+        ]
+    },
+    {
+        "word": "receipt",
+        "part_of_speech": "noun",
+        "sample_context": "The external auditors demanded to see the physical receipt for the transaction.",
+        "common_misspellings": [
+            "reciept",
+            "receit"
+        ]
+    },
+    {
+        "word": "receive",
+        "part_of_speech": "verb",
+        "sample_context": "Did you successfully receive the encrypted file I emailed earlier?",
+        "common_misspellings": [
+            "recieve",
+            "receve"
+        ]
+    },
+    {
+        "word": "recommend",
+        "part_of_speech": "verb",
+        "sample_context": "The medical board will strongly recommend an immediate dietary change.",
+        "common_misspellings": [
+            "reccommend",
+            "recomend"
+        ]
+    },
+    {
+        "word": "reference",
+        "part_of_speech": "noun",
+        "sample_context": "The historian made a highly obscure reference to classical Greek philosophy.",
+        "common_misspellings": [
+            "referance",
+            "refference"
+        ]
+    },
+    {
+        "word": "referred",
+        "part_of_speech": "verb",
+        "sample_context": "The primary care doctor immediately referred the patient to a specialist.",
+        "common_misspellings": [
+            "refered",
+            "reffered"
+        ]
+    },
+    {
+        "word": "relevant",
+        "part_of_speech": "adjective",
+        "sample_context": "The prosecutor argued that the old evidence was no longer legally relevant.",
+        "common_misspellings": [
+            "relevent",
+            "revelant"
+        ]
+    },
+    {
+        "word": "religious",
+        "part_of_speech": "adjective",
+        "sample_context": "The sprawling ancient texts detailed highly complex religious ceremonies.",
+        "common_misspellings": [
+            "religous",
+            "religeous"
+        ]
+    },
+    {
+        "word": "remembrance",
+        "part_of_speech": "noun",
+        "sample_context": "A monument was heavily funded in remembrance of the fallen soldiers.",
+        "common_misspellings": [
+            "remembrence",
+            "rememberance"
+        ]
+    },
+    {
+        "word": "repetition",
+        "part_of_speech": "noun",
+        "sample_context": "Endless rote repetition is often required to fully master the violin.",
+        "common_misspellings": [
+            "repitition",
+            "repetion"
+        ]
+    },
+    {
+        "word": "restaurant",
+        "part_of_speech": "noun",
+        "sample_context": "The exclusive French restaurant is famous for its elaborate tasting menus.",
+        "common_misspellings": [
+            "restarant",
+            "restaraunt"
+        ]
+    },
+    {
+        "word": "rhythm",
+        "part_of_speech": "noun",
+        "sample_context": "The drummer maintained a highly complex, syncopated jazz rhythm.",
+        "common_misspellings": [
+            "rythm",
+            "rhythum"
+        ]
+    },
+    {
+        "word": "ridiculous",
+        "part_of_speech": "adjective",
+        "sample_context": "The demands made by the opposition were widely considered completely ridiculous.",
+        "common_misspellings": [
+            "ridiculus",
+            "rediculous"
+        ]
+    },
+    {
+        "word": "roommate",
+        "part_of_speech": "noun",
+        "sample_context": "Her college roommate constantly stayed up late typing extensive essays.",
+        "common_misspellings": [
+            "roomate",
+            "rommate"
+        ]
+    },
+    {
+        "word": "sacrifice",
+        "part_of_speech": "noun",
+        "sample_context": "The aggressive political strategy required a massive personal sacrifice.",
+        "common_misspellings": [
+            "sacrafice",
+            "sacrifise"
+        ]
+    },
+    {
+        "word": "safety",
+        "part_of_speech": "noun",
+        "sample_context": "Industrial workplace safety regulations were dramatically updated this year.",
+        "common_misspellings": [
+            "safty",
+            "saftey"
+        ]
+    },
+    {
+        "word": "salary",
+        "part_of_speech": "noun",
+        "sample_context": "The tech firm offered a highly competitive starting salary for the engineers.",
+        "common_misspellings": [
+            "salery",
+            "sallary"
+        ]
+    },
+    {
+        "word": "schedule",
+        "part_of_speech": "noun",
+        "sample_context": "The aggressive project schedule leaves absolutely no room for any delays.",
+        "common_misspellings": [
+            "shedule",
+            "schedual"
+        ]
+    },
+    {
+        "word": "science",
+        "part_of_speech": "noun",
+        "sample_context": "Advances in medical science have drastically increased global life expectancies.",
+        "common_misspellings": [
+            "scence",
+            "sience"
+        ]
+    },
+    {
+        "word": "scissors",
+        "part_of_speech": "noun",
+        "sample_context": "The tailor used razor-sharp scissors to completely sever the heavy fabric.",
+        "common_misspellings": [
+            "sissors",
+            "scisors"
+        ]
+    },
+    {
+        "word": "secretary",
+        "part_of_speech": "noun",
+        "sample_context": "The executive secretary meticulously organized the international corporate files.",
+        "common_misspellings": [
+            "secratary",
+            "secretery"
+        ]
+    },
+    {
+        "word": "seize",
+        "part_of_speech": "verb",
+        "sample_context": "The border patrol managed to seize a massive shipment of illegal contraband.",
+        "common_misspellings": [
+            "sieze",
+            "ceize"
+        ]
+    },
+    {
+        "word": "separate",
+        "part_of_speech": "adjective",
+        "sample_context": "The financial accounts were deliberately kept entirely separate from each other.",
+        "common_misspellings": [
+            "seperate",
+            "seperat"
+        ]
+    },
+    {
+        "word": "sergeant",
+        "part_of_speech": "noun",
+        "sample_context": "The stern drill sergeant aggressively demanded absolute physical perfection.",
+        "common_misspellings": [
+            "sargent",
+            "sergant"
+        ]
+    },
+    {
+        "word": "shining",
+        "part_of_speech": "adjective",
+        "sample_context": "The newly polished armor was brilliantly shining directly under the intense sun.",
+        "common_misspellings": [
+            "shinning",
+            "shineing"
+        ]
+    },
+    {
+        "word": "similar",
+        "part_of_speech": "adjective",
+        "sample_context": "The two rare butterfly species look remarkably similar to the untrained eye.",
+        "common_misspellings": [
+            "similiar",
+            "similer"
+        ]
+    },
+    {
+        "word": "sincerely",
+        "part_of_speech": "adverb",
+        "sample_context": "I sincerely apologize for the massive disruption caused by the system error.",
+        "common_misspellings": [
+            "sincerly",
+            "sincerley"
+        ]
+    },
+    {
+        "word": "skiing",
+        "part_of_speech": "noun",
+        "sample_context": "Professional alpine skiing requires intensely specialized heavy thermal gear.",
+        "common_misspellings": [
+            "sking",
+            "skieing"
+        ]
+    },
+    {
+        "word": "soldier",
+        "part_of_speech": "noun",
+        "sample_context": "The decorated veteran soldier recounted harrowing tales from the foreign war.",
+        "common_misspellings": [
+            "solider",
+            "solger"
+        ]
+    },
+    {
+        "word": "souvenir",
+        "part_of_speech": "noun",
+        "sample_context": "He purchased a highly overpriced decorative souvenir from the crowded gift shop.",
+        "common_misspellings": [
+            "souviner",
+            "sovenier"
+        ]
+    },
+    {
+        "word": "specifically",
+        "part_of_speech": "adverb",
+        "sample_context": "The new software patch was specifically designed to stop network intrusions.",
+        "common_misspellings": [
+            "specificly",
+            "specificaly"
+        ]
+    },
+    {
+        "word": "specimen",
+        "part_of_speech": "noun",
+        "sample_context": "The rare biological specimen was carefully preserved in formaldehyde.",
+        "common_misspellings": [
+            "speciman",
+            "specimin"
+        ]
+    },
+    {
+        "word": "sponsor",
+        "part_of_speech": "noun",
+        "sample_context": "The corporate sponsor generously provided millions to totally fund the charity gala.",
+        "common_misspellings": [
+            "sponser",
+            "sponcer"
+        ]
+    },
+    {
+        "word": "spontaneous",
+        "part_of_speech": "adjective",
+        "sample_context": "The massive crowd erupted into totally spontaneous and overwhelming applause.",
+        "common_misspellings": [
+            "spontaineous",
+            "spontanious"
+        ]
+    },
+    {
+        "word": "straight",
+        "part_of_speech": "adjective",
+        "sample_context": "Use a precision ruler to ensure the drawn line is completely straight.",
+        "common_misspellings": [
+            "strait",
+            "straigt"
+        ]
+    },
+    {
+        "word": "strategy",
+        "part_of_speech": "noun",
+        "sample_context": "The complex marketing strategy drastically improved their quarterly commercial sales.",
+        "common_misspellings": [
+            "stratagy",
+            "stratergy"
+        ]
+    },
+    {
+        "word": "strength",
+        "part_of_speech": "noun",
+        "sample_context": "The sheer structural strength of the titanium beam prevented total collapse.",
+        "common_misspellings": [
+            "strenght",
+            "strengh"
+        ]
+    },
+    {
+        "word": "successfully",
+        "part_of_speech": "adverb",
+        "sample_context": "The surgical team successfully removed the massive underlying tumor.",
+        "common_misspellings": [
+            "succesfully",
+            "successully"
+        ]
+    },
+    {
+        "word": "sufficient",
+        "part_of_speech": "adjective",
+        "sample_context": "The internal investigation found sufficient concrete evidence to heavily proceed.",
+        "common_misspellings": [
+            "sufficent",
+            "sufficiant"
+        ]
+    },
+    {
+        "word": "supersede",
+        "part_of_speech": "verb",
+        "sample_context": "The newly established corporate policy will automatically supersede the old rules.",
+        "common_misspellings": [
+            "supercede",
+            "superceed"
+        ]
+    },
+    {
+        "word": "suppress",
+        "part_of_speech": "verb",
+        "sample_context": "The authoritarian regime attempted to violently suppress the public uprising.",
+        "common_misspellings": [
+            "supress",
+            "suppres"
+        ]
+    },
+    {
+        "word": "surprise",
+        "part_of_speech": "noun",
+        "sample_context": "The elaborate birthday surprise was completely ruined by an accidental text.",
+        "common_misspellings": [
+            "suprise",
+            "surprize"
+        ]
+    },
+    {
+        "word": "surround",
+        "part_of_speech": "verb",
+        "sample_context": "Heavy concrete barricades totally surround the heavily guarded military facility.",
+        "common_misspellings": [
+            "suround",
+            "sorround"
+        ]
+    },
+    {
+        "word": "susceptible",
+        "part_of_speech": "adjective",
+        "sample_context": "The severely compromised patient was highly susceptible to common infections.",
+        "common_misspellings": [
+            "susceptable",
+            "suceptible"
+        ]
+    },
+    {
+        "word": "suspicious",
+        "part_of_speech": "adjective",
+        "sample_context": "The bank teller reported the highly suspicious offshore financial transaction.",
+        "common_misspellings": [
+            "suspicous",
+            "suspisious"
+        ]
+    },
+    {
+        "word": "syllable",
+        "part_of_speech": "noun",
+        "sample_context": "The intricate poetic meter demands exact syllable emphasis on every single line.",
+        "common_misspellings": [
+            "sylable",
+            "syllible"
+        ]
+    },
+    {
+        "word": "symbol",
+        "part_of_speech": "noun",
+        "sample_context": "The soaring majestic eagle is widely considered a universal symbol of raw freedom.",
+        "common_misspellings": [
+            "simbol",
+            "symbal"
+        ]
+    },
+    {
+        "word": "symmetry",
+        "part_of_speech": "noun",
+        "sample_context": "The incredibly perfect symmetry of the delicate snowflake mesmerized the scientists.",
+        "common_misspellings": [
+            "symetry",
+            "symettry"
+        ]
+    },
+    {
+        "word": "synonymous",
+        "part_of_speech": "adjective",
+        "sample_context": "The massive luxury brand has practically become synonymous with pure elite wealth.",
+        "common_misspellings": [
+            "synonomous",
+            "synonimous"
+        ]
+    },
+    {
+        "word": "tariff",
+        "part_of_speech": "noun",
+        "sample_context": "The heavy aggressive new tariff drastically impacted global import profit margins.",
+        "common_misspellings": [
+            "tarif",
+            "tarriff"
+        ]
+    },
+    {
+        "word": "technique",
+        "part_of_speech": "noun",
+        "sample_context": "The master artist demonstrated a highly complex and entirely new shading technique.",
+        "common_misspellings": [
+            "tecnique",
+            "techinque"
+        ]
+    },
+    {
+        "word": "temperature",
+        "part_of_speech": "noun",
+        "sample_context": "The massive core temperature must be constantly strictly monitored by the staff.",
+        "common_misspellings": [
+            "tempertaure",
+            "tempature"
+        ]
+    },
+    {
+        "word": "tendency",
+        "part_of_speech": "noun",
+        "sample_context": "He has a severely frustrating tendency to constantly interrupt massive conversations.",
+        "common_misspellings": [
+            "tendancy",
+            "tendensy"
+        ]
+    },
+    {
+        "word": "their",
+        "part_of_speech": "pronoun",
+        "sample_context": "The dedicated team celebrated their massive unexpected international commercial victory.",
+        "common_misspellings": [
+            "thier",
+            "there"
+        ]
+    },
+    {
+        "word": "theoretical",
+        "part_of_speech": "adjective",
+        "sample_context": "The advanced calculation remains entirely theoretical until rigorously thoroughly tested.",
+        "common_misspellings": [
+            "theorectical",
+            "theoritical"
+        ]
+    },
+    {
+        "word": "therefore",
+        "part_of_speech": "adverb",
+        "sample_context": "The severe storm has passed; therefore, all major flights will strictly resume.",
+        "common_misspellings": [
+            "therefor",
+            "therfore"
+        ]
+    },
+    {
+        "word": "thorough",
+        "part_of_speech": "adjective",
+        "sample_context": "The rigorous external auditors conducted a highly thorough corporate financial review.",
+        "common_misspellings": [
+            "thorugh",
+            "thourough"
+        ]
+    },
+    {
+        "word": "threshold",
+        "part_of_speech": "noun",
+        "sample_context": "Crossing the critical atmospheric threshold required heavy advanced thermal shielding.",
+        "common_misspellings": [
+            "threshhold",
+            "treshold"
+        ]
+    },
+    {
+        "word": "tomorrow",
+        "part_of_speech": "noun",
+        "sample_context": "The urgent critical executive board meeting is firmly strictly scheduled for tomorrow.",
+        "common_misspellings": [
+            "tommorow",
+            "tommorrow"
+        ]
+    },
+    {
+        "word": "tongue",
+        "part_of_speech": "noun",
+        "sample_context": "The incredibly spicy intense chili heavily absolutely burned the roof of his tongue.",
+        "common_misspellings": [
+            "tounge",
+            "tong"
+        ]
+    },
+    {
+        "word": "tragedy",
+        "part_of_speech": "noun",
+        "sample_context": "The brutal massive devastating earthquake was an incredibly profound national tragedy.",
+        "common_misspellings": [
+            "tradgedy",
+            "tragidy"
+        ]
+    },
+    {
+        "word": "transferred",
+        "part_of_speech": "verb",
+        "sample_context": "The massive vast global corporate funds were highly securely completely transferred.",
+        "common_misspellings": [
+            "transfered",
+            "tranferred"
+        ]
+    },
+    {
+        "word": "truly",
+        "part_of_speech": "adverb",
+        "sample_context": "The incredible monumental vast structural achievement was a truly breathtaking sight.",
+        "common_misspellings": [
+            "truely",
+            "trulley"
+        ]
+    },
+    {
+        "word": "twelfth",
+        "part_of_speech": "adjective",
+        "sample_context": "The brutal ruling massive empire's twelfth absolute supreme emperor heavily dictated reform.",
+        "common_misspellings": [
+            "twelth",
+            "twelfe"
+        ]
+    },
+    {
+        "word": "tyranny",
+        "part_of_speech": "noun",
+        "sample_context": "The massive explosive popular uprising was a strict response to prolonged absolute tyranny.",
+        "common_misspellings": [
+            "tyrany",
+            "tyrrany"
+        ]
+    },
+    {
+        "word": "ubiquitous",
+        "part_of_speech": "adjective",
+        "sample_context": "Smartphones have become completely thoroughly an incredibly ubiquitous daily massive presence.",
+        "common_misspellings": [
+            "ubiquitus",
+            "ubiquitous"
+        ]
+    },
+    {
+        "word": "unanimous",
+        "part_of_speech": "adjective",
+        "sample_context": "The massive international complex jury reached a surprisingly fast completely unanimous verdict.",
+        "common_misspellings": [
+            "unanomous",
+            "unanamous"
+        ]
+    },
+    {
+        "word": "undoubtedly",
+        "part_of_speech": "adverb",
+        "sample_context": "The incredibly revolutionary massive invention will undoubtedly completely fundamentally change history.",
+        "common_misspellings": [
+            "undoubtably",
+            "undoutedly"
+        ]
+    },
+    {
+        "word": "unforgettable",
+        "part_of_speech": "adjective",
+        "sample_context": "The massive vast towering grand monumental cathedral was a totally completely unforgettable sight.",
+        "common_misspellings": [
+            "unforgetable",
+            "unforgetible"
+        ]
+    },
+    {
+        "word": "unique",
+        "part_of_speech": "adjective",
+        "sample_context": "The massive incredibly rare complex artifact has an absolutely fundamentally strictly unique completely origin.",
+        "common_misspellings": [
+            "uneque",
+            "uniq"
+        ]
+    },
+    {
+        "word": "unnecessary",
+        "part_of_speech": "adjective",
+        "sample_context": "The vastly completely severely massive heavy aggressive complex aggressive procedure was totally unnecessary.",
+        "common_misspellings": [
+            "unneccessary",
+            "unnecesary"
+        ]
+    },
+    {
+        "word": "until",
+        "part_of_speech": "conjunction",
+        "sample_context": "The heavily guarded massive bank completely utterly vault strongly remained heavily securely closed until noon.",
+        "common_misspellings": [
+            "untill",
+            "untel"
+        ]
+    },
+    {
+        "word": "usable",
+        "part_of_speech": "adjective",
+        "sample_context": "The extensively severely completely massively damaged entirely broken severely machine is no longer usable.",
+        "common_misspellings": [
+            "useable",
+            "usible"
+        ]
+    },
+    {
+        "word": "usually",
+        "part_of_speech": "adverb",
+        "sample_context": "The severely tightly incredibly strictly massively massive absolutely heavily locked strictly facility usually entirely opens early.",
+        "common_misspellings": [
+            "usally",
+            "usualy"
+        ]
+    },
+    {
+        "word": "vacuum",
+        "part_of_speech": "noun",
+        "sample_context": "The massive heavily completely totally incredibly heavily sealed incredibly damaged severely spacecraft entered absolutely the completely absolute vacuum.",
+        "common_misspellings": [
+            "vaccuum",
+            "vacum"
+        ]
+    },
+    {
+        "word": "valuable",
+        "part_of_speech": "adjective",
+        "sample_context": "The extremely heavily vastly totally massive incredibly heavily completely antique heavily totally was profoundly valuable.",
+        "common_misspellings": [
+            "valuble",
+            "valueable"
+        ]
+    },
+    {
+        "word": "vegetable",
+        "part_of_speech": "noun",
+        "sample_context": "The hugely massively entirely heavily greatly heavily entirely fully incredibly strict diet consisted of heavily heavily every completely green vegetable.",
+        "common_misspellings": [
+            "vegtable",
+            "vegetible"
+        ]
+    },
+    {
+        "word": "vehicle",
+        "part_of_speech": "noun",
+        "sample_context": "The heavily armored highly specialized massive commercial vehicle rapidly thoroughly safely massively completely successfully totally transported entirely thoroughly entirely the highly highly highly elite completely thoroughly fully squad.",
+        "common_misspellings": [
+            "vehical",
+            "vehicel"
+        ]
+    },
+    {
+        "word": "vengeance",
+        "part_of_speech": "noun",
+        "sample_context": "The deeply heavily greatly severely totally massive severely fully utterly fully highly absolutely completely severely absolutely totally betrayed highly highly deeply fully entirely completely completely operative demanded absolute severely incredibly severely profoundly swift vengeance.",
+        "common_misspellings": [
+            "vengance",
+            "vengeanse"
+        ]
+    },
+    {
+        "word": "vicious",
+        "part_of_speech": "adjective",
+        "sample_context": "The rumors spread a vicious cycle of gossip throughout the school.",
+        "common_misspellings": [
+            "vicious",
+            "visious"
+        ]
+    },
+    {
+        "word": "weight",
+        "part_of_speech": "noun",
+        "sample_context": "The athlete focused on increasing the weight for his squats.",
+        "common_misspellings": [
+            "waight",
+            "wight"
+        ]
+    },
+    {
+        "word": "weird",
+        "part_of_speech": "adjective",
+        "sample_context": "The house had a weird, eerie feeling late at night.",
+        "common_misspellings": [
+            "wierd",
+            "weard"
+        ]
+    },
+    {
+        "word": "welfare",
+        "part_of_speech": "noun",
+        "sample_context": "The government is dedicated to protecting the welfare of its citizens.",
+        "common_misspellings": [
+            "welfair",
+            "wellfare"
+        ]
+    },
+    {
+        "word": "whether",
+        "part_of_speech": "conjunction",
+        "sample_context": "I am not sure whether I should take the train or drive.",
+        "common_misspellings": [
+            "weather",
+            "wether"
+        ]
+    },
+    {
+        "word": "which",
+        "part_of_speech": "pronoun",
+        "sample_context": "Which option do you think is best?",
+        "common_misspellings": [
+            "wich",
+            "whitch"
+        ]
+    },
+    {
+        "word": "whole",
+        "part_of_speech": "adjective",
+        "sample_context": "The whole team worked together to finish the project.",
+        "common_misspellings": [
+            "hole",
+            "whol"
+        ]
+    },
+    {
+        "word": "whooping",
+        "part_of_speech": "verb",
+        "sample_context": "The crowd was whooping with excitement after the winning goal.",
+        "common_misspellings": [
+            "whopping",
+            "wooping"
+        ]
+    },
+    {
+        "word": "whose",
+        "part_of_speech": "pronoun",
+        "sample_context": "Whose turn is it to present the report?",
+        "common_misspellings": [
+            "who's",
+            "whos"
+        ]
+    },
+    {
+        "word": "wield",
+        "part_of_speech": "verb",
+        "sample_context": "The knight was trained to wield a sword with precision.",
+        "common_misspellings": [
+            "weild",
+            "wild"
+        ]
+    },
+    {
+        "word": "weird",
+        "part_of_speech": "adjective",
+        "sample_context": "It was a weird coincidence that we wore the same shirt.",
+        "common_misspellings": [
+            "wierd",
+            "weard"
+        ]
+    },
+    {
+        "word": "writing",
+        "part_of_speech": "verb",
+        "sample_context": "He has been writing his novel for over three years.",
+        "common_misspellings": [
+            "writting",
+            "riteing"
+        ]
+    },
+    {
+        "word": "yield",
+        "part_of_speech": "verb",
+        "sample_context": "The experiment is expected to yield promising results.",
+        "common_misspellings": [
+            "yeild",
+            "yild"
+        ]
+    },
+    {
+        "word": "youthful",
+        "part_of_speech": "adjective",
+        "sample_context": "Despite his age, he maintained a youthful enthusiasm for life.",
+        "common_misspellings": [
+            "youthfull",
+            "yuthful"
+        ]
+    },
+    {
+        "word": "zealous",
+        "part_of_speech": "adjective",
+        "sample_context": "The zealous volunteer spent every weekend helping the local charity.",
+        "common_misspellings": [
+            "zelous",
+            "zealus"
+        ]
+    }
+]
