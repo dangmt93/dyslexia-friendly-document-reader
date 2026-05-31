@@ -47,3 +47,11 @@ body {
     background: var(--highlight);
     color: var(--text);
 }
+
+@layer base {
+    *,
+    ::before,
+    ::after {
+        @apply transition-colors duration-700 ease-in-out;
+    }
+}

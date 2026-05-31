@@ -107,44 +107,24 @@ export default function ReaderPage(): JSX.Element {
     const router = useRouter();
 
     const safeDocumentParagraphs = applySafeParagraphLimit(
-    documentParagraphs,
-    SAFE_PARAGRAPH_CHARACTER_LIMIT,
+        documentParagraphs,
+        SAFE_PARAGRAPH_CHARACTER_LIMIT,
     );
 
     return (
         <main className="min-h-screen bg-[var(--background)] text-[var(--text)]">
-            {/* Top Bar */}
-            <header className="sticky top-0 z-10 border-b border-[var(--highlight)] bg-[var(--background)] backdrop-blur">
-                <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-                    <button
-                        onClick={() => router.back()}
-                        className="flex items-center gap-2 text-[var(--text)] transition hover:text-[var(--highlight)]"
-                    >
-                        <ArrowLeft className="h-5 w-5" />
-                        Back
-                    </button>
-
-                    {<h1 className="text-5xl font-semibold">Reader View</h1>}
-
-					{/* TODO: This is a placeholder for settings. Implement reader settings (in header) */}
-                    <button className="text-[var(--text)] hover:text-[var(--highlight)]">
-                        <Settings className="h-6 w-6" />
-                    </button>
-                </div>
-            </header>
-
-			{/* Main Content */}
+            {/* Main Content */}
             <div className="mx-auto max-w-7xl px-6 py-10">
                 <h2 className="mb-4 text-2xl font-semibold">Summary</h2>
                 {/* Summary Section */}
-                <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-[var(--background)] p-6 shadow-sm">
+                <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-white p-6 shadow-sm">
                     <p className="text-lg leading-8">{summaryText}</p>
                 </section>
 
                 {/* Full Document Section */}
                 <h2 className="mb-6 text-2xl font-semibold">Full Document</h2>
 
-                <section className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8">
+                <section className="rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
                     <div
                         className="mx-auto max-w-[80ch] max-w-full overflow-y-auto pr-4 text-lg leading-10"
                         style={{
@@ -158,7 +138,7 @@ export default function ReaderPage(): JSX.Element {
                                     {paragraph}
                                 </p>
                             ))}
-                    </article>
+                        </article>
                     </div>
                 </section>
             </div>
