@@ -65,7 +65,7 @@ export default function RoadmapPage() {
                                                             
                 </section>
                         
-                <section className="mt-10 rounded-2xl border-2 border-[var(--highlight)] bg-[var(--highlight)] p-8">
+                <section className="mt-10 rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
                     <h2 className="text-3xl font-bold">Important note</h2>
 
                     <p className="mt-4 text-lg leading-8">
