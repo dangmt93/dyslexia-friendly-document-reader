@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX } from "react";
+import { useEffect, useState, JSX } from "react";
 import { ArrowLeft, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
 import HighlightedText from "./HighlightedText"; // Import your new component
@@ -37,13 +37,6 @@ const documentParagraphs = [
 
 /**
  * Splits one oversized paragraph into smaller paragraph strings.
- *
- * It checks the paragraph length against the safe character limit.
- * If the paragraph is too long, it splits at the nearest full stop
- * before the safe limit.
- *
- * If no full stop is found before the limit, it falls back to splitting
- * exactly at the safe limit to prevent an infinite loop.
  */
 function splitOversizedParagraph(
     paragraph: string,
@@ -85,9 +78,6 @@ function splitOversizedParagraph(
 
 /**
  * Applies the safe paragraph length rule to a full array of paragraphs.
- *
- * Normal-sized paragraphs are kept as they are.
- * Oversized paragraphs are split into smaller paragraph strings.
  */
 function applySafeParagraphLimit(
     paragraphs: string[],
@@ -104,30 +94,43 @@ function applySafeParagraphLimit(
  * @returns {JSX.Element} The reader page component.
  */
 export default function ReaderPage(): JSX.Element {
+    /* ================================== Hooks ================================= */
     const router = useRouter();
 
+    /* ================================= States ================================= */
+    const [documentText, setDocumentText] = useState(() => {
+        if (typeof window === "undefined") {
+            return "";
+        }
+        const storedText = localStorage.getItem("text");
+        return storedText ? storedText : "";
+    });
+
     const safeDocumentParagraphs = applySafeParagraphLimit(
-        documentParagraphs,
+        [documentText],
         SAFE_PARAGRAPH_CHARACTER_LIMIT,
     );
 
     return (
         <main className="min-h-screen bg-[var(--background)] text-[var(--text)]">
-            {/* Top Bar */}
-            <header className="sticky top-0 z-10 border-b border-[var(--highlight)] bg-[var(--background)] backdrop-blur">
+            {/* Top Bar - Swapped to font-sans (Lexie) */}
+            <header className="sticky top-0 z-10 border-b border-[var(--highlight)] bg-[var(--background)] font-sans backdrop-blur">
                 <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
                     <button
-                        onClick={() => router.back()}
+                        onClick={() => router.push("/")}
                         className="flex items-center gap-2 text-[var(--text)] transition hover:text-[var(--highlight)]"
                     >
                         <ArrowLeft className="h-5 w-5" />
                         Back
                     </button>
 
-                    {<h1 className="text-5xl font-semibold">Reader View</h1>}
+                    <h1 className="text-5xl font-semibold">Reader View</h1>
 
                     {/* TODO: This is a placeholder for settings. Implement reader settings (in header) */}
-                    <button className="text-[var(--text)] hover:text-[var(--highlight)]">
+                    <button
+                        type="button"
+                        className="text-[var(--text)] hover:text-[var(--highlight)]"
+                    >
                         <Settings className="h-6 w-6" />
                     </button>
                 </div>
@@ -135,26 +138,32 @@ export default function ReaderPage(): JSX.Element {
 
             {/* Main Content */}
             <div className="mx-auto max-w-7xl px-6 py-10">
-                <h2 className="mb-4 text-2xl font-semibold">Summary</h2>
+                {/* Swapped to font-sans (Lexie) */}
+                <h2 className="mb-4 font-sans text-2xl font-semibold">
+                    Summary
+                </h2>
+
                 {/* Summary Section */}
-                <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-[var(--background)] p-6 shadow-sm">
+                {/* <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-[var(--background)] p-6 shadow-sm">
                     <p className="text-lg leading-8">
                         <HighlightedText text={summaryText} />
                     </p>
-                </section>
+                </section> */}
 
-                {/* Full Document Section */}
-                <h2 className="mb-6 text-2xl font-semibold">Full Document</h2>
+                {/* Swapped to font-sans (Lexie) */}
+                <h2 className="mb-6 font-sans text-2xl font-semibold">
+                    Full Document
+                </h2>
 
-                <section className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8">
+                <section className="rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
                     <div
                         className="mx-auto max-w-[80ch] max-w-full overflow-y-auto pr-4 text-lg leading-10"
                         style={{
                             maxHeight: `${DOCUMENT_VIEWPORT_HEIGHT_REM}rem`,
                         }}
-                        aria-label={`Scrollable document reader. Shows approximately ${MAX_VERTICAL_DENSITY_LINES} lines at a time. Target line width is ${MAX_CHARACTERS_PER_LINE} characters and approximately ${MAX_WORDS_PER_LINE} words per line.`}
+                        aria-label={`Scrollable document reader.`}
                     >
-                        <article className="space-y-6">
+                        <article className="font-secondary space-y-6">
                             {safeDocumentParagraphs.map((paragraph, index) => (
                                 <p key={`${index}-${paragraph.slice(0, 20)}`}>
                                     {/* Pass the paragraph string into our new highlighter */}
