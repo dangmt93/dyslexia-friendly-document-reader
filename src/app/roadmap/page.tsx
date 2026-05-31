@@ -52,7 +52,7 @@ export default function RoadmapPage() {
                     </ul>                                        
                 </section>
 
-                <section className="mt-10 rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8">
+                <section className="mt-10 rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
                     <h1 className="text-4xl font-bold leading-tight">
                         Long Term "Future Explorations"
                     </h1>
