@@ -1,0 +1,1 @@
+export { isValidPdf } from "./validatePdf";
