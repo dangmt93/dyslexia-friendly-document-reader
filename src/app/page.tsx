@@ -1,8 +1,12 @@
 "use client";
 
 import { JSX, useState } from "react";
-import { AlertTriangle, CheckCircle2, FileText } from "lucide-react";
-import { cn } from "../lib";
+import { useRouter } from "next/navigation";
+import { AlertTriangle, CheckCircle2, FileText, Loader2 } from "lucide-react";
+import { cn } from "@/lib";
+import { usePdfUpload } from "@/hooks";
+import { extractPdf } from "@/services";
+import type { ExtractedPdfResponse } from "@/types/pdf";
 
 /**
  * The homepage for uploading PDF files. It provides:
@@ -14,52 +18,17 @@ import { cn } from "../lib";
  * @returns {JSX.Element} The upload page component.
  */
 export default function UploadPage(): JSX.Element {
-    const [file, setFile] = useState<File | null>(null); // Store uploaded file temporarily (not transformed yet)
-    const [warning, setWarning] = useState(""); // Store warning message
+    /* ================================= States ================================= */
     const [isDragging, setIsDragging] = useState(false); // Track drag state
     const [isTransforming, setIsTransforming] = useState(false); // Track transformation state
+    const [transformWarning, setTransformWarning] = useState(""); // Store transformation warning message (in case transformation fails)
 
-    /**
-     * Validates if the uploaded file is a PDF.
-     * - If not, it sets an appropriate warning message and clears the file state.
-     * - If valid, it clears any existing warnings and allows the file to be set for transformation.
-     *
-     * @param {File} uploadedFile - The file to validate.
-     * @returns {boolean} True if the file is a valid PDF, false otherwise.
-     */
-    const validatePDF = (uploadedFile: File): boolean => {
-        const isPDF =
-            uploadedFile.type === "application/pdf" ||
-            uploadedFile.name.toLowerCase().endsWith(".pdf");
+    /* ================================= Hooks ================================= */
+    const router = useRouter();
+    const { file, uploadWarning, isUploading, handleFileUpload, resetUpload } =
+        usePdfUpload();
 
-        if (!isPDF) {
-            setWarning("Only PDF files are supported."); // Set warning message here
-            setFile(null);
-            return false;
-        }
-
-        setWarning("");
-        return true;
-    };
-
-    /**
-     * Handles the file upload process.
-     * - Validates the uploaded file.
-     * - If valid, sets the file state for transformation.
-     * - If invalid, the validation function will handle setting the warning and clearing the file state.
-     *
-     * @param {File} uploadedFile - The file to upload.
-     */
-    const handleFileUpload = (uploadedFile: File) => {
-        const isValid = validatePDF(uploadedFile);
-
-        if (!isValid) return;
-
-        // Set file for transformation
-        setFile(uploadedFile);
-        console.log("PDF uploaded:", uploadedFile.name); //! For testing, remove in production
-    };
-
+    /* ================================= Handlers ================================= */
     /**
      * Handles the drop event for the drag-and-drop area.
      *
@@ -68,7 +37,7 @@ export default function UploadPage(): JSX.Element {
      * @param {React.DragEvent<HTMLDivElement>} event - The drag event triggered when a file is dropped into the area.
      * @returns {void} This function does not return anything.
      */
-    const handleDrop = (event: React.DragEvent<HTMLDivElement>): void => {
+    const handleFileDrop = (event: React.DragEvent<HTMLDivElement>): void => {
         event.preventDefault(); // Prevent default behavior to allow dropping
         setIsDragging(false); // Reset dragging state
 
@@ -102,13 +71,31 @@ export default function UploadPage(): JSX.Element {
      *
      * @returns {void} This function does not return anything.
      */
-    const handleTransform = (): void => {
+    const handleTransformClick = async (): Promise<void> => {
         if (!file) return;
 
-        setIsTransforming(true); // Set transforming state to disable the button and show loading state
         console.log("Transforming:", file.name); //! For testing, remove in production
+        setTransformWarning(""); // Clear previous warnings
+        setIsTransforming(true); // Start transformation process indicator
 
         // TODO: Call server API to transform the uploaded PDF and handle the response (e.g., navigate to reader page with transformed data)
+        try {
+            const data: ExtractedPdfResponse = await extractPdf(file);
+            console.log("Extracted content:", data); //! For testing, remove in production
+
+            // Set storage for extracted content (e.g., in context or local storage) and navigate to reader page
+            localStorage.setItem("text", JSON.stringify(data.content.text));
+            router.push("/reader");
+        } catch (error) {
+            setTransformWarning(
+                error instanceof Error
+                    ? error.message
+                    : "Failed to transform PDF.",
+            );
+            console.error("PDF transformation failed:", error); //! For debugging, remove in production
+        } finally {
+            setIsTransforming(false); // End transformation process indicator
+        }
     };
 
     return (
@@ -117,15 +104,15 @@ export default function UploadPage(): JSX.Element {
             {/* Upload Section */}
             <section className="mx-6 mt-20">
                 <div
-                    onDrop={handleDrop}
+                    onDrop={handleFileDrop}
                     onDragOver={(event) => event.preventDefault()}
                     onDragEnter={() => setIsDragging(true)}
                     onDragLeave={() => setIsDragging(false)}
                     className={cn(
-                        "mx-auto flex min-h-130 w-full max-w-6xl flex-col items-center justify-center rounded-md border-2 border-dashed transition-colors",
+                        "mx-auto flex min-h-130 w-full max-w-6xl flex-col items-center justify-center rounded-md border-2 border-dashed text-center transition-colors",
                         isDragging
-                            ? "border-zinc-700 bg-zinc-200"
-                            : "border-zinc-400 bg-zinc-100",
+                            ? "border-zinc-700 bg-white"
+                            : "border-[var(--highlight)] bg-white",
                     )}
                 >
                     <FileText className="mb-6 h-20 w-20 text-[var(--text)]" />
@@ -143,6 +130,7 @@ export default function UploadPage(): JSX.Element {
                             accept=".pdf,application/pdf"
                             className="hidden"
                             onChange={handleUploadClick}
+                            disabled={isUploading || isTransforming}
                         />
                     </label>
 
@@ -171,17 +159,25 @@ export default function UploadPage(): JSX.Element {
 
                         {/* Transform button */}
                         <button
-                            onClick={handleTransform}
+                            type="button"
+                            onClick={handleTransformClick}
                             disabled={isTransforming}
                             className="border-2 border-[var(--highlight)] bg-[var(--highlight)] px-10 py-3 text-2xl font-medium text-[var(--text)] transition hover:opacity-90 disabled:opacity-60"
                         >
-                            {isTransforming ? "Transforming..." : "Transform"}
+                            {isTransforming ? (
+                                <span className="flex items-center gap-2">
+                                    <Loader2 className="animate-spin" />{" "}
+                                    Transforming...
+                                </span>
+                            ) : (
+                                "Transform"
+                            )}
                         </button>
                     </div>
                 )}
 
-                {/* Warning (displayed when an unsupported file type is uploaded) */}
-                {warning && (
+                {/* Upload Warning (displayed when an unsupported file type is uploaded) */}
+                {uploadWarning && (
                     <div className="mx-auto mt-10 flex max-w-4xl items-start gap-4 rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-5 py-5">
                         <AlertTriangle className="mt-1 h-8 w-8 shrink-0 text-[var(--highlight)]" />
 
@@ -190,7 +186,26 @@ export default function UploadPage(): JSX.Element {
                                 Unsupported file type
                             </p>
 
-                            <p className="mt-1 text-[var(--text)]">{warning}</p>
+                            <p className="mt-1 text-[var(--text)]">
+                                {uploadWarning}
+                            </p>
+                        </div>
+                    </div>
+                )}
+
+                {/* Transform Warning (displayed when transform process fails) */}
+                {transformWarning && (
+                    <div className="mx-auto mt-10 flex max-w-4xl items-start gap-4 rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-5 py-5">
+                        <AlertTriangle className="mt-1 h-8 w-8 shrink-0 text-[var(--highlight)]" />
+
+                        <div className="flex-1">
+                            <p className="text-xl font-semibold text-[var(--text)]">
+                                Transformation Failed
+                            </p>
+
+                            <p className="mt-1 text-[var(--text)]">
+                                {transformWarning}
+                            </p>
                         </div>
                     </div>
                 )}

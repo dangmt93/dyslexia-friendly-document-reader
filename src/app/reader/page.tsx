@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX } from "react";
+import { useEffect, useState, JSX } from "react";
 import { ArrowLeft, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -94,10 +94,20 @@ function applySafeParagraphLimit(
  * @returns {JSX.Element} The reader page component.
  */
 export default function ReaderPage(): JSX.Element {
+    /* ================================== Hooks ================================= */
     const router = useRouter();
 
+    /* ================================= States ================================= */
+    const [documentText, setDocumentText] = useState(() => {
+        if (typeof window === "undefined") {
+            return "";
+        }
+        const storedText = localStorage.getItem("text");
+        return storedText ? storedText : "";
+    });
+
     const safeDocumentParagraphs = applySafeParagraphLimit(
-        documentParagraphs,
+        [documentText],
         SAFE_PARAGRAPH_CHARACTER_LIMIT,
     );
 
@@ -107,7 +117,7 @@ export default function ReaderPage(): JSX.Element {
             <header className="sticky top-0 z-10 border-b border-[var(--highlight)] bg-[var(--background)] font-sans backdrop-blur">
                 <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
                     <button
-                        onClick={() => router.back()}
+                        onClick={() => router.push("/")}
                         className="flex items-center gap-2 text-[var(--text)] transition hover:text-[var(--highlight)]"
                     >
                         <ArrowLeft className="h-5 w-5" />
@@ -116,8 +126,11 @@ export default function ReaderPage(): JSX.Element {
 
                     <h1 className="text-5xl font-semibold">Reader View</h1>
 
-                    {/* TODO: Implement reader settings */}
-                    <button className="text-[var(--text)] hover:text-[var(--highlight)]">
+                    {/* TODO: This is a placeholder for settings. Implement reader settings (in header) */}
+                    <button
+                        type="button"
+                        className="text-[var(--text)] hover:text-[var(--highlight)]"
+                    >
                         <Settings className="h-6 w-6" />
                     </button>
                 </div>
@@ -131,19 +144,18 @@ export default function ReaderPage(): JSX.Element {
                 </h2>
 
                 {/* Summary Section */}
-                <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-[var(--background)] p-6 shadow-sm">
-                    {/* Swapped to font-secondary (OpenDyslexic) for reading */}
+                {/* <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-white p-6 shadow-sm">
                     <p className="font-secondary text-lg leading-8">
                         {summaryText}
                     </p>
-                </section>
+                </section> */}
 
                 {/* Swapped to font-sans (Lexie) */}
                 <h2 className="mb-6 font-sans text-2xl font-semibold">
                     Full Document
                 </h2>
 
-                <section className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8">
+                <section className="rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
                     <div
                         className="mx-auto max-w-[80ch] max-w-full overflow-y-auto pr-4 text-lg leading-10"
                         style={{
@@ -151,7 +163,6 @@ export default function ReaderPage(): JSX.Element {
                         }}
                         aria-label={`Scrollable document reader.`}
                     >
-                        {/* Swapped to font-secondary (OpenDyslexic) for reading */}
                         <article className="font-secondary space-y-6">
                             {safeDocumentParagraphs.map((paragraph, index) => (
                                 <p key={`${index}-${paragraph.slice(0, 20)}`}>
