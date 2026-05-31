@@ -11,12 +11,7 @@ export default function RoadmapPage() {
     return (
         <main className="min-h-screen bg-[var(--background)] px-6 py-12 text-[var(--text)]">
             <div className="mx-auto max-w-5xl">
-                <Link
-                    href="/"
-                    className="inline-block rounded-md border-2 border-[var(--highlight)] px-4 py-2 text-sm font-medium transition hover:bg-[var(--highlight)]"
-                >
-                    ← Back to upload
-                </Link>
+                
 
                 <section className="mt-10 rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8">
                     <h1 className="text-4xl font-bold leading-tight">
