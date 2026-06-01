@@ -134,15 +134,14 @@ export default function UploadPage(): JSX.Element {
                         />
                     </label>
 
-                    <p className="mt-5 text-lg text-[var(--text)]">
+                    <p className="mt-5 text-xl text-[var(--text)]">
                         Only PDF files are supported.
                     </p>
+                    <p className="mt-4 px-4 text-center text-lg font-bold text-[var(--text)]">
+                        Please do not upload PDF files containing sensitive
+                        information.
+                    </p>
                 </div>
-
-                {/* Disclaimer */}
-                <p className="mx-auto mt-4 max-w-2xl text-center text-[var(--text)]">
-                    Disclaimer: By using this service, you agree that your uploaded PDF files are free of any sensitive information..
-                </p>
 
                 {/* Uploaded File (displayed once a file is uploaded successfully) */}
                 {file && (
