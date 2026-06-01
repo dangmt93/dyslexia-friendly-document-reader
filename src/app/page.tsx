@@ -134,8 +134,12 @@ export default function UploadPage(): JSX.Element {
                         />
                     </label>
 
-                    <p className="mt-5 text-lg text-[var(--text)]">
+                    <p className="mt-5 text-xl text-[var(--text)]">
                         Only PDF files are supported.
+                    </p>
+                    <p className="mt-4 px-4 text-center text-lg font-bold text-[var(--text)]">
+                        Please do not upload PDF files containing sensitive
+                        information.
                     </p>
                 </div>
 
