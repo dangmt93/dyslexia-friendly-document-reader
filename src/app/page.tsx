@@ -139,6 +139,11 @@ export default function UploadPage(): JSX.Element {
                     </p>
                 </div>
 
+                {/* Disclaimer */}
+                <p className="mx-auto mt-4 max-w-2xl text-center text-[var(--text)]">
+                    Disclaimer: By using this service, you agree that your uploaded PDF files are free of any sensitive information..
+                </p>
+
                 {/* Uploaded File (displayed once a file is uploaded successfully) */}
                 {file && (
                     <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-6">
