@@ -18,7 +18,7 @@ export default function NotFound(): JSX.Element {
                 Page not found
             </h2>
             <p className="mb-8 max-w-md text-base opacity-70">
-                We couldn't find the page you're looking for. It might have been
+                We couldn&apos;t find the page you&apos;re looking for. It might have been
                 moved, deleted, or never existed in the first place.
             </p>
 
