@@ -117,8 +117,9 @@ export default function ReaderPage(): JSX.Element {
             <header className="sticky top-0 z-10 border-b border-[var(--highlight)] bg-[var(--background)] font-sans backdrop-blur">
                 <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
                     <button
+                        type="button"
                         onClick={() => router.push("/")}
-                        className="flex items-center gap-2 text-[var(--text)] transition hover:text-[var(--highlight)]"
+                        className="flex items-center gap-2 text-[var(--text)] transition hover:cursor-pointer hover:text-[var(--highlight)]"
                     >
                         <ArrowLeft className="h-5 w-5" />
                         Back
