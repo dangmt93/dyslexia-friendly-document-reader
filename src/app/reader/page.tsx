@@ -138,12 +138,10 @@ export default function ReaderPage(): JSX.Element {
 
             {/* Main Content */}
             <div className="mx-auto max-w-7xl px-6 py-10">
-                {/* Swapped to font-sans (Lexie) */}
-                <h2 className="mb-4 font-sans text-2xl font-semibold">
-                    Summary
-                </h2>
-
                 {/* Summary Section */}
+                {/* <h2 className="mb-4 font-sans text-2xl font-semibold">
+                    Summary
+                </h2> */}
                 {/* <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-[var(--background)] p-6 shadow-sm">
                     <p className="text-lg leading-8">
                         <HighlightedText text={summaryText} />
