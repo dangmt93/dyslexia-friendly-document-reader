@@ -4,10 +4,23 @@ import { getThemesFromDatabase } from "@/lib/databaseAccess";
 export const runtime = "nodejs";
 
 export async function GET() {
-    const themes = getThemesFromDatabase();
+    try {
+        const themes = getThemesFromDatabase();
 
-    return NextResponse.json({
-        success: true,
-        themes,
-    });
+        return NextResponse.json({
+            success: true,
+            themes,
+        });
+    } catch (error: any) {
+        // This will print the actual error to your Vercel/terminal logs
+        console.error("Failed to fetch themes:", error);
+
+        return NextResponse.json(
+            {
+                success: false,
+                error: error.message || "An unknown database error occurred",
+            },
+            { status: 500 },
+        );
+    }
 }
