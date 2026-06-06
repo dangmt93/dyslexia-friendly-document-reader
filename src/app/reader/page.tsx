@@ -5,8 +5,10 @@ import { ArrowLeft, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
 import HighlightedText from "./HighlightedText";
 import type { HardWord, ReaderLayoutProfile } from "@/types/db";
-import { addSessionHardWord, getSessionHardWords } from "@/utils/sessionHardwords";
-
+import {
+    addSessionHardWord,
+    getSessionHardWords,
+} from "@/utils/sessionHardwords";
 
 const DEFAULT_LAYOUT_PROFILE: ReaderLayoutProfile = {
     pipeline_id: "zuco_ergonomic_baseline",
@@ -79,17 +81,21 @@ export default function ReaderPage(): JSX.Element {
     /* ================================== Hooks ================================= */
     const router = useRouter();
 
-    const [layoutProfile, setLayoutProfile] =
-    useState<ReaderLayoutProfile>(DEFAULT_LAYOUT_PROFILE);
+    const [layoutProfile, setLayoutProfile] = useState<ReaderLayoutProfile>(
+        DEFAULT_LAYOUT_PROFILE,
+    );
 
     /* ================================= States ================================= */
-    const [documentText, setDocumentText] = useState(() => {
-        if (typeof window === "undefined") {
-            return "";
+    const [documentText, setDocumentText] = useState("");
+
+    useEffect(() => {
+        if (typeof window !== "undefined") {
+            const storedText = localStorage.getItem("text");
+            if (storedText) {
+                setDocumentText(storedText);
+            }
         }
-        const storedText = localStorage.getItem("text");
-        return storedText ? storedText : "";
-    });
+    }, []);
 
     useEffect(() => {
         async function loadLayoutProfile() {
@@ -165,7 +171,9 @@ export default function ReaderPage(): JSX.Element {
         );
 
         if (alreadyExists) {
-            setHardWordMessage(`"${cleanedWord}" is already in the hard words list.`);
+            setHardWordMessage(
+                `"${cleanedWord}" is already in the hard words list.`,
+            );
             return;
         }
 
@@ -240,17 +248,23 @@ export default function ReaderPage(): JSX.Element {
                     <form onSubmit={handleAddHardWord} className="space-y-4">
                         <div className="grid gap-4 md:grid-cols-2">
                             <label className="flex flex-col gap-2">
-                                <span className="font-sans font-medium">Word</span>
+                                <span className="font-sans font-medium">
+                                    Word
+                                </span>
                                 <input
                                     value={newHardWord}
-                                    onChange={(event) => setNewHardWord(event.target.value)}
+                                    onChange={(event) =>
+                                        setNewHardWord(event.target.value)
+                                    }
                                     placeholder="e.g. expedition"
                                     className="rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
                                 />
                             </label>
 
                             <label className="flex flex-col gap-2">
-                                <span className="font-sans font-medium">Part of speech</span>
+                                <span className="font-sans font-medium">
+                                    Part of speech
+                                </span>
                                 <input
                                     value={newPartOfSpeech}
                                     onChange={(event) =>
@@ -263,10 +277,14 @@ export default function ReaderPage(): JSX.Element {
                         </div>
 
                         <label className="flex flex-col gap-2">
-                            <span className="font-sans font-medium">Sample context</span>
+                            <span className="font-sans font-medium">
+                                Sample context
+                            </span>
                             <input
                                 value={newSampleContext}
-                                onChange={(event) => setNewSampleContext(event.target.value)}
+                                onChange={(event) =>
+                                    setNewSampleContext(event.target.value)
+                                }
                                 placeholder="e.g. The expedition began early in the morning."
                                 className="rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
                             />
@@ -278,7 +296,9 @@ export default function ReaderPage(): JSX.Element {
                             </span>
                             <input
                                 value={newMisspellings}
-                                onChange={(event) => setNewMisspellings(event.target.value)}
+                                onChange={(event) =>
+                                    setNewMisspellings(event.target.value)
+                                }
                                 placeholder="Separate with commas, e.g. expidition, expedision"
                                 className="rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
                             />
@@ -292,7 +312,9 @@ export default function ReaderPage(): JSX.Element {
                         </button>
 
                         {hardWordMessage ? (
-                            <p className="font-sans text-sm">{hardWordMessage}</p>
+                            <p className="font-sans text-sm">
+                                {hardWordMessage}
+                            </p>
                         ) : null}
                     </form>
                 </section>
@@ -313,7 +335,10 @@ export default function ReaderPage(): JSX.Element {
                             {safeDocumentParagraphs.map((paragraph, index) => (
                                 <p key={`${index}-${paragraph.slice(0, 20)}`}>
                                     {/* Pass the paragraph string into our new highlighter */}
-                                    <HighlightedText text={paragraph} hardWords={hardWords}/>
+                                    <HighlightedText
+                                        text={paragraph}
+                                        hardWords={hardWords}
+                                    />
                                 </p>
                             ))}
                         </article>

@@ -1,13 +1,13 @@
 import type { HardWord } from "@/types/db";
 
-const SESSION_HARD_WORDS_KEY = "customHardWords";
+const LOCAL_HARD_WORDS_KEY = "customHardWords";
 
 export function getSessionHardWords(): HardWord[] {
     if (typeof window === "undefined") {
         return [];
     }
 
-    const storedWords = sessionStorage.getItem(SESSION_HARD_WORDS_KEY);
+    const storedWords = localStorage.getItem(LOCAL_HARD_WORDS_KEY);
 
     if (!storedWords) {
         return [];
@@ -21,7 +21,8 @@ export function getSessionHardWords(): HardWord[] {
 }
 
 export function saveSessionHardWords(words: HardWord[]) {
-    sessionStorage.setItem(SESSION_HARD_WORDS_KEY, JSON.stringify(words));
+    if (typeof window === "undefined") return;
+    localStorage.setItem(LOCAL_HARD_WORDS_KEY, JSON.stringify(words));
 }
 
 export function addSessionHardWord(word: HardWord): HardWord[] {
@@ -42,5 +43,6 @@ export function addSessionHardWord(word: HardWord): HardWord[] {
 }
 
 export function clearSessionHardWords() {
-    sessionStorage.removeItem(SESSION_HARD_WORDS_KEY);
+    if (typeof window === "undefined") return;
+    localStorage.removeItem(LOCAL_HARD_WORDS_KEY);
 }
