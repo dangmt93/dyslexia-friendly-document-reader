@@ -12,7 +12,6 @@ export async function GET() {
             themes,
         });
     } catch (error: any) {
-        // This will print the actual error to your Vercel/terminal logs
         console.error("Failed to fetch themes:", error);
 
         return NextResponse.json(
