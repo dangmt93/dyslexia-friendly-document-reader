@@ -15,16 +15,15 @@ const MAX_VERTICAL_DENSITY_LINES = 7;
 const SAFE_PARAGRAPH_CHARACTER_LIMIT =
     MAX_CHARACTERS_PER_LINE * MAX_VERTICAL_DENSITY_LINES;
 
-// 1. UPDATED: Increased from 2.5 to 3 to handle the larger text
 const DOCUMENT_LINE_HEIGHT_REM = 3;
 const DOCUMENT_VIEWPORT_HEIGHT_REM =
-    MAX_VERTICAL_DENSITY_LINES * DOCUMENT_LINE_HEIGHT_REM; // Now 21rem
+    MAX_VERTICAL_DENSITY_LINES * DOCUMENT_LINE_HEIGHT_REM; // 21rem
 
 // The massive top and bottom whitespace (4rem = 64px = h-16)
 const VERTICAL_PADDING_REM = 4;
 // The full physical height of the white box
 const TOTAL_CONTAINER_HEIGHT_REM =
-    DOCUMENT_VIEWPORT_HEIGHT_REM + VERTICAL_PADDING_REM * 2; // Now 29rem
+    DOCUMENT_VIEWPORT_HEIGHT_REM + VERTICAL_PADDING_REM * 2; // 29rem
 
 const summaryText =
     "Starting a new business requires a definite plan and an excellent team. The planning committee is completely committed to ensuring our new environmental guidelines definitely exceed industry standards, leaving no room to disappoint our investors.";
@@ -97,6 +96,9 @@ export default function ReaderPage(): JSX.Element {
         return storedText ? storedText : "";
     });
 
+    // --- NEW: Progress State ---
+    const [scrollProgress, setScrollProgress] = useState(0);
+
     const safeDocumentParagraphs = applySafeParagraphLimit(
         [documentText],
         SAFE_PARAGRAPH_CHARACTER_LIMIT,
@@ -123,12 +125,42 @@ export default function ReaderPage(): JSX.Element {
                     </button>
                 </div>
             </header>
+
             <div className="mx-auto my-10 w-full px-6 px-25">
-                <h2 className="mb-6 font-sans text-2xl font-semibold">
-                    Document
-                </h2>
+                {/* --- NEW: Custom Progress Bar --- */}
+                <div className="mx-auto mb-8 flex w-full max-w-full flex-col gap-3 px-30">
+                    <div className="flex items-center justify-between font-sans text-lg font-semibold">
+                        <h2 className="text-[var(--highlight)]">
+                            Document Progress
+                        </h2>
+                        {/* Clamped to ensure it never says -1% or 101% due to Mac scroll bouncing */}
+                        <span className="text-[var(--highlight)]">
+                            {Math.max(
+                                0,
+                                Math.min(100, Math.round(scrollProgress)),
+                            )}
+                            %
+                        </span>
+                    </div>
+
+                    {/* The Outer Container (matches your screenshot style) */}
+                    <div className="h-4 w-full rounded-full border-2 border-[var(--highlight)] bg-white p-[2px] shadow-sm">
+                        {/* The Inner Track Background */}
+                        <div className="relative h-full w-full overflow-hidden rounded-full bg-blue-50">
+                            {/* The Animated Fill */}
+                            <div
+                                className="absolute top-0 bottom-0 left-0 rounded-full bg-[var(--highlight)] transition-all duration-150 ease-out"
+                                style={{ width: `${scrollProgress}%` }}
+                            />
+                        </div>
+                    </div>
+                </div>
+
                 <div className="relative mx-auto w-full">
+                    {/* LAYER 1: Solid White Background */}
                     <div className="absolute inset-y-0 right-[4rem] left-0 z-0 rounded-[2.5rem] bg-white shadow-sm" />
+
+                    {/* LAYER 2: Scroll Container */}
                     <OverlayScrollbarsComponent
                         className="os-theme-chunky relative z-10 w-full"
                         options={{
@@ -136,6 +168,29 @@ export default function ReaderPage(): JSX.Element {
                             scrollbars: {
                                 visibility: "visible",
                                 autoHide: "never",
+                            },
+                        }}
+                        // --- NEW: The Scroll Event Engine ---
+                        events={{
+                            scroll: (instance) => {
+                                const { viewport } = instance.elements();
+                                const {
+                                    scrollTop,
+                                    scrollHeight,
+                                    clientHeight,
+                                } = viewport;
+
+                                // Calculate how much scrollable space exists
+                                const maxScroll = scrollHeight - clientHeight;
+
+                                // Avoid division by zero if the document is too short to scroll
+                                if (maxScroll <= 0) {
+                                    setScrollProgress(100);
+                                    return;
+                                }
+
+                                const progress = (scrollTop / maxScroll) * 100;
+                                setScrollProgress(progress);
                             },
                         }}
                         style={{
@@ -146,7 +201,6 @@ export default function ReaderPage(): JSX.Element {
                         <div className="flex w-[calc(100%-4rem)] flex-col items-center">
                             <div className="h-16 w-full" />
 
-                            {/* 2. UPDATED: Bumbed to text-2xl and hardcoded the exact 3rem line-height */}
                             <div className="w-[80ch] max-w-full px-6 text-2xl leading-[3rem]">
                                 <article className="font-secondary space-y-6">
                                     {safeDocumentParagraphs.map(
@@ -166,6 +220,8 @@ export default function ReaderPage(): JSX.Element {
                             <div className="h-16 w-full" />
                         </div>
                     </OverlayScrollbarsComponent>
+
+                    {/* LAYER 3: THE GRADIENT FADE MASKS & BORDER */}
                     <div className="pointer-events-none absolute inset-y-0 right-[4rem] left-0 z-20 overflow-hidden rounded-[2.5rem] border-2 border-[var(--highlight)]">
                         <div className="absolute top-0 right-0 left-0 h-16 bg-gradient-to-b from-[var(--background)] to-white" />
                         <div className="absolute right-0 bottom-0 left-0 h-16 bg-gradient-to-t from-[var(--background)] to-white" />
