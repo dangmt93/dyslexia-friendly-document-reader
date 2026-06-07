@@ -7,13 +7,15 @@ import HighlightedText from "./HighlightedText";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import "overlayscrollbars/overlayscrollbars.css";
 
+import type { HardWord, ReaderLayoutProfile } from "@/types/db";
+import {
+    addSessionHardWord,
+    getSessionHardWords,
+} from "@/utils/sessionHardwords";
+
 /* --- LAYOUT CONSTANTS & MATH --- */
 const MAX_CHARACTERS_PER_LINE = 80;
-const MAX_WORDS_PER_LINE = 13;
 const MAX_VERTICAL_DENSITY_LINES = 7;
-
-const SAFE_PARAGRAPH_CHARACTER_LIMIT =
-    MAX_CHARACTERS_PER_LINE * MAX_VERTICAL_DENSITY_LINES;
 
 const DOCUMENT_LINE_HEIGHT_REM = 3;
 const DOCUMENT_VIEWPORT_HEIGHT_REM =
@@ -25,19 +27,16 @@ const VERTICAL_PADDING_REM = 4;
 const TOTAL_CONTAINER_HEIGHT_REM =
     DOCUMENT_VIEWPORT_HEIGHT_REM + VERTICAL_PADDING_REM * 2; // 29rem
 
-const summaryText =
-    "Starting a new business requires a definite plan and an excellent team. The planning committee is completely committed to ensuring our new environmental guidelines definitely exceed industry standards, leaving no room to disappoint our investors.";
+const DEFAULT_LAYOUT_PROFILE: ReaderLayoutProfile = {
+    pipeline_id: "zuco_ergonomic_baseline",
+    max_characters_per_line: 80,
+    max_words_per_line: 13,
+    max_vertical_density: 7,
+};
 
-const documentParagraphs = [
-    "The research committee was preparing for their eighth expedition to a remote island in the Caribbean. The tropical environment was notoriously changeable, requiring them to pack highly specialized equipment. They knew a severe storm was coming, which added a sense of desperate urgency to their mission.",
-
-    "Upon arrival, their natural curiosity led them past the safe boundary of the historical cemetery. What they discovered there was truly bizarre. The local wildlife utilized a natural camouflage so effective that it could easily deceive the human eye, making it incredibly difficult to decide which category these new species belonged in.",
-
-    "Back at the base camp, a fierce controversy erupted, presenting an ethical dilemma for the lead scientist. After hours of tense debate, the team finally reached a consensus. They were heavily conscious that a rushed, inaccurate publication might embarrass the university, and their conscience dictated that they must verify the data first.",
-
-    "Without strict scientific discipline, the entire project could become a disastrous failure. The physical evidence threatened to completely disappear if the heavy rains washed out the site. With absolutely no exception, every team member worked tirelessly, sacrificing personal convenience to document the area before the weather ruined their progress.",
-];
-
+/**
+ * Splits one oversized paragraph into smaller paragraph strings.
+ */
 function splitOversizedParagraph(
     paragraph: string,
     safeCharacterLimit: number,
@@ -88,21 +87,120 @@ function applySafeParagraphLimit(
 export default function ReaderPage(): JSX.Element {
     const router = useRouter();
 
-    const [documentText, setDocumentText] = useState(() => {
-        if (typeof window === "undefined") {
-            return "";
-        }
-        const storedText = localStorage.getItem("text");
-        return storedText ? storedText : "";
-    });
+    const [layoutProfile, setLayoutProfile] = useState<ReaderLayoutProfile>(
+        DEFAULT_LAYOUT_PROFILE,
+    );
 
-    // --- NEW: Progress State ---
+    /* ================================= States ================================= */
+    const [documentText, setDocumentText] = useState("");
     const [scrollProgress, setScrollProgress] = useState(0);
+    const [hardWords, setHardWords] = useState<HardWord[]>([]);
+
+    const [newHardWord, setNewHardWord] = useState("");
+    const [newPartOfSpeech, setNewPartOfSpeech] = useState("");
+    const [newSampleContext, setNewSampleContext] = useState("");
+    const [newMisspellings, setNewMisspellings] = useState("");
+    const [hardWordMessage, setHardWordMessage] = useState("");
+
+    useEffect(() => {
+        if (typeof window !== "undefined") {
+            const storedText = localStorage.getItem("text");
+            if (storedText) {
+                setDocumentText(storedText);
+            }
+        }
+    }, []);
+
+    useEffect(() => {
+        async function loadLayoutProfile() {
+            try {
+                const response = await fetch("/api/layout-profile");
+                const data = await response.json();
+
+                if (!response.ok) {
+                    console.error("Failed to load layout profile:", data.error);
+                    return;
+                }
+
+                setLayoutProfile(data.layoutProfile);
+            } catch (error) {
+                console.error("Failed to fetch layout profile:", error);
+            }
+        }
+
+        loadLayoutProfile();
+    }, []);
+
+    useEffect(() => {
+        async function loadHardWords() {
+            const response = await fetch("/api/hard-words");
+            const data = await response.json();
+
+            if (!response.ok) {
+                console.error("Failed to load hard words:", data.error);
+                return;
+            }
+
+            const databaseHardWords = data.hardWords as HardWord[];
+            const sessionHardWords = getSessionHardWords();
+
+            setHardWords([...databaseHardWords, ...sessionHardWords]);
+        }
+
+        loadHardWords();
+    }, []);
+
+    const safeParagraphCharacterLimit =
+        layoutProfile.max_characters_per_line *
+        layoutProfile.max_vertical_density;
 
     const safeDocumentParagraphs = applySafeParagraphLimit(
         [documentText],
-        SAFE_PARAGRAPH_CHARACTER_LIMIT,
+        safeParagraphCharacterLimit,
     );
+
+    function handleAddHardWord(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        const cleanedWord = newHardWord.trim().toLowerCase();
+
+        if (!cleanedWord) {
+            setHardWordMessage("Please enter a word.");
+            return;
+        }
+
+        const alreadyExists = hardWords.some(
+            (item) => item.word.toLowerCase() === cleanedWord,
+        );
+
+        if (alreadyExists) {
+            setHardWordMessage(
+                `"${cleanedWord}" is already in the hard words list.`,
+            );
+            return;
+        }
+
+        const customHardWord: HardWord = {
+            word: cleanedWord,
+            part_of_speech: newPartOfSpeech.trim() || "custom",
+            sample_context:
+                newSampleContext.trim() ||
+                "Custom hard word added for this browser session.",
+            common_misspellings: newMisspellings
+                .split(",")
+                .map((item) => item.trim())
+                .filter(Boolean),
+        };
+
+        addSessionHardWord(customHardWord);
+        setHardWords((previousWords) => [...previousWords, customHardWord]);
+
+        setNewHardWord("");
+        setNewPartOfSpeech("");
+        setNewSampleContext("");
+        setNewMisspellings("");
+        setHardWordMessage(`"${cleanedWord}" was added for this session.`);
+    }
 
     return (
         <main className="min-h-screen bg-[var(--background)] text-[var(--text)]">
@@ -126,9 +224,9 @@ export default function ReaderPage(): JSX.Element {
                 </div>
             </header>
 
-            <div className="mx-auto my-10 w-full px-6 px-25">
-                {/* --- NEW: Custom Progress Bar --- */}
-                <div className="mx-auto mb-8 flex w-full max-w-full flex-col gap-3 px-30">
+            <div className="mx-auto my-10 w-full px-6 lg:px-12">
+                {/* --- Custom Progress Bar --- */}
+                <div className="mx-auto mb-8 flex w-full max-w-full flex-col gap-3">
                     <div className="flex items-center justify-between font-sans text-lg font-semibold">
                         <h2 className="text-[var(--highlight)]">
                             Document Progress
@@ -141,9 +239,9 @@ export default function ReaderPage(): JSX.Element {
                             )}
                             %
                         </span>
-                    </div>
-
-                    {/* The Outer Container (matches your screenshot style) */}
+                    </div>{" "}
+                    {/* <--- THIS CLOSING DIV WAS MISSING */}
+                    {/* The Outer Container */}
                     <div className="h-4 w-full rounded-full border-2 border-[var(--highlight)] bg-white p-[2px] shadow-sm">
                         {/* The Inner Track Background */}
                         <div className="relative h-full w-full overflow-hidden rounded-full bg-blue-50">
@@ -155,6 +253,90 @@ export default function ReaderPage(): JSX.Element {
                         </div>
                     </div>
                 </div>
+
+                {/* --- Add a Hard Word Section --- */}
+                <section className="mb-10 rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-6">
+                    <h2 className="mb-4 font-sans text-2xl font-semibold">
+                        Add a Hard Word
+                    </h2>
+
+                    <form onSubmit={handleAddHardWord} className="space-y-4">
+                        <div className="grid gap-4 md:grid-cols-2">
+                            <label className="flex flex-col gap-2">
+                                <span className="font-sans font-medium">
+                                    Word
+                                </span>
+                                <input
+                                    value={newHardWord}
+                                    onChange={(event) =>
+                                        setNewHardWord(event.target.value)
+                                    }
+                                    placeholder="e.g. expedition"
+                                    className="rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
+                                />
+                            </label>
+
+                            <label className="flex flex-col gap-2">
+                                <span className="font-sans font-medium">
+                                    Part of speech
+                                </span>
+                                <input
+                                    value={newPartOfSpeech}
+                                    onChange={(event) =>
+                                        setNewPartOfSpeech(event.target.value)
+                                    }
+                                    placeholder="e.g. noun, verb, adjective"
+                                    className="rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
+                                />
+                            </label>
+                        </div>
+
+                        <label className="flex flex-col gap-2">
+                            <span className="font-sans font-medium">
+                                Sample context
+                            </span>
+                            <input
+                                value={newSampleContext}
+                                onChange={(event) =>
+                                    setNewSampleContext(event.target.value)
+                                }
+                                placeholder="e.g. The expedition began early in the morning."
+                                className="rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
+                            />
+                        </label>
+
+                        <label className="flex flex-col gap-2">
+                            <span className="font-sans font-medium">
+                                Common misspellings
+                            </span>
+                            <input
+                                value={newMisspellings}
+                                onChange={(event) =>
+                                    setNewMisspellings(event.target.value)
+                                }
+                                placeholder="Separate with commas, e.g. expidition, expedision"
+                                className="rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
+                            />
+                        </label>
+
+                        <button
+                            type="submit"
+                            className="rounded-xl border border-[var(--highlight)] bg-[var(--highlight)] px-5 py-3 font-sans font-semibold text-[var(--background)] transition hover:opacity-90"
+                        >
+                            Add Hard Word
+                        </button>
+
+                        {hardWordMessage ? (
+                            <p className="font-sans text-sm">
+                                {hardWordMessage}
+                            </p>
+                        ) : null}
+                    </form>
+                </section>
+
+                <h2 className="mb-6 font-sans text-2xl font-semibold">
+                    Full Document
+                </h2>
 
                 <div className="relative mx-auto w-full">
                     {/* LAYER 1: Solid White Background */}
@@ -170,7 +352,6 @@ export default function ReaderPage(): JSX.Element {
                                 autoHide: "never",
                             },
                         }}
-                        // --- NEW: The Scroll Event Engine ---
                         events={{
                             scroll: (instance) => {
                                 const { viewport } = instance.elements();
@@ -180,10 +361,8 @@ export default function ReaderPage(): JSX.Element {
                                     clientHeight,
                                 } = viewport;
 
-                                // Calculate how much scrollable space exists
                                 const maxScroll = scrollHeight - clientHeight;
 
-                                // Avoid division by zero if the document is too short to scroll
                                 if (maxScroll <= 0) {
                                     setScrollProgress(100);
                                     return;
@@ -208,8 +387,10 @@ export default function ReaderPage(): JSX.Element {
                                             <p
                                                 key={`${index}-${paragraph.slice(0, 20)}`}
                                             >
+                                                {/* THE FIX: hardWords prop is correctly passed here now */}
                                                 <HighlightedText
                                                     text={paragraph}
+                                                    hardWords={hardWords}
                                                 />
                                             </p>
                                         ),
