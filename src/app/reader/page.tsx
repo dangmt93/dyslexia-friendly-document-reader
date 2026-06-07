@@ -4,11 +4,28 @@ import { useEffect, useState, JSX } from "react";
 import { ArrowLeft, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
 import HighlightedText from "./HighlightedText";
+import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
+import "overlayscrollbars/overlayscrollbars.css";
+
 import type { HardWord, ReaderLayoutProfile } from "@/types/db";
 import {
     addSessionHardWord,
     getSessionHardWords,
 } from "@/utils/sessionHardwords";
+
+/* --- LAYOUT CONSTANTS & MATH --- */
+const MAX_CHARACTERS_PER_LINE = 80;
+const MAX_VERTICAL_DENSITY_LINES = 7;
+
+const DOCUMENT_LINE_HEIGHT_REM = 3;
+const DOCUMENT_VIEWPORT_HEIGHT_REM =
+    MAX_VERTICAL_DENSITY_LINES * DOCUMENT_LINE_HEIGHT_REM; // 21rem
+
+// The massive top and bottom whitespace (4rem = 64px = h-16)
+const VERTICAL_PADDING_REM = 4;
+// The full physical height of the white box
+const TOTAL_CONTAINER_HEIGHT_REM =
+    DOCUMENT_VIEWPORT_HEIGHT_REM + VERTICAL_PADDING_REM * 2; // 29rem
 
 const DEFAULT_LAYOUT_PROFILE: ReaderLayoutProfile = {
     pipeline_id: "zuco_ergonomic_baseline",
@@ -16,8 +33,6 @@ const DEFAULT_LAYOUT_PROFILE: ReaderLayoutProfile = {
     max_words_per_line: 13,
     max_vertical_density: 7,
 };
-
-const DOCUMENT_LINE_HEIGHT_REM = 2.5;
 
 /**
  * Splits one oversized paragraph into smaller paragraph strings.
@@ -60,9 +75,6 @@ function splitOversizedParagraph(
     return result;
 }
 
-/**
- * Applies the safe paragraph length rule to a full array of paragraphs.
- */
 function applySafeParagraphLimit(
     paragraphs: string[],
     safeCharacterLimit: number,
@@ -72,13 +84,7 @@ function applySafeParagraphLimit(
     );
 }
 
-/**
- * The reader page: summary and full document.
- *
- * @returns {JSX.Element} The reader page component.
- */
 export default function ReaderPage(): JSX.Element {
-    /* ================================== Hooks ================================= */
     const router = useRouter();
 
     const [layoutProfile, setLayoutProfile] = useState<ReaderLayoutProfile>(
@@ -87,6 +93,14 @@ export default function ReaderPage(): JSX.Element {
 
     /* ================================= States ================================= */
     const [documentText, setDocumentText] = useState("");
+    const [scrollProgress, setScrollProgress] = useState(0);
+    const [hardWords, setHardWords] = useState<HardWord[]>([]);
+
+    const [newHardWord, setNewHardWord] = useState("");
+    const [newPartOfSpeech, setNewPartOfSpeech] = useState("");
+    const [newSampleContext, setNewSampleContext] = useState("");
+    const [newMisspellings, setNewMisspellings] = useState("");
+    const [hardWordMessage, setHardWordMessage] = useState("");
 
     useEffect(() => {
         if (typeof window !== "undefined") {
@@ -117,26 +131,6 @@ export default function ReaderPage(): JSX.Element {
         loadLayoutProfile();
     }, []);
 
-    const safeParagraphCharacterLimit =
-        layoutProfile.max_characters_per_line *
-        layoutProfile.max_vertical_density;
-
-    const documentViewportHeightRem =
-        layoutProfile.max_vertical_density * DOCUMENT_LINE_HEIGHT_REM;
-
-    const safeDocumentParagraphs = applySafeParagraphLimit(
-        [documentText],
-        safeParagraphCharacterLimit,
-    );
-
-    const [hardWords, setHardWords] = useState<HardWord[]>([]);
-
-    const [newHardWord, setNewHardWord] = useState("");
-    const [newPartOfSpeech, setNewPartOfSpeech] = useState("");
-    const [newSampleContext, setNewSampleContext] = useState("");
-    const [newMisspellings, setNewMisspellings] = useState("");
-    const [hardWordMessage, setHardWordMessage] = useState("");
-
     useEffect(() => {
         async function loadHardWords() {
             const response = await fetch("/api/hard-words");
@@ -155,6 +149,15 @@ export default function ReaderPage(): JSX.Element {
 
         loadHardWords();
     }, []);
+
+    const safeParagraphCharacterLimit =
+        layoutProfile.max_characters_per_line *
+        layoutProfile.max_vertical_density;
+
+    const safeDocumentParagraphs = applySafeParagraphLimit(
+        [documentText],
+        safeParagraphCharacterLimit,
+    );
 
     function handleAddHardWord(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -190,7 +193,6 @@ export default function ReaderPage(): JSX.Element {
         };
 
         addSessionHardWord(customHardWord);
-
         setHardWords((previousWords) => [...previousWords, customHardWord]);
 
         setNewHardWord("");
@@ -202,9 +204,8 @@ export default function ReaderPage(): JSX.Element {
 
     return (
         <main className="min-h-screen bg-[var(--background)] text-[var(--text)]">
-            {/* Top Bar - Swapped to font-sans (Lexie) */}
             <header className="sticky top-0 z-10 border-b border-[var(--highlight)] bg-[var(--background)] font-sans backdrop-blur">
-                <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+                <div className="mx-auto flex w-full items-center justify-between px-6 py-4">
                     <button
                         type="button"
                         onClick={() => router.push("/")}
@@ -213,10 +214,7 @@ export default function ReaderPage(): JSX.Element {
                         <ArrowLeft className="h-5 w-5" />
                         Back
                     </button>
-
                     <h1 className="text-5xl font-semibold">Reader View</h1>
-
-                    {/* TODO: This is a placeholder for settings. Implement reader settings (in header) */}
                     <button
                         type="button"
                         className="text-[var(--text)] hover:text-[var(--highlight)]"
@@ -226,20 +224,37 @@ export default function ReaderPage(): JSX.Element {
                 </div>
             </header>
 
-            {/* Main Content */}
-            <div className="mx-auto max-w-7xl px-6 py-10">
-                {/* Summary Section */}
-                {/* <h2 className="mb-4 font-sans text-2xl font-semibold">
-                    Summary
-                </h2> */}
-                {/* <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-[var(--background)] p-6 shadow-sm">
-                    <p className="text-lg leading-8">
-                        <HighlightedText text={summaryText} />
-                    </p>
-                </section> */}
+            <div className="mx-auto my-10 w-full px-6 lg:px-12">
+                {/* --- Custom Progress Bar --- */}
+                <div className="mx-auto mb-8 flex w-full max-w-full flex-col gap-3">
+                    <div className="flex items-center justify-between font-sans text-lg font-semibold">
+                        <h2 className="text-[var(--highlight)]">
+                            Document Progress
+                        </h2>
+                        {/* Clamped to ensure it never says -1% or 101% due to Mac scroll bouncing */}
+                        <span className="text-[var(--highlight)]">
+                            {Math.max(
+                                0,
+                                Math.min(100, Math.round(scrollProgress)),
+                            )}
+                            %
+                        </span>
+                    </div>{" "}
+                    {/* <--- THIS CLOSING DIV WAS MISSING */}
+                    {/* The Outer Container */}
+                    <div className="h-4 w-full rounded-full border-2 border-[var(--highlight)] bg-white p-[2px] shadow-sm">
+                        {/* The Inner Track Background */}
+                        <div className="relative h-full w-full overflow-hidden rounded-full bg-blue-50">
+                            {/* The Animated Fill */}
+                            <div
+                                className="absolute top-0 bottom-0 left-0 rounded-full bg-[var(--highlight)] transition-all duration-150 ease-out"
+                                style={{ width: `${scrollProgress}%` }}
+                            />
+                        </div>
+                    </div>
+                </div>
 
-                {/* Swapped to font-sans (Lexie) */}
-
+                {/* --- Add a Hard Word Section --- */}
                 <section className="mb-10 rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-6">
                     <h2 className="mb-4 font-sans text-2xl font-semibold">
                         Add a Hard Word
@@ -306,7 +321,7 @@ export default function ReaderPage(): JSX.Element {
 
                         <button
                             type="submit"
-                            className="rounded-xl border border-[var(--highlight)] bg-[var(--highlight)] px-5 py-3 font-sans font-semibold text-[var(--text)] transition hover:opacity-90"
+                            className="rounded-xl border border-[var(--highlight)] bg-[var(--highlight)] px-5 py-3 font-sans font-semibold text-[var(--background)] transition hover:opacity-90"
                         >
                             Add Hard Word
                         </button>
@@ -323,27 +338,76 @@ export default function ReaderPage(): JSX.Element {
                     Full Document
                 </h2>
 
-                <section className="rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
-                    <div
-                        className="mx-auto max-w-[80ch] max-w-full overflow-y-auto pr-4 text-lg leading-10"
-                        style={{
-                            maxHeight: `${documentViewportHeightRem}rem`,
+                <div className="relative mx-auto w-full">
+                    {/* LAYER 1: Solid White Background */}
+                    <div className="absolute inset-y-0 right-[4rem] left-0 z-0 rounded-[2.5rem] bg-white shadow-sm" />
+
+                    {/* LAYER 2: Scroll Container */}
+                    <OverlayScrollbarsComponent
+                        className="os-theme-chunky relative z-10 w-full"
+                        options={{
+                            overflow: { x: "hidden" },
+                            scrollbars: {
+                                visibility: "visible",
+                                autoHide: "never",
+                            },
                         }}
-                        aria-label={`Scrollable document reader.`}
+                        events={{
+                            scroll: (instance) => {
+                                const { viewport } = instance.elements();
+                                const {
+                                    scrollTop,
+                                    scrollHeight,
+                                    clientHeight,
+                                } = viewport;
+
+                                const maxScroll = scrollHeight - clientHeight;
+
+                                if (maxScroll <= 0) {
+                                    setScrollProgress(100);
+                                    return;
+                                }
+
+                                const progress = (scrollTop / maxScroll) * 100;
+                                setScrollProgress(progress);
+                            },
+                        }}
+                        style={{
+                            maxHeight: `${TOTAL_CONTAINER_HEIGHT_REM}rem`,
+                        }}
+                        defer
                     >
-                        <article className="font-secondary space-y-6">
-                            {safeDocumentParagraphs.map((paragraph, index) => (
-                                <p key={`${index}-${paragraph.slice(0, 20)}`}>
-                                    {/* Pass the paragraph string into our new highlighter */}
-                                    <HighlightedText
-                                        text={paragraph}
-                                        hardWords={hardWords}
-                                    />
-                                </p>
-                            ))}
-                        </article>
+                        <div className="flex w-[calc(100%-4rem)] flex-col items-center">
+                            <div className="h-16 w-full" />
+
+                            <div className="w-[80ch] max-w-full px-6 text-2xl leading-[3rem]">
+                                <article className="font-secondary space-y-6">
+                                    {safeDocumentParagraphs.map(
+                                        (paragraph, index) => (
+                                            <p
+                                                key={`${index}-${paragraph.slice(0, 20)}`}
+                                            >
+                                                {/* THE FIX: hardWords prop is correctly passed here now */}
+                                                <HighlightedText
+                                                    text={paragraph}
+                                                    hardWords={hardWords}
+                                                />
+                                            </p>
+                                        ),
+                                    )}
+                                </article>
+                            </div>
+
+                            <div className="h-16 w-full" />
+                        </div>
+                    </OverlayScrollbarsComponent>
+
+                    {/* LAYER 3: THE GRADIENT FADE MASKS & BORDER */}
+                    <div className="pointer-events-none absolute inset-y-0 right-[4rem] left-0 z-20 overflow-hidden rounded-[2.5rem] border-2 border-[var(--highlight)]">
+                        <div className="absolute top-0 right-0 left-0 h-16 bg-gradient-to-b from-[var(--background)] to-white" />
+                        <div className="absolute right-0 bottom-0 left-0 h-16 bg-gradient-to-t from-[var(--background)] to-white" />
                     </div>
-                </section>
+                </div>
             </div>
         </main>
     );
