@@ -3,25 +3,54 @@
 import { JSX, useState, useEffect } from "react";
 import { Paintbrush, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import type { ColourTheme } from "@/types/db";
 
-type ThemeType = "warm_cream_matrix" | "aqua_blue_matrix" | "mint_matrix";
-
-const THEME_LABELS: Record<ThemeType, string> = {
-    warm_cream_matrix: "Warm Cream",
-    aqua_blue_matrix: "Aqua Blue",
-    mint_matrix: "Mint Pastel",
-};
+type ThemeType = ColourTheme["palette_id"];
 
 export default function ThemeHeader(): JSX.Element {
+    const [themes, setThemes] = useState<ColourTheme[]>([]);
     const [theme, setTheme] = useState<ThemeType>("warm_cream_matrix");
 
     const [isAboutOpen, setIsAboutOpen] = useState(false);
     const [isThemeOpen, setIsThemeOpen] = useState(false);
 
     useEffect(() => {
+        async function loadThemes() {
+            try {
+                const response = await fetch("/api/themes");
+                const data = await response.json();
+
+                if (!response.ok) {
+                    console.error("Failed to load themes:", data.error);
+                    return;
+                }
+
+                setThemes(data.themes);
+            } catch (error) {
+                console.error("Failed to fetch themes:", error);
+            }
+        }
+
+        loadThemes();
+    }, []);
+
+    useEffect(() => {
+        const selectedTheme = themes.find(
+            (item) => item.palette_id === theme,
+        );
+
+        if (!selectedTheme) return;
+
         const rootHTML = document.documentElement;
-        rootHTML.setAttribute("data-theme", theme);
-    }, [theme]);
+
+        rootHTML.setAttribute("data-theme", selectedTheme.palette_id);
+        rootHTML.style.setProperty("--background", selectedTheme.background);
+        rootHTML.style.setProperty("--text", selectedTheme.text);
+        rootHTML.style.setProperty("--highlight", selectedTheme.highlight);
+    }, [theme, themes]);
+
+    const selectedThemeLabel =
+    themes.find((item) => item.palette_id === theme)?.label ?? "Theme";
 
     return (
         <header className="sticky top-0 z-50 w-full border-b border-[var(--highlight)] bg-[var(--background)] bg-gradient-to-b from-transparent to-[var(--highlight)]/20 shadow-sm transition-colors duration-300">
@@ -141,7 +170,7 @@ export default function ThemeHeader(): JSX.Element {
                             className="flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--highlight)] bg-[var(--highlight)]/20 bg-gradient-to-br from-transparent to-black/10 px-3 py-1.5 text-sm font-medium shadow-xs transition-all duration-200 hover:shadow-md"
                         >
                             <Paintbrush className="h-4 w-4 shrink-0 opacity-80" />
-                            <span>{THEME_LABELS[theme]}</span>
+                            <span>{selectedThemeLabel}</span>
                             <ChevronDown
                                 className={`h-4 w-4 opacity-80 transition-transform duration-200 ${isThemeOpen ? "rotate-180" : ""}`}
                             />
@@ -151,25 +180,20 @@ export default function ThemeHeader(): JSX.Element {
                         {isThemeOpen ? (
                             <div className="absolute top-full right-0 pt-2">
                                 <div className="flex w-44 flex-col overflow-hidden rounded-xl border border-[var(--highlight)] bg-[var(--background)] bg-gradient-to-b from-transparent to-[var(--highlight)]/5 shadow-lg">
-                                    {(
-                                        Object.entries(THEME_LABELS) as [
-                                            ThemeType,
-                                            string,
-                                        ][]
-                                    ).map(([value, label]) => (
+                                    {themes.map((item) => (
                                         <button
-                                            key={value}
+                                            key={item.palette_id}
                                             onClick={() => {
-                                                setTheme(value);
+                                                setTheme(item.palette_id);
                                                 setIsThemeOpen(false);
                                             }}
                                             className={`px-4 py-3 text-left text-sm transition-colors hover:bg-[var(--highlight)]/40 ${
-                                                theme === value
+                                                theme === item.palette_id
                                                     ? "bg-[var(--highlight)]/20 font-bold"
                                                     : "font-medium"
                                             }`}
                                         >
-                                            {label}
+                                            {item.label}
                                         </button>
                                     ))}
                                 </div>
