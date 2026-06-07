@@ -63,3 +63,57 @@ body {
         @apply transition-colors duration-700 ease-in-out;
     }
 }
+
+.os-theme-chunky,
+.os-theme-dark,
+.os-theme-light {
+    --os-size: 48px !important;
+
+    --os-padding-perpendicular: 5px !important;
+    --os-padding-axis: 5px !important;
+
+    --os-track-bg: white !important;
+    --os-track-bg-hover: white !important;
+    --os-track-bg-active: white !important;
+    --os-track-border-radius: 24px !important;
+    --os-track-border: 1px solid var(--highlight) !important;
+
+    --os-handle-bg: var(--highlight) !important;
+    --os-handle-bg-hover: var(--highlight) !important;
+    --os-handle-bg-active: var(--highlight) !important;
+    --os-handle-border-radius: 24px !important;
+}
+
+.os-theme-chunky .os-scrollbar-handle,
+.os-theme-dark .os-scrollbar-handle,
+.os-theme-light .os-scrollbar-handle {
+    border: 2px solid var(--background) !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15) !important;
+    transition:
+        filter 0.2s ease-in-out,
+        scale 0.1s ease-in-out !important;
+    opacity: 1 !important;
+}
+
+.os-theme-chunky .os-scrollbar-handle:hover,
+.os-theme-dark .os-scrollbar-handle:hover,
+.os-theme-light .os-scrollbar-handle:hover {
+    filter: brightness(0.9) !important;
+    opacity: 1 !important;
+}
+
+.os-theme-chunky .os-scrollbar-handle:active,
+.os-theme-dark .os-scrollbar-handle:active,
+.os-theme-light .os-scrollbar-handle:active {
+    scale: 0.95 !important;
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2) !important;
+    opacity: 1 !important;
+}
+.os-theme-chunky .os-scrollbar-vertical .os-scrollbar-track,
+.os-theme-dark .os-scrollbar-vertical .os-scrollbar-track,
+.os-theme-light .os-scrollbar-vertical .os-scrollbar-track {
+    border: 2px solid var(--highlight) !important;
+
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+}

@@ -3,8 +3,11 @@
 import { useEffect, useState, JSX } from "react";
 import { ArrowLeft, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
-import HighlightedText from "./HighlightedText"; // Import your new component
+import HighlightedText from "./HighlightedText";
+import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
+import "overlayscrollbars/overlayscrollbars.css";
 
+/* --- LAYOUT CONSTANTS & MATH --- */
 const MAX_CHARACTERS_PER_LINE = 80;
 const MAX_WORDS_PER_LINE = 13;
 const MAX_VERTICAL_DENSITY_LINES = 7;
@@ -12,19 +15,20 @@ const MAX_VERTICAL_DENSITY_LINES = 7;
 const SAFE_PARAGRAPH_CHARACTER_LIMIT =
     MAX_CHARACTERS_PER_LINE * MAX_VERTICAL_DENSITY_LINES;
 
-const DOCUMENT_LINE_HEIGHT_REM = 2.5;
-
+// 1. UPDATED: Increased from 2.5 to 3 to handle the larger text
+const DOCUMENT_LINE_HEIGHT_REM = 3;
 const DOCUMENT_VIEWPORT_HEIGHT_REM =
-    MAX_VERTICAL_DENSITY_LINES * DOCUMENT_LINE_HEIGHT_REM;
+    MAX_VERTICAL_DENSITY_LINES * DOCUMENT_LINE_HEIGHT_REM; // Now 21rem
 
-/**
- * Temporary sample summary text.
- */
+// The massive top and bottom whitespace (4rem = 64px = h-16)
+const VERTICAL_PADDING_REM = 4;
+// The full physical height of the white box
+const TOTAL_CONTAINER_HEIGHT_REM =
+    DOCUMENT_VIEWPORT_HEIGHT_REM + VERTICAL_PADDING_REM * 2; // Now 29rem
+
 const summaryText =
     "Starting a new business requires a definite plan and an excellent team. The planning committee is completely committed to ensuring our new environmental guidelines definitely exceed industry standards, leaving no room to disappoint our investors.";
-/**
- * Temporary sample document paragraphs.
- */
+
 const documentParagraphs = [
     "The research committee was preparing for their eighth expedition to a remote island in the Caribbean. The tropical environment was notoriously changeable, requiring them to pack highly specialized equipment. They knew a severe storm was coming, which added a sense of desperate urgency to their mission.",
 
@@ -35,9 +39,6 @@ const documentParagraphs = [
     "Without strict scientific discipline, the entire project could become a disastrous failure. The physical evidence threatened to completely disappear if the heavy rains washed out the site. With absolutely no exception, every team member worked tirelessly, sacrificing personal convenience to document the area before the weather ruined their progress.",
 ];
 
-/**
- * Splits one oversized paragraph into smaller paragraph strings.
- */
 function splitOversizedParagraph(
     paragraph: string,
     safeCharacterLimit: number,
@@ -76,9 +77,6 @@ function splitOversizedParagraph(
     return result;
 }
 
-/**
- * Applies the safe paragraph length rule to a full array of paragraphs.
- */
 function applySafeParagraphLimit(
     paragraphs: string[],
     safeCharacterLimit: number,
@@ -88,16 +86,9 @@ function applySafeParagraphLimit(
     );
 }
 
-/**
- * The reader page: summary and full document.
- *
- * @returns {JSX.Element} The reader page component.
- */
 export default function ReaderPage(): JSX.Element {
-    /* ================================== Hooks ================================= */
     const router = useRouter();
 
-    /* ================================= States ================================= */
     const [documentText, setDocumentText] = useState(() => {
         if (typeof window === "undefined") {
             return "";
@@ -113,9 +104,8 @@ export default function ReaderPage(): JSX.Element {
 
     return (
         <main className="min-h-screen bg-[var(--background)] text-[var(--text)]">
-            {/* Top Bar - Swapped to font-sans (Lexie) */}
             <header className="sticky top-0 z-10 border-b border-[var(--highlight)] bg-[var(--background)] font-sans backdrop-blur">
-                <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+                <div className="mx-auto flex w-full items-center justify-between px-6 py-4">
                     <button
                         type="button"
                         onClick={() => router.push("/")}
@@ -124,10 +114,7 @@ export default function ReaderPage(): JSX.Element {
                         <ArrowLeft className="h-5 w-5" />
                         Back
                     </button>
-
                     <h1 className="text-5xl font-semibold">Reader View</h1>
-
-                    {/* TODO: This is a placeholder for settings. Implement reader settings (in header) */}
                     <button
                         type="button"
                         className="text-[var(--text)] hover:text-[var(--highlight)]"
@@ -136,42 +123,54 @@ export default function ReaderPage(): JSX.Element {
                     </button>
                 </div>
             </header>
-
-            {/* Main Content */}
-            <div className="mx-auto max-w-7xl px-6 py-10">
-                {/* Summary Section */}
-                {/* <h2 className="mb-4 font-sans text-2xl font-semibold">
-                    Summary
-                </h2> */}
-                {/* <section className="mb-10 rounded-2xl border border-[var(--highlight)] bg-[var(--background)] p-6 shadow-sm">
-                    <p className="text-lg leading-8">
-                        <HighlightedText text={summaryText} />
-                    </p>
-                </section> */}
-
-                {/* Swapped to font-sans (Lexie) */}
+            <div className="mx-auto my-10 w-full px-6 px-25">
                 <h2 className="mb-6 font-sans text-2xl font-semibold">
-                    Full Document
+                    Document
                 </h2>
-
-                <section className="rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
-                    <div
-                        className="mx-auto max-w-[80ch] max-w-full overflow-y-auto pr-4 text-lg leading-10"
-                        style={{
-                            maxHeight: `${DOCUMENT_VIEWPORT_HEIGHT_REM}rem`,
+                <div className="relative mx-auto w-full">
+                    <div className="absolute inset-y-0 right-[4rem] left-0 z-0 rounded-[2.5rem] bg-white shadow-sm" />
+                    <OverlayScrollbarsComponent
+                        className="os-theme-chunky relative z-10 w-full"
+                        options={{
+                            overflow: { x: "hidden" },
+                            scrollbars: {
+                                visibility: "visible",
+                                autoHide: "never",
+                            },
                         }}
-                        aria-label={`Scrollable document reader.`}
+                        style={{
+                            maxHeight: `${TOTAL_CONTAINER_HEIGHT_REM}rem`,
+                        }}
+                        defer
                     >
-                        <article className="font-secondary space-y-6">
-                            {safeDocumentParagraphs.map((paragraph, index) => (
-                                <p key={`${index}-${paragraph.slice(0, 20)}`}>
-                                    {/* Pass the paragraph string into our new highlighter */}
-                                    <HighlightedText text={paragraph} />
-                                </p>
-                            ))}
-                        </article>
+                        <div className="flex w-[calc(100%-4rem)] flex-col items-center">
+                            <div className="h-16 w-full" />
+
+                            {/* 2. UPDATED: Bumbed to text-2xl and hardcoded the exact 3rem line-height */}
+                            <div className="w-[80ch] max-w-full px-6 text-2xl leading-[3rem]">
+                                <article className="font-secondary space-y-6">
+                                    {safeDocumentParagraphs.map(
+                                        (paragraph, index) => (
+                                            <p
+                                                key={`${index}-${paragraph.slice(0, 20)}`}
+                                            >
+                                                <HighlightedText
+                                                    text={paragraph}
+                                                />
+                                            </p>
+                                        ),
+                                    )}
+                                </article>
+                            </div>
+
+                            <div className="h-16 w-full" />
+                        </div>
+                    </OverlayScrollbarsComponent>
+                    <div className="pointer-events-none absolute inset-y-0 right-[4rem] left-0 z-20 overflow-hidden rounded-[2.5rem] border-2 border-[var(--highlight)]">
+                        <div className="absolute top-0 right-0 left-0 h-16 bg-gradient-to-b from-[var(--background)] to-white" />
+                        <div className="absolute right-0 bottom-0 left-0 h-16 bg-gradient-to-t from-[var(--background)] to-white" />
                     </div>
-                </section>
+                </div>
             </div>
         </main>
     );
