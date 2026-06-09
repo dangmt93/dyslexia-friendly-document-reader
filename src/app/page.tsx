@@ -1,6 +1,12 @@
 "use client";
 
-import { type ChangeEvent, type DragEvent, type JSX, useRef, useState } from "react";
+import {
+    type ChangeEvent,
+    type DragEvent,
+    type JSX,
+    useRef,
+    useState,
+} from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, FileText, Loader2 } from "lucide-react";
 import { cn } from "@/lib";
@@ -8,15 +14,11 @@ import { usePdfUpload } from "@/hooks";
 import { extractPdf } from "@/services";
 import type { ExtractedPdfResponse } from "@/types/pdf";
 
-
-const value_propositions = [
-	{
-		headline: "Stop fighting the text.",
-		subheadline: "Eliminate dancing letters and visual clutter with one click. A reading experience designed for dyslexic minds.",
-	}
-]
-
-const chosen_value_proposition = value_propositions[0];
+const VALUE_PROPOSITION = {
+    headline: "Stop fighting the text.",
+    subheadline:
+        "Eliminate dancing letters and visual clutter with one click. A reading experience designed for dyslexic minds.",
+};
 
 /**
  * The homepage for uploading PDF files. It provides:
@@ -40,19 +42,19 @@ export default function HomePage(): JSX.Element {
         usePdfUpload();
 
     /* ================================= Handlers ================================= */
-	/**
-	 * Handles the click event for the "How to Use" button, 
-	 * which navigates the user to the "/howto" page.
-	 *
-	 * @returns {void} This function does not return anything.
-	 */
+    /**
+     * Handles the click event for the "How to Use" button,
+     * which navigates the user to the "/howto" page.
+     *
+     * @returns {void} This function does not return anything.
+     */
     const handleHowToClick = (): void => {
         router.push("/howto");
     };
 
-	/**
-     * Handles the click event for the "Start Uploading" button, 
-	 * which scrolls the page down to the upload section smoothly.
+    /**
+     * Handles the click event for the "Start Uploading" button,
+     * which scrolls the page down to the upload section smoothly.
      *
      * @returns {void} This function does not return anything.
      */
@@ -132,15 +134,15 @@ export default function HomePage(): JSX.Element {
     };
 
     return (
-        <main className="h-screen snap-y snap-mandatory overflow-y-auto scroll-smooth bg-[var(--background)] text-[var(--text)]">
+        <main className="h-screen snap-y snap-mandatory scrollbar-none overflow-y-auto scroll-smooth bg-[var(--background)] text-[var(--text)]">
             {/* Hero Section */}
             <section className="flex min-h-screen snap-start items-center justify-center px-6">
                 <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
-                    <h1 className="text-4xl font-bold leading-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
-                        {chosen_value_proposition.headline}
+                    <h1 className="text-4xl leading-tight font-bold text-[var(--text)] sm:text-5xl lg:text-6xl">
+                        {VALUE_PROPOSITION.headline}
                     </h1>
                     <p className="mt-4 text-2xl text-[var(--text)] sm:text-3xl">
-                        {chosen_value_proposition.subheadline}
+                        {VALUE_PROPOSITION.subheadline}
                     </p>
 
                     <div className="mt-20 flex w-full flex-col gap-10 sm:w-auto sm:flex-row">
