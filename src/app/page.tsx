@@ -12,6 +12,7 @@ import { AlertTriangle, CheckCircle2, FileText, Loader2 } from "lucide-react";
 import { cn } from "@/lib";
 import { usePdfUpload } from "@/hooks";
 import { extractPdf } from "@/services";
+import { Button } from "@/components";
 import type { ExtractedPdfResponse } from "@/types/pdf";
 
 const VALUE_PROPOSITION = {
@@ -37,7 +38,8 @@ export default function HomePage(): JSX.Element {
 
     /* ================================= Hooks ================================= */
     const router = useRouter();
-    const uploadSectionRef = useRef<HTMLElement | null>(null);
+    const uploadSectionRef = useRef<HTMLElement | null>(null); // Ref for upload section to scroll into view when "Start Uploading" is clicked
+    const fileInputRef = useRef<HTMLInputElement | null>(null); // Ref for file input to trigger click programmatically
     const { file, uploadWarning, isUploading, handleFileUpload } =
         usePdfUpload();
 
@@ -146,21 +148,18 @@ export default function HomePage(): JSX.Element {
                     </p>
 
                     <div className="mt-20 flex w-full flex-col gap-10 sm:w-auto sm:flex-row">
-                        <button
-                            type="button"
+                        <Button
+                            variant="secondary"
                             onClick={handleHowToClick}
-                            className="border-2 border-[var(--highlight)] px-8 py-4 text-2xl font-medium text-[var(--text)] transition hover:bg-white"
                         >
                             How to Use
-                        </button>
+                        </Button>
 
-                        <button
-                            type="button"
+                        <Button
                             onClick={handleStartUploadingClick}
-                            className="border-2 border-[var(--highlight)] bg-[var(--highlight)] px-8 py-4 text-2xl font-medium text-[var(--text)] transition hover:opacity-90"
                         >
                             Start Uploading
-                        </button>
+                        </Button>
                     </div>
                 </div>
             </section>
@@ -196,16 +195,19 @@ export default function HomePage(): JSX.Element {
                         or
                     </p>
 
-                    <label className="cursor-pointer border-2 border-[var(--highlight)] bg-[var(--highlight)] px-8 py-3 text-2xl font-medium text-[var(--text)] transition hover:opacity-90 sm:text-3xl">
+                    <Button
+                        asLabel
+                        inputProps={{
+                            type: "file",
+                            accept: ".pdf,application/pdf",
+                            onChange: handleUploadClick,
+                            disabled: isUploading || isTransforming,
+                        }}
+                        variant="primary"
+						disabled={isUploading || isTransforming}
+                    >
                         Upload from device
-                        <input
-                            type="file"
-                            accept=".pdf,application/pdf"
-                            className="hidden"
-                            onChange={handleUploadClick}
-                            disabled={isUploading || isTransforming}
-                        />
-                    </label>
+                    </Button>
 
                     <p className="mt-10 text-xl text-[var(--text)]">
                         Only PDF files; max size 10MB.
@@ -219,37 +221,33 @@ export default function HomePage(): JSX.Element {
                 {/* Uploaded File (displayed once a file is uploaded successfully) */}
                 {file && (
                     <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-6">
-                        <div className="flex w-full items-center justify-between rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-5 py-4">
-                            <div className="flex items-center gap-4">
-                                <FileText className="h-10 w-10 text-[var(--text)]" />
-
-                                {/* Uploaded file info */}
-                                <div>
-                                    <p className="text-lg font-semibold text-[var(--text)]">
-                                        {file.name}
-                                    </p>
-                                </div>
+                        <div className="flex w-full items-center justify-between gap-4 rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-5 py-4">
+                            <FileText className="h-10 w-10 text-[var(--text)]" />
+                            {/* Uploaded file info */}
+                            <div>
+                                <p className="text-lg font-semibold text-[var(--text)]">
+                                    {file.name}
+                                </p>
                             </div>
-
                             <CheckCircle2 className="h-8 w-8 text-[var(--highlight)]" />
                         </div>
 
                         {/* Transform button */}
-                        <button
-                            type="button"
+                        <Button
+                            variant="primary"
                             onClick={handleTransformClick}
                             disabled={isTransforming}
-                            className="border-2 border-[var(--highlight)] bg-[var(--highlight)] px-10 py-3 text-2xl font-medium text-[var(--text)] transition hover:opacity-90 disabled:opacity-60"
+                            className="px-10 py-3"
                         >
                             {isTransforming ? (
                                 <span className="flex items-center gap-2">
-                                    <Loader2 className="animate-spin" />{" "}
+                                    <Loader2 className="animate-spin" />
                                     Transforming...
                                 </span>
                             ) : (
-                                "Transform"
+                                "Start Reading"
                             )}
-                        </button>
+                        </Button>
                     </div>
                 )}
 
