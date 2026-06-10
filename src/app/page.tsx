@@ -246,7 +246,7 @@ export default function HomePage(): JSX.Element {
                                     Transforming...
                                 </span>
                             ) : (
-                                "Start Reading"
+                                "Create Reading View"
                             )}
                         </Button>
                     </div>
