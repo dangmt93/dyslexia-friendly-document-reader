@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { isValidPdf } from "../utils";
+import { isValidPdf, isFileSizeValid } from "@/utils";
+import { MAX_FILE_SIZE_MB } from "@/constants/pdf";
 
 /**
  * Custom hook for managing PDF file uploads. It provides:
@@ -33,6 +34,12 @@ export function usePdfUpload(): {
         try {
             if (!isValidPdf(file)) {
                 setUploadWarning("Only PDF files are supported.");
+                setFile(null); // Clear the file
+                return;
+            }
+
+            if (!isFileSizeValid(file)) {
+                setUploadWarning(`File size exceeds the maximum limit of ${MAX_FILE_SIZE_MB} MB.`);
                 setFile(null); // Clear the file
                 return;
             }

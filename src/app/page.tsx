@@ -13,6 +13,7 @@ import { cn } from "@/lib";
 import { usePdfUpload } from "@/hooks";
 import { extractPdf } from "@/services";
 import { Button } from "@/components";
+import { MAX_FILE_SIZE_MB } from "@/constants";
 import type { ExtractedPdfResponse } from "@/types/pdf";
 
 const VALUE_PROPOSITION = {
@@ -210,7 +211,7 @@ export default function HomePage(): JSX.Element {
                     </Button>
 
                     <p className="mt-10 text-xl text-[var(--text)]">
-                        Only PDF files; max size 10MB.
+                        Only PDF files; max size {MAX_FILE_SIZE_MB}MB.
                     </p>
                     <p className="mt-5 px-4 text-center text-xl font-bold text-[var(--text)]">
                         Please do not upload PDFs containing sensitive
