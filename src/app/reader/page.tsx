@@ -92,7 +92,13 @@ export default function ReaderPage(): JSX.Element {
     );
 
     /* ================================= States ================================= */
-    const [documentText, setDocumentText] = useState("");
+    const [documentText, setDocumentText] = useState(() => {
+        if (typeof window !== "undefined") {
+            const storedText = localStorage.getItem("text");
+            return storedText || "";
+        }
+        return "";
+    });
     const [scrollProgress, setScrollProgress] = useState(0);
     const [hardWords, setHardWords] = useState<HardWord[]>([]);
 
@@ -101,15 +107,6 @@ export default function ReaderPage(): JSX.Element {
     const [newSampleContext, setNewSampleContext] = useState("");
     const [newMisspellings, setNewMisspellings] = useState("");
     const [hardWordMessage, setHardWordMessage] = useState("");
-
-    useEffect(() => {
-        if (typeof window !== "undefined") {
-            const storedText = localStorage.getItem("text");
-            if (storedText) {
-                setDocumentText(storedText);
-            }
-        }
-    }, []);
 
     useEffect(() => {
         async function loadLayoutProfile() {
@@ -217,6 +214,7 @@ export default function ReaderPage(): JSX.Element {
                     <h1 className="text-5xl font-semibold">Reader View</h1>
                     <button
                         type="button"
+                        aria-label="Settings"
                         className="text-[var(--text)] hover:text-[var(--highlight)]"
                     >
                         <Settings className="h-6 w-6" />
