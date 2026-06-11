@@ -12,6 +12,7 @@ import {
     addSessionHardWord,
     getSessionHardWords,
 } from "@/utils/sessionHardwords";
+import { generateRange } from "@/utils";
 
 /* --- LAYOUT CONSTANTS & MATH --- */
 const MAX_CHARACTERS_PER_LINE = 80;
@@ -38,7 +39,17 @@ const DEFAULT_LAYOUT_PROFILE: ReaderLayoutProfile = {
 const INITIAL_LINE_HEIGHT = 1.6;
 const INITIAL_LETTER_SPACING = 0.06;
 const LINE_HEIGHT_RANGE = { min: 1.4, max: 1.8, step: 0.1 };
+const LINE_HEIGHT_TICKS = generateRange(
+    LINE_HEIGHT_RANGE.min,
+    LINE_HEIGHT_RANGE.max,
+    LINE_HEIGHT_RANGE.step,
+);
 const LETTER_SPACING_RANGE = { min: 0.03, max: 0.12, step: 0.01 };
+const LETTER_SPACING_TICKS = generateRange(
+    LETTER_SPACING_RANGE.min,
+    LETTER_SPACING_RANGE.max,
+    LETTER_SPACING_RANGE.step,
+);
 
 /**
  * Splits one oversized paragraph into smaller paragraph strings.
@@ -233,7 +244,7 @@ export default function ReaderPage(): JSX.Element {
                         onClick={() => setIsSettingsOpen((isOpen) => !isOpen)}
                         className="rounded-full p-2 text-[var(--text)] transition hover:cursor-pointer hover:bg-[var(--highlight)]/10 hover:text-[var(--highlight)] focus:ring-2 focus:ring-[var(--highlight)] focus:ring-offset-2 focus:ring-offset-[var(--background)] focus:outline-none"
                     >
-                        <Settings className="h-6 w-6" />
+                        <Settings className="h-8 w-8" />
                     </button>
                 </div>
             </header>
@@ -287,9 +298,31 @@ export default function ReaderPage(): JSX.Element {
                                 className="h-3 w-full cursor-pointer accent-[var(--highlight)]"
                             />
 
-                            <div className="mt-2 flex justify-between text-sm text-[var(--text)]/70">
-                                <span>{LINE_HEIGHT_RANGE.min}x</span>
-                                <span>{LINE_HEIGHT_RANGE.max}x</span>
+                            <div className="relative h-10">
+                                {LINE_HEIGHT_TICKS.map((tick) => {
+                                    // Calculate the position of each tick as a percentage of the slider width
+                                    const position =
+                                        ((tick - LINE_HEIGHT_RANGE.min) /
+                                            (LINE_HEIGHT_RANGE.max -
+                                                LINE_HEIGHT_RANGE.min)) *
+                                        100;
+
+                                    return (
+                                        <div
+                                            key={tick}
+                                            className="absolute flex -translate-x-1/2 flex-col items-center gap-1 text-sm text-[var(--text)]/75"
+                                            style={{ left: `${position}%` }}
+                                        >
+                                            <span className="h-3 w-0.5 bg-[var(--highlight)]" />
+                                            {/* Only show the tick label for the first and last ticks */}
+                                            {(tick === LINE_HEIGHT_RANGE.min ||
+                                                tick ===
+                                                    LINE_HEIGHT_RANGE.max) && (
+                                                <span>{tick.toFixed(1)}</span>
+                                            )}
+                                        </div>
+                                    );
+                                })}
                             </div>
                         </div>
 
@@ -321,9 +354,32 @@ export default function ReaderPage(): JSX.Element {
                                 className="h-3 w-full cursor-pointer accent-[var(--highlight)]"
                             />
 
-                            <div className="mt-2 flex justify-between text-sm text-[var(--text)]/70">
-                                <span>{LETTER_SPACING_RANGE.min}em</span>
-                                <span>{LETTER_SPACING_RANGE.max}em</span>
+                            <div className="relative h-10">
+                                {LETTER_SPACING_TICKS.map((tick) => {
+                                    // Calculate the position of each tick as a percentage of the slider width
+                                    const position =
+                                        ((tick - LETTER_SPACING_RANGE.min) /
+                                            (LETTER_SPACING_RANGE.max -
+                                                LETTER_SPACING_RANGE.min)) *
+                                        100;
+
+                                    return (
+                                        <div
+                                            key={tick}
+                                            className="absolute flex -translate-x-1/2 flex-col items-center gap-1 text-sm text-[var(--text)]/75"
+                                            style={{ left: `${position}%` }}
+                                        >
+                                            <span className="h-3 w-0.5 bg-[var(--highlight)]" />
+                                            {/* Only show the tick label for the first and last ticks */}
+                                            {(tick ===
+                                                LETTER_SPACING_RANGE.min ||
+                                                tick ===
+                                                    LETTER_SPACING_RANGE.max) && (
+                                                <span>{tick.toFixed(2)}</span>
+                                            )}
+                                        </div>
+                                    );
+                                })}
                             </div>
                         </div>
                     </div>
@@ -488,7 +544,7 @@ export default function ReaderPage(): JSX.Element {
 
                             <div
                                 className="w-[80ch] max-w-full px-6 text-2xl"
-								//? Adjust reader text spacing values based on user settings
+                                //? Adjust reader text spacing values based on user settings
                                 style={{
                                     lineHeight,
                                     letterSpacing: `${letterSpacing}em`,
