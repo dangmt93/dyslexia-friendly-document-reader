@@ -4,6 +4,10 @@ import {
     getReviewsFromCockroach,
 } from "@/lib/reviewDatabaseAccess";
 
+const MAX_NAME_LENGTH = 255;
+const MAX_ROLE_LENGTH = 255;
+const MAX_REVIEW_LENGTH = 255;
+
 export const runtime = "nodejs";
 
 export async function GET() {
@@ -50,6 +54,27 @@ export async function POST(request: NextRequest) {
         if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
             return NextResponse.json(
                 { error: "Rating must be a number from 1 to 5." },
+                { status: 400 },
+            );
+        }
+
+        if (comment.length > MAX_REVIEW_LENGTH) {
+            return NextResponse.json(
+                { error: `Review must be ${MAX_REVIEW_LENGTH} characters or fewer.` },
+                { status: 400 },
+            );
+        }
+
+        if (reviewerName.length > MAX_NAME_LENGTH) {
+            return NextResponse.json(
+                { error: `Reviewer name must be ${MAX_NAME_LENGTH} characters or fewer.` },
+                { status: 400 },
+            );
+        }
+
+        if (role.length > MAX_ROLE_LENGTH) {
+            return NextResponse.json(
+                { error: `Role must be ${MAX_ROLE_LENGTH} characters or fewer.` },
                 { status: 400 },
             );
         }

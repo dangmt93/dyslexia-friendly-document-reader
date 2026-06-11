@@ -5,10 +5,10 @@ export async function ensureReviewsTableExists() {
     await cockroachPool.query(`
         CREATE TABLE IF NOT EXISTS reviews (
             id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-            reviewer_name STRING NOT NULL,
-            role STRING NOT NULL,
+            reviewer_name STRING NOT NULL CHECK (char_length(reviewer_name) <= 255),
+            role STRING NOT NULL CHECK (char_length(role) <= 255),
             rating INT NOT NULL CHECK (rating >= 1 AND rating <= 5),
-            comment STRING NOT NULL,
+            comment STRING NOT NULL CHECK (char_length(comment) <= 255),
             created_at TIMESTAMPTZ NOT NULL DEFAULT now()
         );
     `);

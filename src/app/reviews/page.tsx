@@ -3,6 +3,10 @@
 import { JSX, useEffect, useState } from "react";
 import type { Review } from "@/types/db";
 
+const MAX_NAME_LENGTH = 255;
+const MAX_ROLE_LENGTH = 255;
+const MAX_REVIEW_LENGTH = 255;
+
 export default function ReviewsPage(): JSX.Element {
     const [reviews, setReviews] = useState<Review[]>([]);
     const [reviewerName, setReviewerName] = useState("");
@@ -113,9 +117,14 @@ export default function ReviewsPage(): JSX.Element {
                                     onChange={(event) =>
                                         setReviewerName(event.target.value)
                                     }
+                                    maxLength={MAX_NAME_LENGTH}
                                     placeholder="Enter your name"
                                     className="rounded-xl border border-[var(--highlight)] bg-white px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
                                 />
+
+                                <p className="font-sans text-sm opacity-70">
+                                    {reviewerName.length}/{MAX_NAME_LENGTH} characters
+                                </p>
                             </label>
 
                             <label className="flex flex-col gap-2">
@@ -127,9 +136,14 @@ export default function ReviewsPage(): JSX.Element {
                                     onChange={(event) =>
                                         setRole(event.target.value)
                                     }
+                                    maxLength={MAX_ROLE_LENGTH}
                                     placeholder="e.g. Student"
                                     className="rounded-xl border border-[var(--highlight)] bg-white px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
                                 />
+
+                                <p className="font-sans text-sm opacity-70">
+                                    {role.length}/{MAX_ROLE_LENGTH} characters
+                                </p>
                             </label>
                         </div>
 
@@ -161,9 +175,13 @@ export default function ReviewsPage(): JSX.Element {
                                 onChange={(event) =>
                                     setComment(event.target.value)
                                 }
+                                maxLength={MAX_REVIEW_LENGTH}
                                 placeholder="Write your review here..."
                                 className="min-h-32 rounded-xl border border-[var(--highlight)] bg-white px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
                             />
+                            <p className="font-sans text-sm opacity-70">
+                                {comment.length}/{MAX_REVIEW_LENGTH} characters
+                            </p>
                         </label>
 
                         <button
