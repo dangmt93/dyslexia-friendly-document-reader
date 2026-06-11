@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, JSX } from "react";
-import { ArrowLeft, Settings } from "lucide-react";
+import { ArrowLeft, Settings, Plus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import HighlightedText from "./HighlightedText";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
@@ -95,6 +95,7 @@ export default function ReaderPage(): JSX.Element {
     const [documentText, setDocumentText] = useState("");
     const [scrollProgress, setScrollProgress] = useState(0);
     const [hardWords, setHardWords] = useState<HardWord[]>([]);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
     const [newHardWord, setNewHardWord] = useState("");
     const [newPartOfSpeech, setNewPartOfSpeech] = useState("");
@@ -254,89 +255,17 @@ export default function ReaderPage(): JSX.Element {
                     </div>
                 </div>
 
-                {/* --- Add a Hard Word Section --- */}
-                <section className="mb-10 rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-6">
-                    <h2 className="mb-4 font-sans text-2xl font-semibold">
-                        Add a Hard Word
-                    </h2>
-
-                    <form onSubmit={handleAddHardWord} className="space-y-4">
-                        <div className="grid gap-4 md:grid-cols-2">
-                            <label className="flex flex-col gap-2">
-                                <span className="font-sans font-medium">
-                                    Word
-                                </span>
-                                <input
-                                    value={newHardWord}
-                                    onChange={(event) =>
-                                        setNewHardWord(event.target.value)
-                                    }
-                                    placeholder="e.g. expedition"
-                                    className="rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
-                                />
-                            </label>
-
-                            <label className="flex flex-col gap-2">
-                                <span className="font-sans font-medium">
-                                    Part of speech
-                                </span>
-                                <input
-                                    value={newPartOfSpeech}
-                                    onChange={(event) =>
-                                        setNewPartOfSpeech(event.target.value)
-                                    }
-                                    placeholder="e.g. noun, verb, adjective"
-                                    className="rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
-                                />
-                            </label>
-                        </div>
-
-                        <label className="flex flex-col gap-2">
-                            <span className="font-sans font-medium">
-                                Sample context
-                            </span>
-                            <input
-                                value={newSampleContext}
-                                onChange={(event) =>
-                                    setNewSampleContext(event.target.value)
-                                }
-                                placeholder="e.g. The expedition began early in the morning."
-                                className="rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
-                            />
-                        </label>
-
-                        <label className="flex flex-col gap-2">
-                            <span className="font-sans font-medium">
-                                Common misspellings
-                            </span>
-                            <input
-                                value={newMisspellings}
-                                onChange={(event) =>
-                                    setNewMisspellings(event.target.value)
-                                }
-                                placeholder="Separate with commas, e.g. expidition, expedision"
-                                className="rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-4 py-3 text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--highlight)]"
-                            />
-                        </label>
-
-                        <button
-                            type="submit"
-                            className="rounded-xl border border-[var(--highlight)] bg-[var(--highlight)] px-5 py-3 font-sans font-semibold text-[var(--background)] transition hover:opacity-90"
-                        >
-                            Add Hard Word
-                        </button>
-
-                        {hardWordMessage ? (
-                            <p className="font-sans text-sm">
-                                {hardWordMessage}
-                            </p>
-                        ) : null}
-                    </form>
-                </section>
-
-                <h2 className="mb-6 font-sans text-2xl font-semibold">
-                    Full Document
-                </h2>
+                {/* Header with Add Hard Word Trigger Button */}
+                <div className="mb-6 flex items-center justify-between">
+                    <div></div>
+                    <button
+                        onClick={() => setIsModalOpen(true)}
+                        className="flex items-center gap-2 rounded-xl border border-[var(--highlight)] bg-[var(--highlight)] px-5 py-2.5 font-sans font-semibold text-[var(--background)] shadow-sm transition hover:scale-[1.02] hover:opacity-90 active:scale-95"
+                    >
+                        <Plus className="h-5 w-5" />
+                        Add Hard Word
+                    </button>
+                </div>
 
                 <div className="relative mx-auto w-full">
                     {/* LAYER 1: Solid White Background */}
@@ -409,6 +338,104 @@ export default function ReaderPage(): JSX.Element {
                     </div>
                 </div>
             </div>
+            {isModalOpen && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
+                    <div className="relative w-full max-w-2xl rounded-3xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8 shadow-2xl">
+                        {/* Close Button */}
+                        <button
+                            onClick={() => {
+                                setIsModalOpen(false);
+                                setHardWordMessage(""); // Clear message on manual close
+                            }}
+                            className="absolute top-6 right-6 text-[var(--text)] transition hover:text-[var(--highlight)]"
+                        >
+                            <X className="h-6 w-6" />
+                        </button>
+
+                        <h2 className="mb-6 font-sans text-3xl font-semibold">
+                            Add a Hard Word
+                        </h2>
+
+                        <form
+                            onSubmit={handleAddHardWord}
+                            className="space-y-4"
+                        >
+                            <div className="grid gap-4 md:grid-cols-2">
+                                <label className="flex flex-col gap-2">
+                                    <span className="font-sans font-medium">
+                                        Word*
+                                    </span>
+                                    <input
+                                        value={newHardWord}
+                                        onChange={(event) =>
+                                            setNewHardWord(event.target.value)
+                                        }
+                                        placeholder="e.g. expedition"
+                                        className="rounded-xl border border-[var(--highlight)] bg-white px-4 py-3 text-[var(--text)] shadow-sm outline-none focus:ring-2 focus:ring-[var(--highlight)]"
+                                    />
+                                </label>
+
+                                <label className="flex flex-col gap-2">
+                                    <span className="font-sans font-medium">
+                                        Part of speech
+                                    </span>
+                                    <input
+                                        value={newPartOfSpeech}
+                                        onChange={(event) =>
+                                            setNewPartOfSpeech(
+                                                event.target.value,
+                                            )
+                                        }
+                                        placeholder="e.g. noun, verb, adjective"
+                                        className="rounded-xl border border-[var(--highlight)] bg-white px-4 py-3 text-[var(--text)] shadow-sm outline-none focus:ring-2 focus:ring-[var(--highlight)]"
+                                    />
+                                </label>
+                            </div>
+
+                            <label className="flex flex-col gap-2">
+                                <span className="font-sans font-medium">
+                                    Sample context
+                                </span>
+                                <input
+                                    value={newSampleContext}
+                                    onChange={(event) =>
+                                        setNewSampleContext(event.target.value)
+                                    }
+                                    placeholder="e.g. The expedition began early in the morning."
+                                    className="rounded-xl border border-[var(--highlight)] bg-white px-4 py-3 text-[var(--text)] shadow-sm outline-none focus:ring-2 focus:ring-[var(--highlight)]"
+                                />
+                            </label>
+
+                            <label className="flex flex-col gap-2">
+                                <span className="font-sans font-medium">
+                                    Common misspellings
+                                </span>
+                                <input
+                                    value={newMisspellings}
+                                    onChange={(event) =>
+                                        setNewMisspellings(event.target.value)
+                                    }
+                                    placeholder="Separate with commas, e.g. expidition, expedision"
+                                    className="rounded-xl border border-[var(--highlight)] bg-white px-4 py-3 text-[var(--text)] shadow-sm outline-none focus:ring-2 focus:ring-[var(--highlight)]"
+                                />
+                            </label>
+
+                            <div className="mt-8 flex items-center justify-between pt-4">
+                                <span className="font-sans text-sm font-medium text-[var(--highlight)]">
+                                    {hardWordMessage}
+                                </span>
+
+                                <button
+                                    type="submit"
+                                    className="rounded-xl border border-[var(--highlight)] bg-[var(--highlight)] px-8 py-3 font-sans font-semibold text-[var(--background)] shadow-sm transition hover:opacity-90 active:scale-95"
+                                >
+                                    Save Word
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
         </main>
     );
 }
