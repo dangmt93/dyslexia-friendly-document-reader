@@ -137,7 +137,7 @@ export default function HomePage(): JSX.Element {
     };
 
     return (
-        <main className="h-screen snap-y snap-mandatory scrollbar-none overflow-y-auto scroll-smooth bg-gradient-to-b from-[var(--background)] via-[var(--highlight)]/15 to-[var(--highlight)]/35 text-[var(--text)]">
+        <main className="h-screen snap-y snap-mandatory scrollbar-none overflow-y-auto scroll-smooth bg-gradient-to-b from-[var(--background)] via-[var(--highlight)]/10 to-[var(--highlight)]/25 text-[var(--text)]">
             {/* Hero Section */}
             <section className="flex min-h-screen snap-start items-center justify-center px-6">
                 <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
