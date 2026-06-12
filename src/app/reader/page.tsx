@@ -126,7 +126,7 @@ export default function ReaderPage(): JSX.Element {
 
     // Hard words states
     const [hardWords, setHardWords] = useState<HardWord[]>([]);
-    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isAddHardWordModalOpen, setIsAddHardWordModalOpen] = useState(false);
     const [newHardWord, setNewHardWord] = useState("");
     const [newPartOfSpeech, setNewPartOfSpeech] = useState("");
     const [newSampleContext, setNewSampleContext] = useState("");
@@ -233,8 +233,8 @@ export default function ReaderPage(): JSX.Element {
                         onClick={() => router.push("/")}
                         className="flex items-center gap-2 text-[var(--text)] transition hover:cursor-pointer hover:text-[var(--highlight)]"
                     >
-                        <ArrowLeft className="h-5 w-5" />
-                        Back
+                        <ArrowLeft className="h-8 w-8" />
+                        <span className="text-xl">Back</span>
                     </button>
                     <h1 className="text-5xl font-semibold">Reader View</h1>
                     <button
@@ -266,7 +266,7 @@ export default function ReaderPage(): JSX.Element {
                             onClick={() => setIsSettingsOpen(false)}
                             className="rounded-full p-2 text-[var(--text)] transition hover:cursor-pointer hover:bg-[var(--highlight)]/10 hover:text-[var(--highlight)] focus:ring-2 focus:ring-[var(--highlight)] focus:outline-none"
                         >
-                            <X className="h-5 w-5" />
+                            <X className="h-6 w-6" />
                         </button>
                     </div>
 
@@ -421,7 +421,8 @@ export default function ReaderPage(): JSX.Element {
                 <div className="mb-6 flex items-center justify-between">
                     <div></div>
                     <button
-                        onClick={() => setIsModalOpen(true)}
+						type="button"
+                        onClick={() => setIsAddHardWordModalOpen(true)}
                         className="flex items-center gap-2 rounded-xl border border-[var(--highlight)] bg-[var(--highlight)] px-5 py-2.5 font-sans font-semibold text-[var(--background)] shadow-sm transition hover:scale-[1.02] hover:opacity-90 active:scale-95"
                     >
                         <Plus className="h-5 w-5" />
@@ -508,16 +509,18 @@ export default function ReaderPage(): JSX.Element {
                     </div>
                 </div>
             </div>
-            {isModalOpen && (
+            {isAddHardWordModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
                     <div className="relative w-full max-w-2xl rounded-3xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8 shadow-2xl">
                         {/* Close Button */}
                         <button
+                            title="Close add hard word form"
+                            type="button"
                             onClick={() => {
-                                setIsModalOpen(false);
+                                setIsAddHardWordModalOpen(false);
                                 setHardWordMessage(""); // Clear message on manual close
                             }}
-                            className="absolute top-6 right-6 text-[var(--text)] transition hover:text-[var(--highlight)]"
+                            className="absolute top-6 right-6 rounded-full p-2 text-[var(--text)] transition hover:cursor-pointer hover:bg-[var(--highlight)]/10 hover:text-[var(--highlight)] focus:ring-2 focus:ring-[var(--highlight)] focus:outline-none"
                         >
                             <X className="h-6 w-6" />
                         </button>
