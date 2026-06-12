@@ -137,7 +137,7 @@ export default function HomePage(): JSX.Element {
     };
 
     return (
-        <main className="h-screen snap-y snap-mandatory scrollbar-none overflow-y-auto scroll-smooth bg-[var(--background)] text-[var(--text)]">
+        <main className="h-screen snap-y snap-mandatory scrollbar-none overflow-y-auto scroll-smooth bg-gradient-to-b from-[var(--background)] via-[var(--highlight)]/15 to-[var(--highlight)]/35 text-[var(--text)]">
             {/* Hero Section */}
             <section className="flex min-h-screen snap-start items-center justify-center px-6">
                 <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
@@ -149,16 +149,11 @@ export default function HomePage(): JSX.Element {
                     </p>
 
                     <div className="mt-20 flex w-full flex-col gap-10 sm:w-auto sm:flex-row">
-                        <Button
-                            variant="secondary"
-                            onClick={handleHowToClick}
-                        >
+                        <Button variant="secondary" onClick={handleHowToClick}>
                             How to Use
                         </Button>
 
-                        <Button
-                            onClick={handleStartUploadingClick}
-                        >
+                        <Button onClick={handleStartUploadingClick}>
                             Start Uploading
                         </Button>
                     </div>
@@ -205,7 +200,7 @@ export default function HomePage(): JSX.Element {
                             disabled: isUploading || isTransforming,
                         }}
                         variant="primary"
-						disabled={isUploading || isTransforming}
+                        disabled={isUploading || isTransforming}
                     >
                         Upload from device
                     </Button>

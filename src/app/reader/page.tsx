@@ -16,17 +16,8 @@ import { generateRange } from "@/utils";
 
 /* --- LAYOUT CONSTANTS & MATH --- */
 const MAX_CHARACTERS_PER_LINE = 80;
-const MAX_VERTICAL_DENSITY_LINES = 7;
-
-const DOCUMENT_LINE_HEIGHT_REM = 3;
-const DOCUMENT_VIEWPORT_HEIGHT_REM =
-    MAX_VERTICAL_DENSITY_LINES * DOCUMENT_LINE_HEIGHT_REM; // 21rem
-
 // The massive top and bottom whitespace (4rem = 64px = h-16)
 const VERTICAL_PADDING_REM = 4;
-// The full physical height of the white box
-const TOTAL_CONTAINER_HEIGHT_REM =
-    DOCUMENT_VIEWPORT_HEIGHT_REM + VERTICAL_PADDING_REM * 2; // 29rem
 
 const DEFAULT_LAYOUT_PROFILE: ReaderLayoutProfile = {
     pipeline_id: "zuco_ergonomic_baseline",
@@ -116,13 +107,13 @@ export default function ReaderPage(): JSX.Element {
         }
         return "";
     });
-    const [scrollProgress, setScrollProgress] = useState(0); // Tracks scroll progress as a percentage (0-100)
+    const [scrollProgress, setScrollProgress] = useState(0);
 
     // Reader Settings states
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
     const [lineHeight, setLineHeight] = useState(INITIAL_LINE_HEIGHT);
     const [letterSpacing, setLetterSpacing] = useState(INITIAL_LETTER_SPACING);
-    const wordSpacing = Number((letterSpacing * 4).toFixed(2)); //? Word spacing is derived from letter spacing (not user adjustable)
+    const wordSpacing = Number((letterSpacing * 4).toFixed(2));
 
     // Hard words states
     const [hardWords, setHardWords] = useState<HardWord[]>([]);
@@ -224,8 +215,18 @@ export default function ReaderPage(): JSX.Element {
         setHardWordMessage(`"${cleanedWord}" was added for this session.`);
     }
 
+    /* --- DYNAMIC HEIGHT CALCULATION --- */
+    // text-2xl equates to exactly 1.5rem
+    const TEXT_2XL_BASE_REM = 1.5;
+    const dynamicLineHeightRem = TEXT_2XL_BASE_REM * lineHeight;
+    const dynamicViewportHeightRem =
+        dynamicLineHeightRem * layoutProfile.max_vertical_density;
+    // Add the top and bottom whitespace (4rem each)
+    const dynamicTotalHeightRem =
+        dynamicViewportHeightRem + VERTICAL_PADDING_REM * 2;
+
     return (
-        <main className="min-h-screen bg-[var(--background)] text-[var(--text)]">
+        <main className="min-h-screen bg-[var(--background)] bg-gradient-to-b from-[var(--background)] via-[var(--highlight)]/15 to-[var(--highlight)]/35 text-[var(--text)]">
             <header className="sticky top-0 z-10 border-b border-[var(--highlight)] bg-[var(--background)] font-sans backdrop-blur">
                 <div className="mx-auto flex w-full items-center justify-between px-6 py-4">
                     <button
@@ -301,7 +302,6 @@ export default function ReaderPage(): JSX.Element {
 
                             <div className="relative h-10">
                                 {LINE_HEIGHT_TICKS.map((tick) => {
-                                    // Calculate the position of each tick as a percentage of the slider width
                                     const position =
                                         ((tick - LINE_HEIGHT_RANGE.min) /
                                             (LINE_HEIGHT_RANGE.max -
@@ -315,7 +315,6 @@ export default function ReaderPage(): JSX.Element {
                                             style={{ left: `${position}%` }}
                                         >
                                             <span className="h-3 w-0.5 bg-[var(--highlight)]" />
-                                            {/* Only show the tick label for the first and last ticks */}
                                             {(tick === LINE_HEIGHT_RANGE.min ||
                                                 tick ===
                                                     LINE_HEIGHT_RANGE.max) && (
@@ -357,7 +356,6 @@ export default function ReaderPage(): JSX.Element {
 
                             <div className="relative h-10">
                                 {LETTER_SPACING_TICKS.map((tick) => {
-                                    // Calculate the position of each tick as a percentage of the slider width
                                     const position =
                                         ((tick - LETTER_SPACING_RANGE.min) /
                                             (LETTER_SPACING_RANGE.max -
@@ -371,7 +369,6 @@ export default function ReaderPage(): JSX.Element {
                                             style={{ left: `${position}%` }}
                                         >
                                             <span className="h-3 w-0.5 bg-[var(--highlight)]" />
-                                            {/* Only show the tick label for the first and last ticks */}
                                             {(tick ===
                                                 LETTER_SPACING_RANGE.min ||
                                                 tick ===
@@ -387,14 +384,13 @@ export default function ReaderPage(): JSX.Element {
                 </aside>
             )}
 
-            <div className="mx-auto my-10 w-full px-6 lg:px-12">
+            <div className="mx-auto my-10 w-full px-25">
                 {/* --- Custom Progress Bar --- */}
                 <div className="mx-auto mb-8 flex w-full max-w-full flex-col gap-3">
                     <div className="flex items-center justify-between font-sans text-lg font-semibold">
                         <h2 className="text-[var(--highlight)]">
                             Document Progress
                         </h2>
-                        {/* Clamped to ensure it never says -1% or 101% due to Mac scroll bouncing */}
                         <span className="text-[var(--highlight)]">
                             {Math.max(
                                 0,
@@ -402,8 +398,8 @@ export default function ReaderPage(): JSX.Element {
                             )}
                             %
                         </span>
-                    </div>{" "}
-                    {/* <--- THIS CLOSING DIV WAS MISSING */}
+                    </div>
+
                     {/* The Outer Container */}
                     <div className="h-4 w-full rounded-full border-2 border-[var(--highlight)] bg-white p-[2px] shadow-sm">
                         {/* The Inner Track Background */}
@@ -421,7 +417,7 @@ export default function ReaderPage(): JSX.Element {
                 <div className="mb-6 flex items-center justify-between">
                     <div></div>
                     <button
-						type="button"
+                        type="button"
                         onClick={() => setIsAddHardWordModalOpen(true)}
                         className="flex items-center gap-2 rounded-xl border border-[var(--highlight)] bg-[var(--highlight)] px-5 py-2.5 font-sans font-semibold text-[var(--background)] shadow-sm transition hover:scale-[1.02] hover:opacity-90 active:scale-95"
                     >
@@ -465,7 +461,7 @@ export default function ReaderPage(): JSX.Element {
                             },
                         }}
                         style={{
-                            maxHeight: `${TOTAL_CONTAINER_HEIGHT_REM}rem`,
+                            maxHeight: `${dynamicTotalHeightRem}rem`,
                         }}
                         defer
                     >
@@ -474,7 +470,6 @@ export default function ReaderPage(): JSX.Element {
 
                             <div
                                 className="w-[80ch] max-w-full px-6 text-2xl"
-                                //? Adjust reader text spacing values based on user settings
                                 style={{
                                     lineHeight,
                                     letterSpacing: `${letterSpacing}em`,
@@ -487,7 +482,6 @@ export default function ReaderPage(): JSX.Element {
                                             <p
                                                 key={`${index}-${paragraph.slice(0, 20)}`}
                                             >
-                                                {/* THE FIX: hardWords prop is correctly passed here now */}
                                                 <HighlightedText
                                                     text={paragraph}
                                                     hardWords={hardWords}
@@ -518,7 +512,7 @@ export default function ReaderPage(): JSX.Element {
                             type="button"
                             onClick={() => {
                                 setIsAddHardWordModalOpen(false);
-                                setHardWordMessage(""); // Clear message on manual close
+                                setHardWordMessage("");
                             }}
                             className="absolute top-6 right-6 rounded-full p-2 text-[var(--text)] transition hover:cursor-pointer hover:bg-[var(--highlight)]/10 hover:text-[var(--highlight)] focus:ring-2 focus:ring-[var(--highlight)] focus:outline-none"
                         >
