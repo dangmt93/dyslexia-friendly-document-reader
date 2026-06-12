@@ -226,7 +226,7 @@ export default function ReaderPage(): JSX.Element {
         dynamicViewportHeightRem + VERTICAL_PADDING_REM * 2;
 
     return (
-        <main className="min-h-screen bg-[var(--background)] bg-gradient-to-b from-[var(--background)] via-[var(--highlight)]/15 to-[var(--highlight)]/35 text-[var(--text)]">
+        <main className="min-h-screen bg-[var(--background)] bg-gradient-to-b from-[var(--background)] via-[var(--highlight)]/10 to-[var(--highlight)]/25 text-[var(--text)]">
             <header className="sticky top-0 z-10 border-b border-[var(--highlight)] bg-[var(--background)] font-sans backdrop-blur">
                 <div className="mx-auto flex w-full items-center justify-between px-6 py-4">
                     <button
