@@ -12,6 +12,7 @@ import {
     addSessionHardWord,
     getSessionHardWords,
 } from "@/utils/sessionHardwords";
+import { generateRange } from "@/utils";
 
 /* --- LAYOUT CONSTANTS & MATH --- */
 const MAX_CHARACTERS_PER_LINE = 80;
@@ -33,6 +34,22 @@ const DEFAULT_LAYOUT_PROFILE: ReaderLayoutProfile = {
     max_words_per_line: 13,
     max_vertical_density: 7,
 };
+
+// SETTINGS VALUES & RANGES
+const INITIAL_LINE_HEIGHT = 1.6;
+const INITIAL_LETTER_SPACING = 0.06;
+const LINE_HEIGHT_RANGE = { min: 1.4, max: 1.8, step: 0.1 };
+const LINE_HEIGHT_TICKS = generateRange(
+    LINE_HEIGHT_RANGE.min,
+    LINE_HEIGHT_RANGE.max,
+    LINE_HEIGHT_RANGE.step,
+);
+const LETTER_SPACING_RANGE = { min: 0.03, max: 0.12, step: 0.01 };
+const LETTER_SPACING_TICKS = generateRange(
+    LETTER_SPACING_RANGE.min,
+    LETTER_SPACING_RANGE.max,
+    LETTER_SPACING_RANGE.step,
+);
 
 /**
  * Splits one oversized paragraph into smaller paragraph strings.
@@ -92,25 +109,29 @@ export default function ReaderPage(): JSX.Element {
     );
 
     /* ================================= States ================================= */
-    const [documentText, setDocumentText] = useState("");
-    const [scrollProgress, setScrollProgress] = useState(0);
-    const [hardWords, setHardWords] = useState<HardWord[]>([]);
-    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [documentText, setDocumentText] = useState(() => {
+        if (typeof window !== "undefined") {
+            const storedText = localStorage.getItem("text");
+            return storedText || "";
+        }
+        return "";
+    });
+    const [scrollProgress, setScrollProgress] = useState(0); // Tracks scroll progress as a percentage (0-100)
 
+    // Reader Settings states
+    const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+    const [lineHeight, setLineHeight] = useState(INITIAL_LINE_HEIGHT);
+    const [letterSpacing, setLetterSpacing] = useState(INITIAL_LETTER_SPACING);
+    const wordSpacing = Number((letterSpacing * 4).toFixed(2)); //? Word spacing is derived from letter spacing (not user adjustable)
+
+    // Hard words states
+    const [hardWords, setHardWords] = useState<HardWord[]>([]);
+    const [isAddHardWordModalOpen, setIsAddHardWordModalOpen] = useState(false);
     const [newHardWord, setNewHardWord] = useState("");
     const [newPartOfSpeech, setNewPartOfSpeech] = useState("");
     const [newSampleContext, setNewSampleContext] = useState("");
     const [newMisspellings, setNewMisspellings] = useState("");
     const [hardWordMessage, setHardWordMessage] = useState("");
-
-    useEffect(() => {
-        if (typeof window !== "undefined") {
-            const storedText = localStorage.getItem("text");
-            if (storedText) {
-                setDocumentText(storedText);
-            }
-        }
-    }, []);
 
     useEffect(() => {
         async function loadLayoutProfile() {
@@ -212,18 +233,159 @@ export default function ReaderPage(): JSX.Element {
                         onClick={() => router.push("/")}
                         className="flex items-center gap-2 text-[var(--text)] transition hover:cursor-pointer hover:text-[var(--highlight)]"
                     >
-                        <ArrowLeft className="h-5 w-5" />
-                        Back
+                        <ArrowLeft className="h-8 w-8" />
+                        <span className="text-xl">Back</span>
                     </button>
                     <h1 className="text-5xl font-semibold">Reader View</h1>
                     <button
                         type="button"
-                        className="text-[var(--text)] hover:text-[var(--highlight)]"
+                        aria-label={
+                            isSettingsOpen ? "Close settings" : "Open settings"
+                        }
+                        onClick={() => setIsSettingsOpen((isOpen) => !isOpen)}
+                        className="rounded-full p-2 text-[var(--text)] transition hover:cursor-pointer hover:bg-[var(--highlight)]/10 hover:text-[var(--highlight)] focus:ring-2 focus:ring-[var(--highlight)] focus:ring-offset-2 focus:ring-offset-[var(--background)] focus:outline-none"
                     >
-                        <Settings className="h-6 w-6" />
+                        <Settings className="h-8 w-8" />
                     </button>
                 </div>
             </header>
+
+            {isSettingsOpen && (
+                <aside
+                    aria-label="Reading settings"
+                    className="fixed top-24 right-6 z-30 w-[min(28rem,calc(100vw-3rem))] rounded-3xl border-2 border-[var(--highlight)] bg-white p-6 font-sans text-[var(--text)] shadow-xl"
+                >
+                    <div className="mb-6 flex items-start justify-between gap-4">
+                        <div>
+                            <h2 className="text-2xl font-semibold">Settings</h2>
+                        </div>
+
+                        <button
+                            type="button"
+                            aria-label="Close settings panel"
+                            onClick={() => setIsSettingsOpen(false)}
+                            className="rounded-full p-2 text-[var(--text)] transition hover:cursor-pointer hover:bg-[var(--highlight)]/10 hover:text-[var(--highlight)] focus:ring-2 focus:ring-[var(--highlight)] focus:outline-none"
+                        >
+                            <X className="h-6 w-6" />
+                        </button>
+                    </div>
+
+                    <div className="space-y-8">
+                        <div>
+                            <div className="mb-3 flex items-baseline justify-between gap-4">
+                                <label
+                                    htmlFor="line-height-slider"
+                                    className="text-lg font-medium"
+                                >
+                                    Line Height
+                                </label>
+
+                                <span className="rounded-full bg-[var(--highlight)]/15 px-3 py-1 text-sm font-semibold">
+                                    {lineHeight.toFixed(1)}x
+                                </span>
+                            </div>
+
+                            <input
+                                id="line-height-slider"
+                                type="range"
+                                min={LINE_HEIGHT_RANGE.min}
+                                max={LINE_HEIGHT_RANGE.max}
+                                step={LINE_HEIGHT_RANGE.step}
+                                value={lineHeight}
+                                onChange={(event) =>
+                                    setLineHeight(Number(event.target.value))
+                                }
+                                aria-valuetext={`${lineHeight.toFixed(1)} times`}
+                                className="h-3 w-full cursor-pointer accent-[var(--highlight)]"
+                            />
+
+                            <div className="relative h-10">
+                                {LINE_HEIGHT_TICKS.map((tick) => {
+                                    // Calculate the position of each tick as a percentage of the slider width
+                                    const position =
+                                        ((tick - LINE_HEIGHT_RANGE.min) /
+                                            (LINE_HEIGHT_RANGE.max -
+                                                LINE_HEIGHT_RANGE.min)) *
+                                        100;
+
+                                    return (
+                                        <div
+                                            key={tick}
+                                            className="absolute flex -translate-x-1/2 flex-col items-center gap-1 text-sm text-[var(--text)]/75"
+                                            style={{ left: `${position}%` }}
+                                        >
+                                            <span className="h-3 w-0.5 bg-[var(--highlight)]" />
+                                            {/* Only show the tick label for the first and last ticks */}
+                                            {(tick === LINE_HEIGHT_RANGE.min ||
+                                                tick ===
+                                                    LINE_HEIGHT_RANGE.max) && (
+                                                <span>{tick.toFixed(1)}</span>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        <div>
+                            <div className="mb-3 flex items-baseline justify-between gap-4">
+                                <label
+                                    htmlFor="letter-spacing-slider"
+                                    className="text-lg font-medium"
+                                >
+                                    Letter Spacing
+                                </label>
+
+                                <span className="rounded-full bg-[var(--highlight)]/15 px-3 py-1 text-sm font-semibold">
+                                    {letterSpacing.toFixed(2)}em
+                                </span>
+                            </div>
+
+                            <input
+                                id="letter-spacing-slider"
+                                type="range"
+                                min={LETTER_SPACING_RANGE.min}
+                                max={LETTER_SPACING_RANGE.max}
+                                step={LETTER_SPACING_RANGE.step}
+                                value={letterSpacing}
+                                onChange={(event) =>
+                                    setLetterSpacing(Number(event.target.value))
+                                }
+                                aria-valuetext={`${letterSpacing.toFixed(2)} em`}
+                                className="h-3 w-full cursor-pointer accent-[var(--highlight)]"
+                            />
+
+                            <div className="relative h-10">
+                                {LETTER_SPACING_TICKS.map((tick) => {
+                                    // Calculate the position of each tick as a percentage of the slider width
+                                    const position =
+                                        ((tick - LETTER_SPACING_RANGE.min) /
+                                            (LETTER_SPACING_RANGE.max -
+                                                LETTER_SPACING_RANGE.min)) *
+                                        100;
+
+                                    return (
+                                        <div
+                                            key={tick}
+                                            className="absolute flex -translate-x-1/2 flex-col items-center gap-1 text-sm text-[var(--text)]/75"
+                                            style={{ left: `${position}%` }}
+                                        >
+                                            <span className="h-3 w-0.5 bg-[var(--highlight)]" />
+                                            {/* Only show the tick label for the first and last ticks */}
+                                            {(tick ===
+                                                LETTER_SPACING_RANGE.min ||
+                                                tick ===
+                                                    LETTER_SPACING_RANGE.max) && (
+                                                <span>{tick.toFixed(2)}</span>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            )}
 
             <div className="mx-auto my-10 w-full px-6 lg:px-12">
                 {/* --- Custom Progress Bar --- */}
@@ -259,7 +421,8 @@ export default function ReaderPage(): JSX.Element {
                 <div className="mb-6 flex items-center justify-between">
                     <div></div>
                     <button
-                        onClick={() => setIsModalOpen(true)}
+						type="button"
+                        onClick={() => setIsAddHardWordModalOpen(true)}
                         className="flex items-center gap-2 rounded-xl border border-[var(--highlight)] bg-[var(--highlight)] px-5 py-2.5 font-sans font-semibold text-[var(--background)] shadow-sm transition hover:scale-[1.02] hover:opacity-90 active:scale-95"
                     >
                         <Plus className="h-5 w-5" />
@@ -309,7 +472,15 @@ export default function ReaderPage(): JSX.Element {
                         <div className="flex w-[calc(100%-4rem)] flex-col items-center">
                             <div className="h-16 w-full" />
 
-                            <div className="w-[80ch] max-w-full px-6 text-2xl leading-[3rem]">
+                            <div
+                                className="w-[80ch] max-w-full px-6 text-2xl"
+                                //? Adjust reader text spacing values based on user settings
+                                style={{
+                                    lineHeight,
+                                    letterSpacing: `${letterSpacing}em`,
+                                    wordSpacing: `${wordSpacing}em`,
+                                }}
+                            >
                                 <article className="font-secondary space-y-6">
                                     {safeDocumentParagraphs.map(
                                         (paragraph, index) => (
@@ -338,16 +509,18 @@ export default function ReaderPage(): JSX.Element {
                     </div>
                 </div>
             </div>
-            {isModalOpen && (
+            {isAddHardWordModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
                     <div className="relative w-full max-w-2xl rounded-3xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8 shadow-2xl">
                         {/* Close Button */}
                         <button
+                            title="Close add hard word form"
+                            type="button"
                             onClick={() => {
-                                setIsModalOpen(false);
+                                setIsAddHardWordModalOpen(false);
                                 setHardWordMessage(""); // Clear message on manual close
                             }}
-                            className="absolute top-6 right-6 text-[var(--text)] transition hover:text-[var(--highlight)]"
+                            className="absolute top-6 right-6 rounded-full p-2 text-[var(--text)] transition hover:cursor-pointer hover:bg-[var(--highlight)]/10 hover:text-[var(--highlight)] focus:ring-2 focus:ring-[var(--highlight)] focus:outline-none"
                         >
                             <X className="h-6 w-6" />
                         </button>
