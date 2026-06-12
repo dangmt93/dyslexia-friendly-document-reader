@@ -87,7 +87,7 @@ export default function ReviewsPage(): JSX.Element {
         <main className="min-h-screen bg-[var(--background)] px-6 py-12 text-[var(--text)]">
             <div className="mx-auto max-w-6xl">
                 <section className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8">
-                    <p className="mb-3 font-sans text-sm font-semibold uppercase tracking-wide">
+                    <p className="mb-3 font-sans text-sm font-semibold tracking-wide uppercase">
                         User Reviews
                     </p>
 
@@ -101,6 +101,57 @@ export default function ReviewsPage(): JSX.Element {
                     </p>
                 </section>
 
+                <section className="mt-10">
+                    <h2 className="mb-6 font-sans text-3xl font-bold">
+                        Reviews
+                    </h2>
+
+                    {isLoading ? (
+                        <div className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-6">
+                            <p className="text-lg">Loading reviews...</p>
+                        </div>
+                    ) : reviews.length === 0 ? (
+                        <div className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-6">
+                            <p className="text-lg">
+                                No reviews have been added yet.
+                            </p>
+                        </div>
+                    ) : (
+                        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                            {reviews.map((review) => (
+                                <article
+                                    key={review.id}
+                                    className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-6"
+                                >
+                                    <div className="mb-4 font-sans text-xl">
+                                        {"★".repeat(review.rating)}
+                                        {"☆".repeat(5 - review.rating)}
+                                    </div>
+
+                                    <p className="text-lg leading-8">
+                                        “{review.comment}”
+                                    </p>
+
+                                    <div className="mt-6 border-t border-[var(--highlight)] pt-4">
+                                        <p className="font-sans text-lg font-semibold">
+                                            {review.reviewer_name}
+                                        </p>
+
+                                        <p className="font-sans text-sm">
+                                            {review.role}
+                                        </p>
+
+                                        <p className="mt-2 font-sans text-xs opacity-70">
+                                            {new Date(
+                                                review.created_at,
+                                            ).toLocaleDateString()}
+                                        </p>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+                </section>
                 <section className="mt-10 rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8">
                     <h2 className="font-sans text-3xl font-bold">
                         Add a review
@@ -123,7 +174,8 @@ export default function ReviewsPage(): JSX.Element {
                                 />
 
                                 <p className="font-sans text-sm opacity-70">
-                                    {reviewerName.length}/{MAX_NAME_LENGTH} characters
+                                    {reviewerName.length}/{MAX_NAME_LENGTH}{" "}
+                                    characters
                                 </p>
                             </label>
 
@@ -196,58 +248,6 @@ export default function ReviewsPage(): JSX.Element {
                             <p className="font-sans text-sm">{message}</p>
                         ) : null}
                     </form>
-                </section>
-
-                <section className="mt-10">
-                    <h2 className="mb-6 font-sans text-3xl font-bold">
-                        Reviews
-                    </h2>
-
-                    {isLoading ? (
-                        <div className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-6">
-                            <p className="text-lg">Loading reviews...</p>
-                        </div>
-                    ) : reviews.length === 0 ? (
-                        <div className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-6">
-                            <p className="text-lg">
-                                No reviews have been added yet.
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                            {reviews.map((review) => (
-                                <article
-                                    key={review.id}
-                                    className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-6"
-                                >
-                                    <div className="mb-4 font-sans text-xl">
-                                        {"★".repeat(review.rating)}
-                                        {"☆".repeat(5 - review.rating)}
-                                    </div>
-
-                                    <p className="text-lg leading-8">
-                                        “{review.comment}”
-                                    </p>
-
-                                    <div className="mt-6 border-t border-[var(--highlight)] pt-4">
-                                        <p className="font-sans text-lg font-semibold">
-                                            {review.reviewer_name}
-                                        </p>
-
-                                        <p className="font-sans text-sm">
-                                            {review.role}
-                                        </p>
-
-                                        <p className="mt-2 font-sans text-xs opacity-70">
-                                            {new Date(
-                                                review.created_at,
-                                            ).toLocaleDateString()}
-                                        </p>
-                                    </div>
-                                </article>
-                            ))}
-                        </div>
-                    )}
                 </section>
             </div>
         </main>
