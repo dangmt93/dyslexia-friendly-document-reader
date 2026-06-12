@@ -72,7 +72,7 @@ body {
     --os-padding-perpendicular: 5px !important;
     --os-padding-axis: 5px !important;
 
-    --os-track-bg: white !important;
+    --os-track-bg: var(--background) !important;
     --os-track-bg-hover: white !important;
     --os-track-bg-active: white !important;
     --os-track-border-radius: 24px !important;

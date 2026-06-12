@@ -19,3 +19,12 @@ export type ReaderLayoutProfile = {
     max_words_per_line: number;
     max_vertical_density: number;
 };
+
+export type Review = {
+    id: string;
+    reviewer_name: string;
+    role: string;
+    rating: number;
+    comment: string;
+    created_at: string;
+};

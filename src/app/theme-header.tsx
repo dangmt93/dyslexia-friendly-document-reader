@@ -146,6 +146,13 @@ export default function ThemeHeader(): JSX.Element {
                                         How to use
                                     </Link>
                                     <Link
+                                        href="/reviews"
+                                        onClick={() => setIsAboutOpen(false)}
+                                        className="px-4 py-2.5 text-sm font-medium transition-colors hover:bg-[var(--highlight)]/40"
+                                    >
+                                        Reviews
+                                    </Link>
+                                    <Link
                                         href="/roadmap"
                                         onClick={() => setIsAboutOpen(false)}
                                         className="px-4 py-2.5 text-sm font-medium transition-colors hover:bg-[var(--highlight)]/40"

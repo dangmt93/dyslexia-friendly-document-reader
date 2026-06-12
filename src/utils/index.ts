@@ -1,2 +1,2 @@
-export { isValidPdf } from "./validatePdf";
+export { isValidPdf, isFileSizeValid } from "./validatePdf";
 export { generateRange } from "./range";

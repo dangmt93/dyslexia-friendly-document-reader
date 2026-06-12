@@ -1,12 +1,26 @@
 "use client";
 
-import { JSX, useState } from "react";
+import {
+    type ChangeEvent,
+    type DragEvent,
+    type JSX,
+    useRef,
+    useState,
+} from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, FileText, Loader2 } from "lucide-react";
 import { cn } from "@/lib";
 import { usePdfUpload } from "@/hooks";
 import { extractPdf } from "@/services";
+import { Button } from "@/components";
+import { MAX_FILE_SIZE_MB } from "@/constants";
 import type { ExtractedPdfResponse } from "@/types/pdf";
+
+const VALUE_PROPOSITION = {
+    headline: "Stop fighting the text.",
+    subheadline:
+        "Eliminate dancing letters and visual clutter with one click. A reading experience designed for dyslexic minds.",
+};
 
 /**
  * The homepage for uploading PDF files. It provides:
@@ -15,9 +29,9 @@ import type { ExtractedPdfResponse } from "@/types/pdf";
  * - Validation to ensure only PDF files are accepted, with appropriate warnings for unsupported file types.
  * - A "Transform" button (once a valid PDF is uploaded) that initiates the transformation process.
  *
- * @returns {JSX.Element} The upload page component.
+ * @returns {JSX.Element} The homepage component.
  */
-export default function UploadPage(): JSX.Element {
+export default function HomePage(): JSX.Element {
     /* ================================= States ================================= */
     const [isDragging, setIsDragging] = useState(false); // Track drag state
     const [isTransforming, setIsTransforming] = useState(false); // Track transformation state
@@ -25,19 +39,44 @@ export default function UploadPage(): JSX.Element {
 
     /* ================================= Hooks ================================= */
     const router = useRouter();
-    const { file, uploadWarning, isUploading, handleFileUpload, resetUpload } =
+    const uploadSectionRef = useRef<HTMLElement | null>(null); // Ref for upload section to scroll into view when "Start Uploading" is clicked
+    const fileInputRef = useRef<HTMLInputElement | null>(null); // Ref for file input to trigger click programmatically
+    const { file, uploadWarning, isUploading, handleFileUpload } =
         usePdfUpload();
 
     /* ================================= Handlers ================================= */
+    /**
+     * Handles the click event for the "How to Use" button,
+     * which navigates the user to the "/howto" page.
+     *
+     * @returns {void} This function does not return anything.
+     */
+    const handleHowToClick = (): void => {
+        router.push("/howto");
+    };
+
+    /**
+     * Handles the click event for the "Start Uploading" button,
+     * which scrolls the page down to the upload section smoothly.
+     *
+     * @returns {void} This function does not return anything.
+     */
+    const handleStartUploadingClick = (): void => {
+        uploadSectionRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+        });
+    };
+
     /**
      * Handles the drop event for the drag-and-drop area.
      *
      * Note: The actual file validation and setting is handled in the `handleFileUpload` function.
      *
-     * @param {React.DragEvent<HTMLDivElement>} event - The drag event triggered when a file is dropped into the area.
+     * @param {DragEvent<HTMLDivElement>} event - The drag event triggered when a file is dropped into the area.
      * @returns {void} This function does not return anything.
      */
-    const handleFileDrop = (event: React.DragEvent<HTMLDivElement>): void => {
+    const handleFileDrop = (event: DragEvent<HTMLDivElement>): void => {
         event.preventDefault(); // Prevent default behavior to allow dropping
         setIsDragging(false); // Reset dragging state
 
@@ -54,10 +93,10 @@ export default function UploadPage(): JSX.Element {
      *
      * Note: The actual file validation and setting is handled in the `handleFileUpload` function.
      *
-     * @param {React.ChangeEvent<HTMLInputElement>} event - The change event triggered when a file is selected through the file input.
+     * @param {ChangeEvent<HTMLInputElement>} event - The change event triggered when a file is selected through the file input.
      * @returns {void} This function does not return anything.
      */
-    const handleUploadClick = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleUploadClick = (event: ChangeEvent<HTMLInputElement>): void => {
         const uploadedFile = event.target.files?.[0]; // Get the first selected file
 
         // Handle file upload (validation and setting)
@@ -78,7 +117,6 @@ export default function UploadPage(): JSX.Element {
         setTransformWarning(""); // Clear previous warnings
         setIsTransforming(true); // Start transformation process indicator
 
-        // TODO: Call server API to transform the uploaded PDF and handle the response (e.g., navigate to reader page with transformed data)
         try {
             const data: ExtractedPdfResponse = await extractPdf(file);
             console.log("Extracted content:", data); //! For testing, remove in production
@@ -99,17 +137,50 @@ export default function UploadPage(): JSX.Element {
     };
 
     return (
-        // TODO: Update bg, text colors, and typography when themes are implemented (for dyslexia-friendly design)
-        <main className="min-h-screen bg-[var(--background)] text-[var(--text)]">
+        <main className="h-screen snap-y snap-mandatory scrollbar-none overflow-y-auto scroll-smooth bg-[var(--background)] text-[var(--text)]">
+            {/* Hero Section */}
+            <section className="flex min-h-screen snap-start items-center justify-center px-6">
+                <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
+                    <h1 className="text-4xl leading-tight font-bold text-[var(--text)] sm:text-5xl lg:text-6xl">
+                        {VALUE_PROPOSITION.headline}
+                    </h1>
+                    <p className="mt-4 text-2xl text-[var(--text)] sm:text-3xl">
+                        {VALUE_PROPOSITION.subheadline}
+                    </p>
+
+                    <div className="mt-20 flex w-full flex-col gap-10 sm:w-auto sm:flex-row">
+                        <Button
+                            variant="secondary"
+                            onClick={handleHowToClick}
+                        >
+                            How to Use
+                        </Button>
+
+                        <Button
+                            onClick={handleStartUploadingClick}
+                        >
+                            Start Uploading
+                        </Button>
+                    </div>
+                </div>
+            </section>
+
             {/* Upload Section */}
-            <section className="mx-6 mt-20">
+            <section
+                ref={uploadSectionRef}
+                className="flex min-h-screen snap-start flex-col justify-center px-6 py-16"
+            >
+                <h1 className="mb-10 text-center text-3xl font-bold text-[var(--text)] sm:text-4xl">
+                    Upload your PDF and Read it with dyslexia-friendly support
+                </h1>
+
                 <div
                     onDrop={handleFileDrop}
                     onDragOver={(event) => event.preventDefault()}
                     onDragEnter={() => setIsDragging(true)}
                     onDragLeave={() => setIsDragging(false)}
                     className={cn(
-                        "mx-auto flex min-h-130 w-full max-w-6xl flex-col items-center justify-center rounded-md border-2 border-dashed text-center transition-colors",
+                        "mx-auto flex min-h-96 w-full max-w-6xl flex-col items-center justify-center rounded-md border-2 border-dashed px-6 py-12 text-center transition-colors sm:min-h-130",
                         isDragging
                             ? "border-zinc-700 bg-white"
                             : "border-[var(--highlight)] bg-white",
@@ -117,28 +188,33 @@ export default function UploadPage(): JSX.Element {
                 >
                     <FileText className="mb-6 h-20 w-20 text-[var(--text)]" />
 
-                    <h1 className="mb-5 text-4xl font-medium text-[var(--text)]">
-                        Drag & Drop PDF file
+                    <h1 className="mb-5 text-3xl font-medium text-[var(--text)] sm:text-4xl">
+                        Drop your PDF here
                     </h1>
 
-                    <p className="mb-5 text-3xl text-[var(--text)]">or</p>
-
-                    <label className="cursor-pointer border-2 border-[var(--highlight)] bg-[var(--highlight)] px-8 py-3 text-2xl font-medium text-[var(--text)] transition hover:opacity-90">
-                        Upload PDF
-                        <input
-                            type="file"
-                            accept=".pdf,application/pdf"
-                            className="hidden"
-                            onChange={handleUploadClick}
-                            disabled={isUploading || isTransforming}
-                        />
-                    </label>
-
-                    <p className="mt-5 text-xl text-[var(--text)]">
-                        Only PDF files are supported.
+                    <p className="mb-5 text-2xl text-[var(--text)] sm:text-3xl">
+                        or
                     </p>
-                    <p className="mt-4 px-4 text-center text-lg font-bold text-[var(--text)]">
-                        Please do not upload PDF files containing sensitive
+
+                    <Button
+                        asLabel
+                        inputProps={{
+                            type: "file",
+                            accept: ".pdf,application/pdf",
+                            onChange: handleUploadClick,
+                            disabled: isUploading || isTransforming,
+                        }}
+                        variant="primary"
+						disabled={isUploading || isTransforming}
+                    >
+                        Upload from device
+                    </Button>
+
+                    <p className="mt-10 text-xl text-[var(--text)]">
+                        Only PDF files; max size {MAX_FILE_SIZE_MB}MB.
+                    </p>
+                    <p className="mt-5 px-4 text-center text-xl font-bold text-[var(--text)]">
+                        Please do not upload PDFs containing sensitive
                         information.
                     </p>
                 </div>
@@ -146,37 +222,33 @@ export default function UploadPage(): JSX.Element {
                 {/* Uploaded File (displayed once a file is uploaded successfully) */}
                 {file && (
                     <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-6">
-                        <div className="flex w-full items-center justify-between rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-5 py-4">
-                            <div className="flex items-center gap-4">
-                                <FileText className="h-10 w-10 text-[var(--text)]" />
-
-                                {/* Uploaded file info */}
-                                <div>
-                                    <p className="text-lg font-semibold text-[var(--text)]">
-                                        {file.name}
-                                    </p>
-                                </div>
+                        <div className="flex w-full items-center justify-between gap-4 rounded-xl border border-[var(--highlight)] bg-[var(--background)] px-5 py-4">
+                            <FileText className="h-10 w-10 text-[var(--text)]" />
+                            {/* Uploaded file info */}
+                            <div>
+                                <p className="text-lg font-semibold text-[var(--text)]">
+                                    {file.name}
+                                </p>
                             </div>
-
                             <CheckCircle2 className="h-8 w-8 text-[var(--highlight)]" />
                         </div>
 
                         {/* Transform button */}
-                        <button
-                            type="button"
+                        <Button
+                            variant="primary"
                             onClick={handleTransformClick}
                             disabled={isTransforming}
-                            className="border-2 border-[var(--highlight)] bg-[var(--highlight)] px-10 py-3 text-2xl font-medium text-[var(--text)] transition hover:opacity-90 disabled:opacity-60"
+                            className="px-10 py-3"
                         >
                             {isTransforming ? (
                                 <span className="flex items-center gap-2">
-                                    <Loader2 className="animate-spin" />{" "}
+                                    <Loader2 className="animate-spin" />
                                     Transforming...
                                 </span>
                             ) : (
-                                "Transform"
+                                "Create Reading View"
                             )}
-                        </button>
+                        </Button>
                     </div>
                 )}
 
