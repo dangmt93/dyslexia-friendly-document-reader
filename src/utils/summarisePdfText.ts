@@ -3,12 +3,49 @@ import { SummarizerManager } from "node-summarizer";
 const MIN_SUMMARY_SENTENCES = 2;
 const MAX_SUMMARY_SENTENCES = 12;
 
+function sentenceLooksLikeStatistic(sentence: string): boolean {
+    const cleanedSentence = sentence.trim();
+
+    if (!cleanedSentence) {
+        return true;
+    }
+
+    const letters = cleanedSentence.match(/[A-Za-z]/g)?.length ?? 0;
+    const digits = cleanedSentence.match(/\d/g)?.length ?? 0;
+    const decimalMatches = cleanedSentence.match(/-?\d+\.\d+/g)?.length ?? 0;
+    const parenthesisedNumberMatches =
+        cleanedSentence.match(/\(\s*-?\d+(\.\d+)?\s*\)/g)?.length ?? 0;
+
+    if (decimalMatches >= 4) {
+        return true;
+    }
+
+    if (parenthesisedNumberMatches >= 3) {
+        return true;
+    }
+
+    if (digits > letters) {
+        return true;
+    }
+
+    return false;
+}
+
 function normaliseExtractedText(text: string): string {
-    return text
+    const basicNormalisedText = text
         .replace(/\r\n/g, "\n")
         .replace(/\r/g, "\n")
         .replace(/\s+/g, " ")
         .trim();
+
+    const sentences = basicNormalisedText
+        .split(/(?<=[.!?])\s+|(?<=[.!?])(?=[A-Z])/)
+        .map((sentence) => sentence.trim())
+        .filter((sentence) => !sentenceLooksLikeStatistic(sentence));
+
+    const cleanedText = sentences.join(" ").replace(/\s+/g, " ").trim();
+
+    return cleanedText || basicNormalisedText;
 }
 
 function cleanSummarySpacing(text: string): string {
@@ -76,6 +113,8 @@ function getDynamicSummarySentenceCount(text: string): number {
 
 export function summarisePdfText(text: string): string {
     const normalisedText = normaliseExtractedText(text);
+    console.log("Summary input length:", normalisedText.length);
+    console.log("Summary input preview:", normalisedText.slice(0, 500));
 
     if (!normalisedText) {
         return "";
