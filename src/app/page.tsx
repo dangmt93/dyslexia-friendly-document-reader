@@ -122,7 +122,8 @@ export default function HomePage(): JSX.Element {
             console.log("Extracted content:", data); //! For testing, remove in production
 
             // Set storage for extracted content (e.g., in context or local storage) and navigate to reader page
-            localStorage.setItem("text", JSON.stringify(data.content.text));
+            localStorage.setItem("text", data.content.text);
+            localStorage.setItem("summary", data.content.summary);
             router.push("/reader");
         } catch (error) {
             setTransformWarning(

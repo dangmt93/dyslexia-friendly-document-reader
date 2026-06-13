@@ -1,6 +1,8 @@
 export type ExtractedPdfResponse = {
+    success: boolean;
     content: {
         text: string;
+        summary: string;
     };
     metadata: {
         fileName: string;

@@ -107,6 +107,15 @@ export default function ReaderPage(): JSX.Element {
         }
         return "";
     });
+
+    const [summary] = useState(() => {
+        if (typeof window !== "undefined") {
+            const storedSummary = localStorage.getItem("summary");
+            return storedSummary || "";
+        }
+        return "";
+    });
+
     const [scrollProgress, setScrollProgress] = useState(0);
 
     // Reader Settings states
@@ -385,6 +394,22 @@ export default function ReaderPage(): JSX.Element {
             )}
 
             <div className="mx-auto my-10 w-full px-25">
+                {/* --- Summary Section --- */}
+                <section className="mb-10 rounded-3xl border-2 border-[var(--highlight)] bg-white p-8 shadow-sm">
+                    <h2 className="mb-4 font-sans text-3xl font-semibold text-[var(--highlight)]">
+                        Summary
+                    </h2>
+
+                    {summary ? (
+                        <p className="font-secondary text-2xl leading-[3rem]">
+                            {summary}
+                        </p>
+                    ) : (
+                        <p className="font-sans text-lg opacity-70">
+                            No summary available. Upload and transform a PDF first.
+                        </p>
+                    )}
+                </section>
                 {/* --- Custom Progress Bar --- */}
                 <div className="mx-auto mb-8 flex w-full max-w-full flex-col gap-3">
                     <div className="flex items-center justify-between font-sans text-lg font-semibold">
