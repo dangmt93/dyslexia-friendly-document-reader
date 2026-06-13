@@ -1,11 +1,14 @@
 "use client";
 
 import { JSX, useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import type { Review } from "@/types/db";
 
 const MAX_NAME_LENGTH = 255;
 const MAX_ROLE_LENGTH = 255;
 const MAX_REVIEW_LENGTH = 255;
+const REVIEW_AUTO_CYCLE_MS = 5000;
+const REVIEW_TRANSITION_MS = 300;
 
 export default function ReviewsPage(): JSX.Element {
     const [reviews, setReviews] = useState<Review[]>([]);
@@ -16,6 +19,8 @@ export default function ReviewsPage(): JSX.Element {
     const [message, setMessage] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
+    const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
+    const [isReviewFading, setIsReviewFading] = useState(false);
 
     useEffect(() => {
         async function loadReviews() {
@@ -40,6 +45,28 @@ export default function ReviewsPage(): JSX.Element {
 
         loadReviews();
     }, []);
+
+    useEffect(() => {
+        if (reviews.length <= 1) {
+            return;
+        }
+
+        const intervalId = window.setInterval(() => {
+            setIsReviewFading(true);
+
+            window.setTimeout(() => {
+                setCurrentReviewIndex((currentIndex) =>
+                    currentIndex === reviews.length - 1 ? 0 : currentIndex + 1,
+                );
+
+                setIsReviewFading(false);
+            }, REVIEW_TRANSITION_MS);
+        }, REVIEW_AUTO_CYCLE_MS);
+
+        return () => {
+            window.clearInterval(intervalId);
+        };
+    }, [reviews.length]);
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -69,6 +96,7 @@ export default function ReviewsPage(): JSX.Element {
             }
 
             setReviews((currentReviews) => [data.review, ...currentReviews]);
+            setCurrentReviewIndex(0);
 
             setReviewerName("");
             setRole("");
@@ -81,6 +109,36 @@ export default function ReviewsPage(): JSX.Element {
         } finally {
             setIsSubmitting(false);
         }
+    }
+
+    const currentReview = reviews[currentReviewIndex];
+
+    function changeReview(nextIndex: number) {
+        if (reviews.length === 0 || isReviewFading) {
+            return;
+        }
+
+        const normalisedIndex =
+            ((nextIndex % reviews.length) + reviews.length) % reviews.length;
+
+        if (normalisedIndex === currentReviewIndex) {
+            return;
+        }
+
+        setIsReviewFading(true);
+
+        window.setTimeout(() => {
+            setCurrentReviewIndex(normalisedIndex);
+            setIsReviewFading(false);
+        }, REVIEW_TRANSITION_MS);
+    }
+
+    function goToPreviousReview() {
+        changeReview(currentReviewIndex - 1);
+    }
+
+    function goToNextReview() {
+        changeReview(currentReviewIndex + 1);
     }
 
     return (
@@ -112,43 +170,100 @@ export default function ReviewsPage(): JSX.Element {
                         </div>
                     ) : reviews.length === 0 ? (
                         <div className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-6">
-                            <p className="text-lg">
-                                No reviews have been added yet.
-                            </p>
+                            <p className="text-lg">No reviews have been added yet.</p>
                         </div>
                     ) : (
-                        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                            {reviews.map((review) => (
-                                <article
-                                    key={review.id}
-                                    className="rounded-2xl border-2 border-[var(--highlight)] bg-[var(--background)] p-6"
+                        <div className="mx-auto max-w-4xl">
+                            <article
+                                    className={`relative flex min-h-[26rem] flex-col rounded-3xl border-2 border-[var(--highlight)] bg-white p-8 shadow-sm transition-all duration-300 ease-in-out ${
+                                        isReviewFading ? "scale-[0.98] opacity-0" : "scale-100 opacity-100"
+                                    }`}
                                 >
-                                    <div className="mb-4 font-sans text-xl">
-                                        {"★".repeat(review.rating)}
-                                        {"☆".repeat(5 - review.rating)}
+                                <div className="mb-6 flex items-center justify-between gap-4">
+                                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--highlight)]/15">
+                                        <Quote className="h-8 w-8 text-[var(--highlight)]" />
                                     </div>
 
-                                    <p className="text-lg leading-8">
-                                        “{review.comment}”
+                                    <div className="flex gap-1 text-[var(--highlight)]">
+                                        {Array.from({ length: currentReview.rating }).map(
+                                            (_, index) => (
+                                                <Star
+                                                    key={`filled-${index}`}
+                                                    className="h-6 w-6 fill-current"
+                                                />
+                                            ),
+                                        )}
+
+                                        {Array.from({ length: 5 - currentReview.rating }).map(
+                                            (_, index) => (
+                                                <Star
+                                                    key={`empty-${index}`}
+                                                    className="h-6 w-6"
+                                                />
+                                            ),
+                                        )}
+                                    </div>
+                                </div>
+
+                                <p className="max-h-40 overflow-y-auto text-2xl leading-10 text-[var(--text)]">
+                                    “{currentReview.comment}”
+                                </p>
+
+                                <div className="mt-auto border-t border-[var(--highlight)] pt-5">
+                                    <p className="font-sans text-xl font-semibold">
+                                        {currentReview.reviewer_name}
                                     </p>
 
-                                    <div className="mt-6 border-t border-[var(--highlight)] pt-4">
-                                        <p className="font-sans text-lg font-semibold">
-                                            {review.reviewer_name}
-                                        </p>
+                                    <p className="font-sans text-sm text-[var(--text)]/70">
+                                        {currentReview.role}
+                                    </p>
 
-                                        <p className="font-sans text-sm">
-                                            {review.role}
-                                        </p>
+                                    <p className="mt-2 font-sans text-xs text-[var(--text)]/60">
+                                        {new Date(currentReview.created_at).toLocaleDateString()}
+                                    </p>
+                                </div>
+                            </article>
 
-                                        <p className="mt-2 font-sans text-xs opacity-70">
-                                            {new Date(
-                                                review.created_at,
-                                            ).toLocaleDateString()}
-                                        </p>
-                                    </div>
-                                </article>
-                            ))}
+                            <div className="mt-6 flex items-center justify-center gap-4">
+                                <button
+                                    type="button"
+                                    onClick={goToPreviousReview}
+                                    className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[var(--highlight)] bg-white text-[var(--highlight)] transition hover:bg-[var(--highlight)] hover:text-white"
+                                    aria-label="Previous review"
+                                >
+                                    <ChevronLeft className="h-7 w-7" />
+                                </button>
+
+                                <div className="font-sans text-sm font-semibold text-[var(--text)]/70">
+                                    {currentReviewIndex + 1} of {reviews.length}
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={goToNextReview}
+                                    disabled={isReviewFading}
+                                    className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[var(--highlight)] bg-white text-[var(--highlight)] transition hover:bg-[var(--highlight)] hover:text-white"
+                                    aria-label="Next review"
+                                >
+                                    <ChevronRight className="h-7 w-7" />
+                                </button>
+                            </div>
+
+                            <div className="mt-5 flex justify-center gap-2">
+                                {reviews.map((review, index) => (
+                                    <button
+                                        key={review.id}
+                                        type="button"
+                                        onClick={() => changeReview(index)}
+                                        className={`h-3 rounded-full transition-all ${
+                                            index === currentReviewIndex
+                                                ? "w-8 bg-[var(--highlight)]"
+                                                : "w-3 bg-[var(--highlight)]/35"
+                                        }`}
+                                        aria-label={`Go to review ${index + 1}`}
+                                    />
+                                ))}
+                            </div>
                         </div>
                     )}
                 </section>

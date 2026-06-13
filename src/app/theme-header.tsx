@@ -4,12 +4,13 @@ import { JSX, useState, useEffect } from "react";
 import { Paintbrush, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import type { ColourTheme } from "@/types/db";
+import { RelexiaLogo } from "@/components";
 
 type ThemeType = ColourTheme["palette_id"];
 
 export default function ThemeHeader(): JSX.Element {
     const [themes, setThemes] = useState<ColourTheme[]>([]);
-    const [theme, setTheme] = useState<ThemeType>("warm_cream_matrix");
+    const [theme, setTheme] = useState<ThemeType>("aqua_blue_matrix");
 
     const [isAboutOpen, setIsAboutOpen] = useState(false);
     const [isThemeOpen, setIsThemeOpen] = useState(false);
@@ -58,35 +59,7 @@ export default function ThemeHeader(): JSX.Element {
                 {/* Left Spacer - UN SDG 10 Logo */}
                 <div className="flex flex-1">
                     <div className="flex cursor-pointer items-center gap-2 transition-transform duration-200 hover:scale-[1.02]">
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 100 100"
-                            className="h-6 w-6 shrink-0 rounded-sm shadow-xs"
-                        >
-                            <rect
-                                width="100"
-                                height="100"
-                                fill="var(--highlight)"
-                                className="transition-colors duration-300"
-                            />
-                            <rect
-                                x="25"
-                                y="35"
-                                width="50"
-                                height="10"
-                                fill="#ffffff"
-                            />
-                            <rect
-                                x="25"
-                                y="55"
-                                width="50"
-                                height="10"
-                                fill="#ffffff"
-                            />
-                        </svg>
-                        <span className="hidden text-sm font-bold tracking-wide text-[var(--black)] sm:inline-block">
-                            reLEXIA
-                        </span>
+                        <RelexiaLogo size="small"/>
                     </div>
                 </div>
 
