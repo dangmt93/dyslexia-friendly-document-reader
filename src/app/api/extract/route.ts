@@ -2,6 +2,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { extractText, getDocumentProxy } from "unpdf";
+import { summarisePdfText } from "@/utils/summarisePdfText";
 
 export const runtime = "nodejs";
 
@@ -46,6 +47,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         const { totalPages, text } = await extractText(pdf, {
             mergePages: true,
         });
+        const summary = summarisePdfText(text);
 
         return NextResponse.json({
             success: true,
@@ -59,7 +61,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             },
 
             content: {
-                text: text,
+                text,
+                summary,
             },
         });
     } catch (error) {
