@@ -100,6 +100,8 @@ export default function ReaderPage(): JSX.Element {
     );
 
     /* ================================= States ================================= */
+    const [viewMode, setViewMode] = useState<"document" | "summary">("summary");
+
     const [documentText, setDocumentText] = useState(() => {
         if (typeof window !== "undefined") {
             const storedText = localStorage.getItem("text");
@@ -172,12 +174,24 @@ export default function ReaderPage(): JSX.Element {
         loadHardWords();
     }, []);
 
+    // Reset scroll progress when switching tabs
+    useEffect(() => {
+        setScrollProgress(0);
+    }, [viewMode]);
+
     const safeParagraphCharacterLimit =
         layoutProfile.max_characters_per_line *
         layoutProfile.max_vertical_density;
 
+    // Determine which text to display based on the selected mode
+    const activeText =
+        viewMode === "summary"
+            ? summary ||
+              "No summary available. Upload and transform a PDF first."
+            : documentText;
+
     const safeDocumentParagraphs = applySafeParagraphLimit(
-        [documentText],
+        [activeText],
         safeParagraphCharacterLimit,
     );
 
@@ -394,27 +408,39 @@ export default function ReaderPage(): JSX.Element {
             )}
 
             <div className="mx-auto my-10 w-full px-25">
-                {/* --- Summary Section --- */}
-                <section className="mb-10 rounded-3xl border-2 border-[var(--highlight)] bg-white p-8 shadow-sm">
-                    <h2 className="mb-4 font-sans text-3xl font-semibold text-[var(--highlight)]">
+                {/* --- View Toggle Buttons --- */}
+                <div className="mb-8 flex items-center justify-center gap-4">
+                    <button
+                        type="button"
+                        onClick={() => setViewMode("summary")}
+                        className={`rounded-xl border-2 border-[var(--highlight)] px-8 py-3 font-sans text-lg font-semibold transition-all hover:scale-[1.02] active:scale-95 ${
+                            viewMode === "summary"
+                                ? "bg-[var(--highlight)] text-[var(--background)] shadow-md"
+                                : "bg-white text-[var(--highlight)] hover:bg-[var(--highlight)]/10"
+                        }`}
+                    >
                         Summary
-                    </h2>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setViewMode("document")}
+                        className={`rounded-xl border-2 border-[var(--highlight)] px-8 py-3 font-sans text-lg font-semibold transition-all hover:scale-[1.02] active:scale-95 ${
+                            viewMode === "document"
+                                ? "bg-[var(--highlight)] text-[var(--background)] shadow-md"
+                                : "bg-white text-[var(--highlight)] hover:bg-[var(--highlight)]/10"
+                        }`}
+                    >
+                        Full Document
+                    </button>
+                </div>
 
-                    {summary ? (
-                        <p className="font-secondary text-2xl leading-[3rem]">
-                            {summary}
-                        </p>
-                    ) : (
-                        <p className="font-sans text-lg opacity-70">
-                            No summary available. Upload and transform a PDF first.
-                        </p>
-                    )}
-                </section>
                 {/* --- Custom Progress Bar --- */}
                 <div className="mx-auto mb-8 flex w-full max-w-full flex-col gap-3">
                     <div className="flex items-center justify-between font-sans text-lg font-semibold">
                         <h2 className="text-[var(--highlight)]">
-                            Document Progress
+                            {viewMode === "summary"
+                                ? "Summary Progress"
+                                : "Document Progress"}
                         </h2>
                         <span className="text-[var(--highlight)]">
                             {Math.max(
@@ -425,11 +451,8 @@ export default function ReaderPage(): JSX.Element {
                         </span>
                     </div>
 
-                    {/* The Outer Container */}
                     <div className="h-4 w-full rounded-full border-2 border-[var(--highlight)] bg-white p-[2px] shadow-sm">
-                        {/* The Inner Track Background */}
                         <div className="relative h-full w-full overflow-hidden rounded-full bg-blue-50">
-                            {/* The Animated Fill */}
                             <div
                                 className="absolute top-0 bottom-0 left-0 rounded-full bg-[var(--highlight)] transition-all duration-150 ease-out"
                                 style={{ width: `${scrollProgress}%` }}
@@ -452,11 +475,11 @@ export default function ReaderPage(): JSX.Element {
                 </div>
 
                 <div className="relative mx-auto w-full">
-                    {/* LAYER 1: Solid White Background */}
                     <div className="absolute inset-y-0 right-[4rem] left-0 z-0 rounded-[2.5rem] bg-white shadow-sm" />
 
-                    {/* LAYER 2: Scroll Container */}
+                    {/* Adding key={viewMode} forces a re-mount when tabs change, automatically resetting scroll position */}
                     <OverlayScrollbarsComponent
+                        key={viewMode}
                         className="os-theme-chunky relative z-10 w-full"
                         options={{
                             overflow: { x: "hidden" },
@@ -521,13 +544,13 @@ export default function ReaderPage(): JSX.Element {
                         </div>
                     </OverlayScrollbarsComponent>
 
-                    {/* LAYER 3: THE GRADIENT FADE MASKS & BORDER */}
                     <div className="pointer-events-none absolute inset-y-0 right-[4rem] left-0 z-20 overflow-hidden rounded-[2.5rem] border-2 border-[var(--highlight)]">
                         <div className="absolute top-0 right-0 left-0 h-16 bg-gradient-to-b from-[var(--background)] to-white" />
                         <div className="absolute right-0 bottom-0 left-0 h-16 bg-gradient-to-t from-[var(--background)] to-white" />
                     </div>
                 </div>
             </div>
+
             {isAddHardWordModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
                     <div className="relative w-full max-w-2xl rounded-3xl border-2 border-[var(--highlight)] bg-[var(--background)] p-8 shadow-2xl">
