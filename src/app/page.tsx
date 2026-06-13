@@ -8,13 +8,22 @@ import {
     useState,
 } from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, CheckCircle2, FileText, Loader2 } from "lucide-react";
-import { cn } from "@/lib";
+import {
+    AlertTriangle,
+    BookOpenCheck,
+    CheckCircle2,
+    Eye,
+    FileText,
+    Highlighter,
+    Loader2,
+    Sparkles,
+} from "lucide-react";import { cn } from "@/lib";
 import { usePdfUpload } from "@/hooks";
 import { extractPdf } from "@/services";
 import { Button } from "@/components";
 import { MAX_FILE_SIZE_MB } from "@/constants";
 import type { ExtractedPdfResponse } from "@/types/pdf";
+import { RelexiaLogo } from "@/components/reLexialogo";
 
 const VALUE_PROPOSITION = {
     headline: "Stop fighting the text.",
@@ -142,6 +151,10 @@ export default function HomePage(): JSX.Element {
             {/* Hero Section */}
             <section className="flex min-h-screen snap-start items-center justify-center px-6">
                 <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
+                    <div className="mb-10">
+                        <RelexiaLogo size="hero"/>
+                    </div>
+
                     <h1 className="text-4xl leading-tight font-bold text-[var(--text)] sm:text-5xl lg:text-6xl">
                         {VALUE_PROPOSITION.headline}
                     </h1>
