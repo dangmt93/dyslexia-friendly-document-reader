@@ -72,8 +72,21 @@ export default function HowToUsePage() {
                         On the reader page you will see a document progress bar that shows how much of the page you have read so far. This can help you keep track of your reading progress and motivate you to keep going.
                     </p>
                     <img
-                        src="/gifs/highlight_and_bar.gif"
+                        src="/gifs/progbar.gif"
                         alt="Demonstration of the file progress bar on the reader page"
+                        className="mt-6 w-full rounded-xl border border-[var(--highlight)]"
+                    />
+                </section> 
+<section className="mt-10 rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
+                    <h1 className="text-4xl leading-tight font-bold">
+                        Navigation 
+                    </h1>
+                    <p className="mt-4 text-lg">
+                        On the reader page you will see a navigation bar that allows you to move between pages and access different sections of the document.
+                    </p>
+                    <img
+                        src="/gifs/navbar.gif"
+                        alt="Demonstration of the navigation bar on the reader page"
                         className="mt-6 w-full rounded-xl border border-[var(--highlight)]"
                     />
                 </section> 
