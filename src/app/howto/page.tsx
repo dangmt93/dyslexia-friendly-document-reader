@@ -16,12 +16,17 @@ export default function HowToUsePage() {
                     </h1>
                     <p className="mt-6 text-xl leading-9"> To get started</p>
                     <ol className="mt-6 text-xl leading-9">
-                    <li> 1. Simply drag and drop a PDF into the upload area on the homepage</li>
-                    <li> 2. Once accepted, the transform button will appear at the bottom of the page.</li>
-                    <li> 3. click{"  "} <span className="font-bold">Transform</span> and the text will be transformed into a dyslexia-friendly format.</li>
+                    <li> - Simply drag and drop a PDF into the upload area on the homepage</li>
+                    <li> - Once accepted, a button will appear at the bottom of the page.</li>
+                    <li> - Click{"  "} <span className="font-bold">Create reading view</span> and the text will be made into a dyslexia-friendly format.</li>
                     </ol>
                     <p className="mt-4 text-lg">
                     Reminder: Do not upload any sensitive or personal documents.</p>
+                    <img
+                        src="/gifs/upload_and_readingview.gif"
+                        alt="Demonstration of dragging a PDF into the upload area and clicking Transform"
+                        className="mt-6 w-full rounded-xl border border-[var(--highlight)]"
+                    />
                 </section> 
 
                 <section className="mt-10 rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
@@ -30,6 +35,11 @@ export default function HowToUsePage() {
                         On the top right of the page, you can hover over the paint brush icon and choose from a variety of colour themes. 
                         This may help reduce visual stress and make reading more comfortable.
                     </p>
+                    <img
+                        src="/gifs/colours.gif"
+                        alt="Demonstration of switching colour themes using the paint brush icon"
+                        className="mt-6 w-full rounded-xl border border-[var(--highlight)]"
+                    />
                 </section>
                 <section className="mt-10 rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
     <h2 className="text-3xl font-bold">Hard words feature</h2>
@@ -43,14 +53,16 @@ export default function HowToUsePage() {
     <ol className="list-decimal list-inside text-lg leading-8 space-y-2">
         <li>Click the <span className="font-bold">Add a Hard Word</span> button.</li>
         <li>Enter the word you want to add in the input field.</li>
-        <li>Enter if it is a noun, verb, adjective etc.</li>
-        <li>Add sample context sentences.</li>
-        <li>Add common misspellings to help recognise the word even if misspelled.</li>
-        <li>Click the <span className="font-bold">Add</span> button to save it.</li>
+        <li>Save the word.</li>
     </ol>
     <p className="mt-4 text-lg leading-8">
         They will now be highlighted in the text and you can click on them to see the definition, example sentences, and common misspellings.
     </p>
+    <img
+        src="/gifs/hardword.gif"
+        alt="Demonstration of clicking a highlighted hard word and adding a custom hard word"
+        className="mt-6 w-full rounded-xl border border-[var(--highlight)]"
+    />
 </section>
 <section className="mt-10 rounded-2xl border-2 border-[var(--highlight)] bg-white p-8">
                     <h1 className="text-4xl leading-tight font-bold">
@@ -59,6 +71,11 @@ export default function HowToUsePage() {
                     <p className="mt-4 text-lg">
                         On the reader page you will see a document progress bar that shows how much of the page you have read so far. This can help you keep track of your reading progress and motivate you to keep going.
                     </p>
+                    <img
+                        src="/gifs/highlight_and_bar.gif"
+                        alt="Demonstration of the file progress bar on the reader page"
+                        className="mt-6 w-full rounded-xl border border-[var(--highlight)]"
+                    />
                 </section> 
             </div>
         </main>
