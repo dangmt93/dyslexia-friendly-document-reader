@@ -7,21 +7,21 @@
 	No extra colour values have been added.
 */
 
-/* Default Theme: warm_cream_matrix */
+/* Default Theme: aqua_blue_matrix */
 :root,
 [data-theme="default"],
-[data-theme="warm_cream_matrix"] {
-    --background: #f9f3e3;
-    --text: #2a2415;
-    --highlight: #d4a353;
-}
-
-/* Dark Mode Theme: aqua_blue_matrix */
-[data-theme="dark"],
 [data-theme="aqua_blue_matrix"] {
     --background: #dceaf7;
     --text: #12223a;
     --highlight: #9bc1e6;
+}
+
+/* Dark Mode Theme: warm_cream_matrix */
+[data-theme="dark"],
+[data-theme="warm_cream_matrix"] {
+    --background: #f9f3e3;
+    --text: #2a2415;
+    --highlight: #d4a353;
 }
 
 /* Pastel Theme: mint_matrix */
